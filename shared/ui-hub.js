@@ -48,7 +48,7 @@
     card.classList.toggle('wifi-only', ble);
     if (!ble) return false;
     pill.className = 'pill muted';
-    pill.textContent = 'Wi-Fi only';
+    pill.textContent = DuoDeskL10n.tr('Wi-Fi only');
     row.setHint('Only available over Wi-Fi: you’re connected over Bluetooth. Connect with Wi-Fi Direct, or join the same Wi-Fi network.');
     return true;
   };
@@ -163,7 +163,7 @@
           : `Only available over Wi-Fi Direct${can ? '' : ' or the same Wi-Fi network'}: you’re connected over Bluetooth.${can ? ' Or join the same Wi-Fi network.' : ''}`;
       go.hidden = !can;
       go.disabled = moving;
-      go.textContent = moving ? 'Connecting…' : n.state === 'failed' ? 'Try again' : 'Connect with Wi-Fi Direct';
+      go.textContent = moving ? DuoDeskL10n.tr('Connecting…') : n.state === 'failed' ? DuoDeskL10n.tr('Try again') : DuoDeskL10n.tr('Connect with Wi-Fi Direct');
     };
     return { el: box, render };
   };

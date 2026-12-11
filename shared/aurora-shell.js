@@ -145,7 +145,7 @@
 
   const meName = h('b');
   const meSub = h('small');
-  const meCard = h('div', 'au-me', [h('span', 'au-av', [h('span')]), h('div', 'au-me-t', [meName, meSub])], { attrs: { 'aria-label': 'This computer' } });
+  const meCard = h('div', 'au-me', [h('span', 'au-av', [h('span')]), h('div', 'au-me-t', [meName, meSub])], { attrs: { 'aria-label': DuoDeskL10n.tr('This computer') } });
   sidebar.append(meCard);
 
   // ======================================================================
@@ -326,7 +326,7 @@
   const hello = h('div', 'au-hello', [greet, h('h1', null, ['What should your ', h('span', null, null, { text: 'desks' }), ' do?'])]);
   const devsEl = h('div', 'au-devs');
   const subEl = h('div', 'au-sub');
-  const home = h('section', 'au-home', [hello, devsEl, subEl], { attrs: { 'aria-label': 'Home' } });
+  const home = h('section', 'au-home', [hello, devsEl, subEl], { attrs: { 'aria-label': DuoDeskL10n.tr('Home') } });
   let hostPage = null;
   let cardsKey = '';
   let cardRefs = [];
@@ -354,7 +354,7 @@
     // What follows the cards: the open device's own page (Overview), or Connection's pairing and nearby list.
     const btn = nav.querySelector('[aria-controls="page-' + id + '"] .label');
     const live = id === 'overview' && last ? liveOne(devicesOf(last)) : null;
-    subEl.textContent = live ? 'More on ' + live.name : btn ? btn.textContent : id;
+    subEl.textContent = live ? DuoDeskL10n.fmt('More on {device}', {device: live.name}) : btn ? btn.textContent : id;
   }
 
   function flash(card) {
@@ -495,28 +495,28 @@
       r.head.title = d.kind === 'me' ? '' : d.live ? (tgt ? 'Open ' + d.name : 'Select ' + d.name) : d.action === 'none' || d.kind === 'pc' ? 'Open Connection' : 'Connect to ' + d.name;
       const via = d.usb ? 'USB' : viaOf(s);
       if (d.kind === 'me') {
-        r.sub.textContent = 'this desk · ' + OS_NAME[OS];
+        r.sub.textContent = DuoDeskL10n.tr('this desk') + ' · ' + OS_NAME[OS];
         const screens = safe(() => (s.pcScreen && s.pcScreen.monitors && s.pcScreen.monitors.length) || (Array.isArray(s.displays) && s.displays.length)
           || (s.sharing && Array.isArray(s.sharing.displays) && s.sharing.displays.filter((x) => x && !x.virtual).length) || 0, 0);
         if (screens) setNum(r.num, screens, screens === 1 ? 'screen' : 'screens');
         else setNum(r.num, onCount, 'on');
       } else if (d.kind === 'pc') {
-        r.sub.textContent = d.live ? (OS_NAME[d.os] || 'Computer') + ' · ' + via : d.wait ? 'Connecting…' : 'Paired · offline';
+        r.sub.textContent = d.live ? (OS_NAME[d.os] || 'Computer') + ' · ' + via : d.wait ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Paired · offline');
         if (d.live && d.rtt != null) setNum(r.num, d.rtt, 'ms');
         else setNum(r.num, d.live ? 'Live' : '—', d.live ? '' : d.wait ? 'connecting' : 'offline');
       } else {
-        r.sub.textContent = d.live ? via + (d.rtt != null ? ' · ' + d.rtt + ' ms' : '') : d.wait ? 'Connecting…' : 'Nearby · click to connect';
+        r.sub.textContent = d.live ? via + (d.rtt != null ? ' · ' + d.rtt + ' ms' : '') : d.wait ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Nearby · click to connect');
         if (d.live && d.battery != null) setNum(r.num, d.battery, '% battery' + (d.charging ? ' ⚡' : ''));
         else if (d.live && d.rtt != null) setNum(r.num, d.rtt, 'ms');
         else setNum(r.num, '—', d.wait ? 'connecting' : 'nearby');
       }
-      if (r.empty) r.empty.textContent = d.live ? (tgt ? 'Everything is on its own pages' : 'Select it to use its features') : d.kind === 'phone' ? 'Connect it to use its features' : 'Connect to use its features';
+      if (r.empty) r.empty.textContent = d.live ? (tgt ? DuoDeskL10n.tr('Everything is on its own pages') : DuoDeskL10n.tr('Select it to use its features')) : d.kind === 'phone' ? DuoDeskL10n.tr('Connect it to use its features') : DuoDeskL10n.tr('Connect to use its features');
     }
   }
 
   function renderHome(s) {
     const hr = new Date().getHours();
-    greet.textContent = hr < 5 ? 'Good night' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+    greet.textContent = hr < 5 ? DuoDeskL10n.tr('Good night') : hr < 12 ? DuoDeskL10n.tr('Good morning') : hr < 18 ? DuoDeskL10n.tr('Good afternoon') : DuoDeskL10n.tr('Good evening');
     placeHome();
     const cards = assign(s, devicesOf(s));
     const key = JSON.stringify(cards.map((c) => [c.dev.key, c.dev.kind, c.dev.name, c.dev.os, c.feats.map((d) => d.id), c.links.map((d) => d.id)]));
@@ -549,7 +549,7 @@
     routePill.hidden = !live;
     secPill.hidden = !live;
     meName.textContent = devs[0].name;
-    meSub.textContent = 'this desk · ' + OS_NAME[OS];
+    meSub.textContent = DuoDeskL10n.tr('this desk') + ' · ' + OS_NAME[OS];
     meCard.title = s.version ? 'DuoDesk ' + s.version : '';
   }
   let lastActive = null;
@@ -584,17 +584,17 @@
   // Command bar
   // ======================================================================
   const inp = h('input', 'au-inp', null, { type: 'text', placeholder: 'Ask DuoDesk anything…', spellcheck: false, autocomplete: 'off', attrs: { 'aria-label': 'Ask DuoDesk', enterkeyhint: 'send' } });
-  const attach = h('button', 'au-cb', [icon('plus')], { type: 'button', title: DuoDeskL10n.tr('Send files…'), attrs: { 'aria-label': 'Send files' } });
+  const attach = h('button', 'au-cb', [icon('plus')], { type: 'button', title: DuoDeskL10n.tr('Send files…'), attrs: { 'aria-label': DuoDeskL10n.tr('Send files') } });
   const agentName = h('span', null, null, { text: DuoDeskL10n.tr('All devices') });
   const agent = h('button', 'au-agent', [agentName, icon('chev')], { type: 'button', title: DuoDeskL10n.tr('Which device'), attrs: { 'aria-haspopup': 'menu' } });
-  const send = h('button', 'au-cb send', [icon('up')], { type: 'button', title: DuoDeskL10n.tr('Send (Enter)'), attrs: { 'aria-label': 'Send' } });
+  const send = h('button', 'au-cb send', [icon('up')], { type: 'button', title: DuoDeskL10n.tr('Send (Enter)'), attrs: { 'aria-label': DuoDeskL10n.tr('Send') } });
   const idle = h('div', 'au-layer au-idle', [inp, h('div', 'au-row', [attach, h('span', 'au-sp'), agent, send])]);
   const tx = h('div', 'au-tx', null, { attrs: { 'aria-live': 'polite' } });
   const res = h('div', 'au-res', null, { attrs: { role: 'list', 'aria-live': 'polite' } });
   const agent2Name = h('span', null, null, { text: DuoDeskL10n.tr('All devices') });
   const agent2 = h('button', 'au-agent', [agent2Name, icon('chev')], { type: 'button', title: DuoDeskL10n.tr('Which device'), attrs: { 'aria-haspopup': 'menu' } });
   const again = h('button', 'au-cb', [icon('plus')], { type: 'button', title: 'Ask something else (' + MOD + '+K)', attrs: { 'aria-label': 'Ask something else' } });
-  const close = h('button', 'au-cb', [icon('x')], { type: 'button', title: DuoDeskL10n.tr('Close (Esc)'), attrs: { 'aria-label': 'Close' } });
+  const close = h('button', 'au-cb', [icon('x')], { type: 'button', title: DuoDeskL10n.tr('Close (Esc)'), attrs: { 'aria-label': DuoDeskL10n.tr('Close') } });
   const exp = h('div', 'au-layer au-exp off', [tx, res, h('div', 'au-row', [agent2, h('span', 'au-sp'), again, close])]);
   const cmd = h('div', 'au-cmd', [h('div', 'au-aur', [h('i'), h('i')], { attrs: { 'aria-hidden': 'true' } }), idle, exp]);
   const sugs = h('div', 'au-sugs');
@@ -988,15 +988,15 @@
     return {
       label: DuoDeskL10n.tr('Showing the pairing QR code'),
       run: async () => {
-        if (!canQr()) { UI.go('connection'); return { info: 'Pair phones from Connection › Nearby' }; }
+        if (!canQr()) { UI.go('connection'); return { info: DuoDeskL10n.tr('Pair phones from Connection › Nearby') }; }
         UI.go('connection');
         await wait(120);
         const page = $('page-connection');
-        const btn = page && [...page.querySelectorAll('button')].find((b) => /qr code/i.test(b.textContent) && !b.disabled && b.offsetParent);
-        if (!btn) return { info: 'Pair a phone from Connection (the QR card shows while no phone is connected)' };
+        const btn = page && page.querySelector('button[data-qr-pair-toggle]');
+        if (!btn || btn.disabled || !btn.offsetParent) return { info: DuoDeskL10n.tr('Pair a phone from Connection (the QR card shows while no phone is connected)') };
         btn.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        if (!/hide/i.test(btn.textContent)) btn.click();
-        return { ok: 'Scan the code with the phone’s camera' };
+        if (btn.getAttribute('aria-expanded') !== 'true') btn.click();
+        return { ok: DuoDeskL10n.tr('Scan the code with the phone’s camera') };
       },
     };
   }

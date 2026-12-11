@@ -95,7 +95,7 @@ UI.tab({
       autoSw.set(p.auto);
       openBtn.hidden = !p.offered;
       openBtn.disabled = !!p.busy;
-      openBtn.textContent = p.mounted ? `Show in ${fm === 'the file manager' ? 'Files' : fm}` : 'Open';
+      openBtn.textContent = p.mounted ? `Show in ${fm === 'the file manager' ? 'Files' : fm}` : DuoDeskL10n.tr('Open');
       ejectBtn.hidden = !p.mounted;
       phoneRow.setHint(p.message || (p.busy === 'mounting' ? 'Opening…' : p.busy === 'wifi' ? 'Connecting with Wi-Fi Direct…'
         : p.wifi ? `“${p.name}”: Open connects with Wi-Fi Direct and shows it in ${fm}`
@@ -186,7 +186,7 @@ UI.tab({
       selText.textContent = `${chosen.size} chosen`;
       saveBtn.textContent = importTo ? `Import to ${importTo.name}` : `Save to ${UI.fill('{me}')}`;
       renameBtn.hidden = chosen.size !== 1;
-      deleteBtn.textContent = confirmDelete ? `Delete ${chosen.size === 1 ? [...chosen][0] : `${chosen.size} items`}?` : 'Delete';
+      deleteBtn.textContent = confirmDelete ? `Delete ${chosen.size === 1 ? [...chosen][0] : `${chosen.size} items`}?` : DuoDeskL10n.tr('Delete');
       deleteBtn.classList.toggle('danger', confirmDelete);
     }
 

@@ -97,7 +97,7 @@ UI.tab({
         updGet.hidden = !u.available;
         updNotes.hidden = !u.available;
         updUnskip.hidden = !u.available || !u.skipped;
-        updStatus.textContent = u.checking ? 'Checking…'
+        updStatus.textContent = u.checking ? DuoDeskL10n.tr('Checking…')
           : u.available
             ? (u.skipped ? u.latest + ' is available (skipped)' : u.latest + ' is available')
             : u.checkedAt ? 'Up to date' : '';

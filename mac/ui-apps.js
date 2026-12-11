@@ -40,7 +40,7 @@ UI.tab({
         const b = el('button', { class: `app-tile${open.has(a.id) ? ' running' : ''}`, title: st && st !== 'ok' ? `Couldn’t open: ${st}` : `Open ${a.name} on ${UI.peer(UI.state).name}` }, [
           UI.appIcon(a.icon),
           el('span', { class: 'app-name', text: a.name }),
-          el('span', { class: 'app-state', text: open.has(a.id) ? 'Open' : st === '' ? 'Opening…' : st && st !== 'ok' ? 'Failed' : '' }),
+          el('span', { class: 'app-state', text: open.has(a.id) ? DuoDeskL10n.tr('Open') : st === '' ? 'Opening…' : st && st !== 'ok' ? 'Failed' : '' }),
         ]);
         b.onclick = () => api.openPcApp(a.id);
         // Pin: keep it in the Dock (and Launchpad), like a Mac app.

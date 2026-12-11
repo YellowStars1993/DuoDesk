@@ -38,7 +38,7 @@ UI.tab({
       api.refreshDiscovery();
       refresh.disabled = true;
       refresh.textContent = 'Looking…';
-      setTimeout(() => { refresh.disabled = false; refresh.textContent = 'Refresh'; }, 1500);
+      setTimeout(() => { refresh.disabled = false; refresh.textContent = DuoDeskL10n.tr('Refresh'); }, 1500);
     }, 'small');
 
     // ---- hero ----
@@ -109,8 +109,8 @@ UI.tab({
     const ADB = { needsPair: ['bad', 'Pair once'], waitingWifi: ['bad', 'Off'], connecting: ['muted', 'Looking…'], missing: ['bad', 'Missing'], error: ['bad', 'Problem'] };
     const adbPill = el('span', { class: 'pill bad' });
     const adbRow = UI.row('Wireless debugging', '', [adbPill, UI.button('Try Again', () => api.phoneRetry(), 'small')]);
-    const adbCode = el('input', { type: 'text', placeholder: '123456', maxLength: 6, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing code' } });
-    const adbWhere = el('input', { type: 'text', placeholder: 'Address:port (optional)', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
+    const adbCode = el('input', { type: 'text', placeholder: '123456', maxLength: 6, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Pairing code') } });
+    const adbWhere = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Address:port (optional)'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
     const adbPair = UI.button('Pair', () => api.phonePair({ code: adbCode.value, where: adbWhere.value }), 'small primary');
     adbCode.onkeydown = adbWhere.onkeydown = (e) => { if (e.key === 'Enter') adbPair.click(); };
     const adbPairRow = UI.row('Pairing code', 'Or type it on the phone, in DuoDesk’s notification', [adbCode, adbWhere, adbPair]);
@@ -182,7 +182,7 @@ UI.tab({
       const d = s.discovery || { on: true, localNetwork: true };
       const blocked = !d.on || !d.localNetwork;
       discRow.hidden = !blocked;
-      discRow.label.textContent = 'Can’t look for computers on this network.';
+      discRow.label.textContent = DuoDeskL10n.tr('Can’t look for computers on this network.');
       discRow.setHint(!d.localNetwork ? 'Allow Local Network for DuoDesk, or connect by address.' : d.error);
       discFix.hidden = d.localNetwork;
       const pairedIds = new Set([...s.paired.map((x) => x.id), ...g.hosts.map((x) => x.id)]);
@@ -195,7 +195,7 @@ UI.tab({
           const label = online ? null : known ? 'Take over' : dev.os === 'mac' ? 'Pair' : 'Connect';
           const btn = label && UI.button(label, () => api.pairWith(dev.id), `small${dev.invited ? ' primary' : ''}`);
           const r = UI.row(dev.name, `${dev.address}${dev.invited ? ' · wants to connect' : ''}`,
-            [online ? el('span', { class: 'pill good', text: 'Connected' }) : known ? el('span', { class: 'pill muted', text: 'Paired' }) : null, btn]);
+            [online ? el('span', { class: 'pill good', text: DuoDeskL10n.tr('Connected') }) : known ? el('span', { class: 'pill muted', text: DuoDeskL10n.tr('Paired') }) : null, btn]);
           r.querySelector('.text').prepend(UI.osIcon(dev.os));
           r.classList.add('with-ico');
           return r;
@@ -213,7 +213,7 @@ UI.tab({
       linkLine.className = `hero-link ${c ? 'up' : ''}`;
       const connecting = ['connecting', 'reconnecting'].includes(g.status.state);
       linkText.textContent = c ? `${c.rttMs != null ? `${c.rttMs} ms · ` : ''}${UI.via(s)}`
-        : s.pairing || gp ? 'Pairing…' : connecting ? 'Connecting…' : 'Not connected';
+        : s.pairing || gp ? 'Pairing…' : connecting ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Not connected');
       const inp = s.input || { where: 'home' };
       const bad = s.serverError || (g.status.state === 'identity_changed' && g.status.message);
       status.textContent = bad
@@ -226,12 +226,12 @@ UI.tab({
       if (!bad && (gStopped || gBusy)) status.textContent = `${gStopped ? g.status.message || 'Disconnected' : gBusy}.`;
       discBtn.hidden = !c;
       againBtn.hidden = !(gStopped || gBusy);
-      againBtn.textContent = gBusy || (gStopped && g.status.message) ? 'Take over' : 'Connect';
+      againBtn.textContent = gBusy || (gStopped && g.status.message) ? DuoDeskL10n.tr('Take over') : DuoDeskL10n.tr('Connect');
       sessionBtns.hidden = discBtn.hidden && againBtn.hidden;
       status.classList.toggle('bad', !!bad);
       const n = s.net || {};
       wifiOn = (n.why || []).includes('user') || !!n.linked; // made for the screen or files too
-      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : 'Connect with Wi-Fi Direct';
+      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : DuoDeskL10n.tr('Connect with Wi-Fi Direct');
       wifiBtn.hidden = !c || !(wifiOn || c.transport === 'ble');
       hotspotBtn.hidden = !c || wifiOn || n.state === 'hotspot' || c.transport !== 'ble' || !UI.isPhone(s);
 
@@ -265,7 +265,7 @@ UI.tab({
         ? all.map((x) => {
           const online = c && c.id === x.id;
           const r = UI.row(x.name, online ? 'Connected' : `Last seen ${UI.ago(x.lastSeen)}`,
-            [online ? el('span', { class: 'pill good', text: 'Online' }) : null,
+            [online ? el('span', { class: 'pill good', text: DuoDeskL10n.tr('Online') }) : null,
               // Wake it over the network (it told us how while connected).
               !online && wk[x.id] ? UI.button(s.wake.last && s.wake.last.id === x.id && Date.now() - s.wake.last.at < 20000 ? 'Waking…' : 'Wake', () => api.wakePeer(x.id), 'small') : null,
               // Switch to it (nearby): whatever the session is now, it ends.

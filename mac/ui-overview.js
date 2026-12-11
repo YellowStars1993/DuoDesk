@@ -178,7 +178,7 @@ UI.tab({
       const d = s.discovery || { on: true, localNetwork: true };
       const blocked = !d.on || !d.localNetwork;
       discRow.hidden = !blocked;
-      discRow.label.textContent = 'Can’t look for computers on this network.';
+      discRow.label.textContent = DuoDeskL10n.tr('Can’t look for computers on this network.');
       discRow.setHint(!d.localNetwork ? 'Allow Local Network for DuoDesk, or connect by address.' : d.error);
       discFix.hidden = d.localNetwork;
       const pairedIds = new Set([...s.paired.map((x) => x.id), ...g.hosts.map((x) => x.id)]);
@@ -220,7 +220,7 @@ UI.tab({
       linkLine.className = `hero-link ${c ? 'up' : ''}`;
       const connecting = ['connecting', 'reconnecting'].includes(g.status.state);
       linkText.textContent = c ? `${c.rttMs != null ? `${c.rttMs} ms · ` : ''}${UI.via(s)}`
-        : s.pairing || gp ? 'Pairing…' : connecting ? 'Connecting…' : 'Not connected';
+        : s.pairing || gp ? 'Pairing…' : connecting ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Not connected');
       const inp = s.input || { where: 'home' };
       const bad = s.serverError || (g.status.state === 'identity_changed' && g.status.message);
       status.textContent = bad
@@ -233,12 +233,12 @@ UI.tab({
       if (!bad && (gStopped || gBusy)) status.textContent = `${gStopped ? g.status.message || 'Disconnected' : gBusy}.`;
       discBtn.hidden = !c;
       againBtn.hidden = !(gStopped || gBusy);
-      againBtn.textContent = gBusy || (gStopped && g.status.message) ? 'Take over' : 'Connect';
+      againBtn.textContent = gBusy || (gStopped && g.status.message) ? DuoDeskL10n.tr('Take over') : DuoDeskL10n.tr('Connect');
       sessionBtns.hidden = discBtn.hidden && againBtn.hidden;
       status.classList.toggle('bad', !!bad);
       const n = s.net || {};
       wifiOn = (n.why || []).includes('user') || !!n.linked; // made for the screen or files too
-      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : 'Connect with Wi-Fi Direct';
+      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : DuoDeskL10n.tr('Connect with Wi-Fi Direct');
       wifiBtn.hidden = !c || !(wifiOn || c.transport === 'ble');
       hotspotBtn.hidden = !c || wifiOn || n.state === 'hotspot' || c.transport !== 'ble' || !UI.isPhone(s);
 

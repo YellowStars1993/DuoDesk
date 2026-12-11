@@ -13,25 +13,28 @@ UI.qrPairCard = () => {
   let url = '';
   let until = 0;
   const showBtn = UI.button('Show QR Code', () => { open = !open; refresh(); }, 'small');
+  showBtn.dataset.qrPairToggle = '';
+  showBtn.setAttribute('aria-expanded', 'false');
   const row = UI.row('Pair a phone with a QR code', 'Scan it with the phone’s camera, or with Scan QR code in DuoDesk on the phone', [showBtn]);
-  const img = el('div', { class: 'qr-img', attrs: { role: 'img', 'aria-label': 'Pairing QR code' } });
+  const img = el('div', { class: 'qr-img', attrs: { role: 'img', 'aria-label': DuoDeskL10n.tr('Pairing QR code') } });
   const note = el('div', { class: 'hint' });
   const box = el('div', { class: 'qr-box' }, [img, el('div', { class: 'qr-text' }, [
     el('strong', { text: DuoDeskL10n.tr('Scan with your phone') }),
-    el('ol', {}, ['Open the camera, or DuoDesk › Scan QR code.', 'Point it at this code and open the link.', 'Click Allow here when it asks.'].map((t) => el('li', { text: t }))),
+    el('ol', {}, ['Open the camera, or DuoDesk › Scan QR code.', 'Point it at this code and open the link.', 'Click Allow here when it asks.'].map((t) => el('li', { text: DuoDeskL10n.tr(t) }))),
     note,
   ])]);
   box.hidden = true;
   const card = UI.card('', [row, box]);
 
   async function refresh() {
-    showBtn.textContent = open ? 'Hide' : 'Show QR Code';
+    showBtn.textContent = DuoDeskL10n.tr(open ? 'Hide' : 'Show QR Code');
+    showBtn.setAttribute('aria-expanded', String(open));
     box.hidden = !open;
     if (!open) return;
     const v = await api.qrPair();
     if (!v || !v.url) {
       img.replaceChildren();
-      note.textContent = (v && v.why) || 'Not ready yet';
+      note.textContent = DuoDeskL10n.tr((v && v.why) || 'Not ready yet');
       return;
     }
     if (v.url !== url) {
@@ -41,7 +44,7 @@ UI.qrPairCard = () => {
       img.replaceChildren(c);
     }
     until = v.until || 0;
-    note.textContent = 'A new code comes every 10 minutes. Only someone who sees this screen can use it.';
+    note.textContent = DuoDeskL10n.tr('A new code comes every 10 minutes. Only someone who sees this screen can use it.');
   }
   // A code that ran out is drawn again while it's shown.
   setInterval(() => { if (open && until && Date.now() > until) refresh(); }, 15000);

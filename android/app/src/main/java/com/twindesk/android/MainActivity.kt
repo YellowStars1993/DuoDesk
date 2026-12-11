@@ -198,9 +198,9 @@ fun App(core: Core, resumed: Int) {
             title = { Text(l10n("Turn on wireless debugging"), color = pal.text) },
             text = {
                 Text(
-                    "$name uses it for this device’s screen, its mouse and keyboard here, and sound. " +
-                        "Some phones (MIUI, HyperOS) switch it off after a Wi-Fi change, a screen lock or a restart.\n\n" +
-                        "Settings opens at Developer options: switch USB debugging and Wireless debugging on, then come back.",
+                    l10n("{arg0} uses it for this device’s screen, its mouse and keyboard here, and sound. ", name) +
+                        l10n("Some phones (MIUI, HyperOS) switch it off after a Wi-Fi change, a screen lock or a restart.") + "\n\n" +
+                        l10n("Settings opens at Developer options: switch USB debugging and Wireless debugging on, then come back."),
                     color = pal.muted,
                 )
             },
@@ -215,8 +215,8 @@ fun App(core: Core, resumed: Int) {
         AlertDialog(
             onDismissRequest = {},
             containerColor = pal.surface,
-            title = { Text("${inv.name} wants to pair", color = pal.text) },
-            text = { Text("Press Pair to pair this device with ${inv.name}. You’ll check that both show the same code.", color = pal.muted) },
+            title = { Text(l10n("{arg0} wants to pair", inv.name), color = pal.text) },
+            text = { Text(l10n("Press Pair to pair this device with {arg0}. You’ll check that both show the same code.", inv.name), color = pal.muted) },
             confirmButton = { TextButton(onClick = { core.pair(inv) }) { Text(l10n("Pair"), color = pal.accent) } },
             dismissButton = { TextButton(onClick = { core.dismissInvite() }) { Text(l10n("Not now"), color = pal.muted) } },
         )
@@ -225,10 +225,10 @@ fun App(core: Core, resumed: Int) {
         AlertDialog(
             onDismissRequest = {},
             containerColor = pal.surface,
-            title = { Text("Pair with ${p.name}?", color = pal.text) },
+            title = { Text(l10n("Pair with {arg0}?", p.name), color = pal.text) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Check that ${p.name} shows the same code.", color = pal.muted)
+                    Text(l10n("Check that {arg0} shows the same code.", p.name), color = pal.muted)
                     Text("${p.code.take(3)} ${p.code.drop(3)}", fontSize = 40.sp, fontFamily = GeistMono, fontWeight = FontWeight.Light, letterSpacing = 4.sp, color = pal.text)
                 }
             },
@@ -289,7 +289,7 @@ private fun Identity(core: Core, v: Int, logo: Int) {
                     when {
                         h != null -> h.name + " · " + core.net.via + (core.link.rttMs?.let { " · $it ms" } ?: "")
                         core.link.pair != null -> "Pairing…"
-                        core.link.state == "connecting" -> "Connecting…"
+                        core.link.state == "connecting" -> l10n("Connecting…")
                         else -> "Not connected"
                     },
                     color = pal.muted, fontSize = 12.5.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp),
@@ -381,7 +381,7 @@ private fun Secondary(label: String, onClick: () -> Unit) = SecondaryButton(labe
 @Composable
 private fun NotConnected(core: Core, v: Int) {
     @Suppress("UNUSED_EXPRESSION") v // redraw on every Core change (Compose skips unread parameters)
-    Note("Not connected. Connect to ${them(core)} on the Overview page.", "warn")
+    Note(l10n("Not connected. Connect to {arg0} on the Overview page.", them(core)), "warn")
 }
 
 // ---- Overview ----
@@ -400,7 +400,7 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
     else PageHead("Connection", listOf(me, ip).filter { it.isNotEmpty() }.joinToString(" · "))
 
     if (connection) core.invite?.let { inv ->
-        Note("${inv.name} wants to pair with this device.")
+        Note(l10n("{arg0} wants to pair with this device.", inv.name))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 16.dp)) {
             Primary("Pair") { core.pair(inv) }
             Secondary("Not now") { core.dismissInvite() }
@@ -411,22 +411,22 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when (p.phase) {
                     "code", "waiting" -> if (p.wired) {
-                        Text("On the USB cable. Click Allow on ${p.name}.", color = pal.text)
+                        Text(l10n("On the USB cable. Click Allow on {arg0}.", p.name), color = pal.text)
                         Secondary("Cancel") { link.cancelPairing() }
                     } else {
-                        Text("Check that ${p.name} shows the same code.", color = pal.text)
+                        Text(l10n("Check that {arg0} shows the same code.", p.name), color = pal.text)
                         Text("${p.code.take(3)} ${p.code.drop(3)}", fontSize = 40.sp, fontFamily = GeistMono, fontWeight = FontWeight.Light, letterSpacing = 4.sp, color = pal.text)
                         if (p.phase == "code") Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Primary("Codes match") { link.confirmCode() }
                             Secondary("Cancel") { link.cancelPairing() }
-                        } else Text("Waiting for Allow on ${p.name}…", color = pal.muted)
+                        } else Text(l10n("Waiting for Allow on {arg0}…", p.name), color = pal.muted)
                     }
                     "failed" -> {
                         Text(p.error, color = pal.bad)
                         Secondary("OK") { link.cancelPairing() }
                     }
                     else -> {
-                        Text(if (p.ble) "Connecting over Bluetooth…" else "Connecting…", color = pal.muted)
+                        Text(if (p.ble) "Connecting over Bluetooth…" else l10n("Connecting…"), color = pal.muted)
                         Secondary("Cancel") { link.cancelPairing() }
                     }
                 }
@@ -443,7 +443,7 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
                     if (host != null) SpecBrush else Brush.horizontalGradient(listOf(pal.trackOff, pal.trackOff)),
                 ))
                 Text(
-                    when { host != null -> listOfNotNull(core.net.via, link.rttMs?.let { "$it ms" }).joinToString(" · ").ifEmpty { "Connected" }; link.state == "connecting" -> "Connecting…"; link.pair != null -> "Pairing…"; else -> "Not connected" },
+                    when { host != null -> listOfNotNull(core.net.via, link.rttMs?.let { "$it ms" }).joinToString(" · ").ifEmpty { "Connected" }; link.state == "connecting" -> l10n("Connecting…"); link.pair != null -> "Pairing…"; else -> "Not connected" },
                     color = pal.muted, fontSize = 11.sp, maxLines = 2, lineHeight = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp),
                 )
             }
@@ -453,8 +453,8 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
             when {
                 host != null -> "Connected"
                 link.message.isNotEmpty() -> link.message
-                core.hosts().isNotEmpty() -> "Tap Connect, or click this device on your Mac."
-                else -> "Pick a computer below, or pair by address."
+                core.hosts().isNotEmpty() -> l10n("Tap Connect, or click this device on your Mac.")
+                else -> l10n("Pick a computer below, or pair by address.")
             },
             color = pal.muted, fontSize = 12.5.sp, lineHeight = 17.sp, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 14.dp),
@@ -468,9 +468,9 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                if (adbBle) "Wireless debugging: only available over Wi-Fi. You’re connected to ${host.name} over Bluetooth."
-                else if (core.adb.setupNeeded) "Wireless debugging isn’t set up. ${host.name} needs it to show this screen and control it through ADB."
-                else "Wireless debugging is off. ${host.name} needs it to show this screen and control it through ADB.",
+                if (adbBle) l10n("Wireless debugging: only available over Wi-Fi. You’re connected to {arg0} over Bluetooth.", host.name)
+                else if (core.adb.setupNeeded) l10n("Wireless debugging isn’t set up. {arg0} needs it to show this screen and control it through ADB.", host.name)
+                else l10n("Wireless debugging is off. {arg0} needs it to show this screen and control it through ADB.", host.name),
                 color = if (adbBle) pal.muted else pal.text, fontSize = 12.5.sp, lineHeight = 17.sp, modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             if (!adbBle) { if (core.adb.setupNeeded) Secondary("Set up") { Guide.open.value = true } else Secondary("Turn on") { core.adb.turnOn() } }
@@ -483,14 +483,14 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
             val wifiClick = { if (onWifi) core.net.drop() else core.net.need("user"); core.changed() }
             if (LocalConfiguration.current.screenWidthDp >= 600) {
                 Row(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-                    Primary("Show ${host.name}’s screen", show)
+                    Primary(l10n("Show {arg0}’s screen", host.name), show)
                     if (wifiLabel != null) Secondary(wifiLabel) { wifiClick() }
                     Secondary("Disconnect") { core.disconnect() }
                 }
             } else {
                 // A phone: one button per line, inside the card's padding.
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PrimaryButton("Show ${host.name}’s screen", Modifier.fillMaxWidth(), onClick = show)
+                    PrimaryButton(l10n("Show {arg0}’s screen", host.name), Modifier.fillMaxWidth(), onClick = show)
                     if (wifiLabel != null) SecondaryButton(wifiLabel, Modifier.fillMaxWidth()) { wifiClick() }
                     SecondaryButton("Disconnect", Modifier.fillMaxWidth()) { core.disconnect() }
                 }
@@ -513,7 +513,7 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
                 }
             }
         }
-        MacCard { BleSwitch(core, "Allow Nearby devices on the General page", first = true) }
+        MacCard { BleSwitch(core, l10n("Allow Nearby devices on the General page"), first = true) }
     }
 
     if (!connection && host != null) {
@@ -534,7 +534,7 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
                 SwitchRow("Sound", soundHint(core), core.sync.get("audio", "out"), first = true) { core.sync.set("audio", "out", it) }
                 SoundStart(core)
                 SwitchRow("Clipboard", "", core.sync.get("clipboard", "out")) { core.sync.set("clipboard", "out", it) }
-                SwitchRow("Notifications", if (core.notifs.hasAccess) "" else if (!core.notifs.supported) "Needs DuoDesk with notifications (Notifications page)" else "Needs Notification access (General)", core.sync.get("notifs", "out")) { core.sync.set("notifs", "out", it) }
+                SwitchRow("Notifications", if (core.notifs.hasAccess) "" else if (!core.notifs.supported) l10n("Needs DuoDesk with notifications (Notifications page)") else "Needs Notification access (General)", core.sync.get("notifs", "out")) { core.sync.set("notifs", "out", it) }
                 // Calls, Messages and Photos, when the computer has them: what each needs is asked for as it's switched on.
                 if (core.hub.peer) for (what in listOf("calls", "messages", "media", "files")) {
                     val perm = core.hub.perm(what)
@@ -543,15 +543,15 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
                         Hub.label(what),
                         when {
                             perm == "none" && what == "files" -> "Needs Android 11 or later"
-                            perm == "none" -> "Needs DuoDesk with notifications (Notifications page)"
-                            on && perm == "ask" && what == "files" -> "Allow All files access: switch it on again"
-                            on && perm == "ask" -> "Tap Allow on the prompt, or switch it on again"
-                            on && perm == "partial" && what == "media" -> "Only the photos you chose"
-                            on && perm == "partial" -> "Some access is missing: switch it on again to allow it"
-                            what == "calls" -> "Answer and make calls on ${host.name}"
-                            what == "messages" -> "Read and send texts on ${host.name}"
-                            what == "files" -> "Browse this phone’s storage on ${host.name}, no ADB"
-                            else -> "See and save them on ${host.name}"
+                            perm == "none" -> l10n("Needs DuoDesk with notifications (Notifications page)")
+                            on && perm == "ask" && what == "files" -> l10n("Allow All files access: switch it on again")
+                            on && perm == "ask" -> l10n("Tap Allow on the prompt, or switch it on again")
+                            on && perm == "partial" && what == "media" -> l10n("Only the photos you chose")
+                            on && perm == "partial" -> l10n("Some access is missing: switch it on again to allow it")
+                            what == "calls" -> l10n("Answer and make calls on {arg0}", host.name)
+                            what == "messages" -> l10n("Read and send texts on {arg0}", host.name)
+                            what == "files" -> l10n("Browse this phone’s storage on {arg0}, no ADB", host.name)
+                            else -> l10n("See and save them on {arg0}", host.name)
                         },
                         on, enabled = perm != "none",
                     ) {
@@ -573,7 +573,7 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
         var first = false
         for (h in hosts) {
             val near = core.isNear(h.id)
-            MacRow(h.name, if (link.state == "connecting" && link.host?.id == h.id) "Connecting…" else if (near && !core.discovery.found.containsKey(h.id)) "Nearby over Bluetooth · paired" else if (near) "Nearby · paired" else "Paired · not nearby", first, localizeLabel = false) {
+            MacRow(h.name, if (link.state == "connecting" && link.host?.id == h.id) l10n("Connecting…") else if (near && !core.discovery.found.containsKey(h.id)) "Nearby over Bluetooth · paired" else if (near) "Nearby · paired" else "Paired · not nearby", first, localizeLabel = false) {
                 TextButton(onClick = { core.forget(h.id) }) { Text(l10n("Forget"), color = pal.bad) }
                 // Nearby: Take over (a phone's hello takes the computer from whoever has it).
                 Primary(if (near) "Take over" else "Connect") { core.connect(h) }
@@ -584,8 +584,8 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
             MacRow(f.name, "${if (f.os == "mac") "Mac" else if (f.os == "linux") "Linux" else "PC"} · ${if (f.address.startsWith("ble:") || f.address.startsWith("blp:")) "Bluetooth" else f.address}", first, localizeLabel = false) { Secondary("Pair") { core.pair(f) } }
             first = false
         }
-        if (first) MacRow("Looking for computers…", if (core.bleOn && core.ble.allowed()) "Open DuoDesk on your computer (same Wi-Fi, or Bluetooth on)" else "Open DuoDesk on your computer (same Wi-Fi)", true)
-        BleSwitch(core, "Allow Nearby devices on the General page")
+        if (first) MacRow("Looking for computers…", if (core.bleOn && core.ble.allowed()) l10n("Open DuoDesk on your computer (same Wi-Fi, or Bluetooth on)") else l10n("Open DuoDesk on your computer (same Wi-Fi)"), true)
+        BleSwitch(core, l10n("Allow Nearby devices on the General page"))
         var addr by remember { mutableStateOf("") }
         Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(pal.line))
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -635,14 +635,14 @@ fun scanQr(ctx: android.content.Context) {
         val opts = com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions.Builder()
             .setBarcodeFormats(com.google.mlkit.vision.barcode.common.Barcode.FORMAT_QR_CODE).build()
         com.google.mlkit.vision.codescanner.GmsBarcodeScanning.getClient(ctx, opts).startScan()
-            .addOnSuccessListener { b -> if (!QrActivity.open(ctx, b.rawValue.orEmpty())) android.widget.Toast.makeText(ctx, "That isn’t a DuoDesk pairing code", android.widget.Toast.LENGTH_SHORT).show() }
+            .addOnSuccessListener { b -> if (!QrActivity.open(ctx, b.rawValue.orEmpty())) android.widget.Toast.makeText(ctx, localizedText(ctx, "That isn’t a DuoDesk pairing code"), android.widget.Toast.LENGTH_SHORT).show() }
             .addOnFailureListener { openCamera(ctx) }
     }.isSuccess
     if (!ok) openCamera(ctx)
 }
 
 private fun openCamera(ctx: android.content.Context) {
-    android.widget.Toast.makeText(ctx, "Scan it with the camera app: it opens DuoDesk", android.widget.Toast.LENGTH_LONG).show()
+    android.widget.Toast.makeText(ctx, localizedText(ctx, "Scan it with the camera app: it opens DuoDesk"), android.widget.Toast.LENGTH_LONG).show()
     runCatching { ctx.startActivity(Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
@@ -655,11 +655,11 @@ private fun BleSwitch(core: Core, askHint: String, first: Boolean = false) {
     val link = core.link
     val allowed = (Ble.permissions() + BleServe.permissions() + Direct.permission()).all { ctx.checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED }
     SwitchRow("Bluetooth with computers", when {
-        !core.bleOn -> "Only computers on this network or a USB cable connect"
-        !core.ble.radioOn -> "Bluetooth is off on this device"
+        !core.bleOn -> l10n("Only computers on this network or a USB cable connect")
+        !core.ble.radioOn -> l10n("Bluetooth is off on this device")
         !allowed -> askHint
-        core.bleWifiOff && link.connected && core.net.via == "Wi-Fi" -> "Off while you’re on the same Wi-Fi as $name, on again if it drops"
-        else -> "Connects to $name over Bluetooth when it isn’t on this network. Files and screens move to a direct Wi-Fi link for a while"
+        core.bleWifiOff && link.connected && core.net.via == "Wi-Fi" -> l10n("Off while you’re on the same Wi-Fi as {arg0}, on again if it drops", name)
+        else -> l10n("Connects to {arg0} over Bluetooth when it isn’t on this network. Files and screens move to a direct Wi-Fi link for a while", name)
     }, core.bleOn, first = first) { core.store.setFlag("ble", it); core.changed() }
 }
 
@@ -688,9 +688,9 @@ private fun WifiGate(core: Core, what: String) {
     val moving = n.state in listOf("asking", "hosting", "joining")
     Note(
         when {
-            moving -> "$what is only available over Wi-Fi Direct. Connecting…"
-            n.state == "failed" -> "$what is only available over Wi-Fi Direct. ${n.error.ifEmpty { "Wi-Fi Direct didn’t come up" }}"
-            else -> "$what is only available over Wi-Fi Direct (or the same Wi-Fi network): you’re connected over Bluetooth."
+            moving -> l10n("{arg0} is only available over Wi-Fi Direct. Connecting…", l10n(what))
+            n.state == "failed" -> l10n("{arg0} is only available over Wi-Fi Direct.", l10n(what)) + " " + n.error.ifEmpty { l10n("Wi-Fi Direct didn’t come up") }
+            else -> l10n("{arg0} is only available over Wi-Fi Direct (or the same Wi-Fi network): you’re connected over Bluetooth.", l10n(what))
         },
         "warn",
     )
@@ -714,27 +714,27 @@ private fun HubHead(core: Core, v: Int, what: String, title: String, desc: Strin
         if (it && perm != "ok") hub.askHere(what)
     }
     if (core.host == null) { NotConnected(core, v); return false }
-    if (!hub.peer) { Note("DuoDesk on $name needs to be up to date for $title.", "warn"); return false }
+    if (!hub.peer) { Note(l10n("DuoDesk on {arg0} needs to be up to date for {arg1}.", name, l10n(title)), "warn"); return false }
     when {
-        perm == "none" && what == "files" -> Note("File access needs Android 11 or later. Mount on $name works through ADB instead.", "warn")
-        perm == "none" -> Note("$title needs DuoDesk with notifications: Android doesn’t let downloaded apps read texts. $name installs it once wireless debugging is set up (its Phone page › Install). Your settings and pairing stay.", "warn")
-        !on -> Note("Off. Switch it on here or on $name.")
+        perm == "none" && what == "files" -> Note(l10n("File access needs Android 11 or later. Mount on {arg0} works through ADB instead.", name), "warn")
+        perm == "none" -> Note(l10n("{arg0} needs DuoDesk with notifications: Android doesn’t let downloaded apps read texts. {arg1} installs it once wireless debugging is set up (its Phone page › Install). Your settings and pairing stay.", title, name), "warn")
+        !on -> Note(l10n("Off. Switch it on here or on {arg0}.", name))
         perm == "ask" -> {
             Note(
                 when (what) {
-                    "files" -> "Allow All files access, so $name can browse this phone’s storage. DuoDesk reads and writes the files itself: no ADB."
-                    "media" -> "Allow photos and videos, so $name can show them."
-                    else -> "Allow what $title needs: ${Hub.wanted(what).size} permissions, asked for once."
+                    "files" -> l10n("Allow All files access, so {arg0} can browse this phone’s storage. DuoDesk reads and writes the files itself: no ADB.", name)
+                    "media" -> l10n("Allow photos and videos, so {arg0} can show them.", name)
+                    else -> l10n("Allow what {arg0} needs: {arg1} permissions, asked for once.", title, Hub.wanted(what).size)
                 },
                 "warn",
             )
             Row(Modifier.padding(bottom = 14.dp)) { Primary("Allow") { hub.askHere(what) } }
         }
         perm == "partial" -> {
-            Note(if (what == "media") "Only the photos you chose show on $name." else "Some of $title needs more: allow the rest to use all of it.")
+            Note(if (what == "media") l10n("Only the photos you chose show on {arg0}.", name) else l10n("Some of {arg0} needs more: allow the rest to use all of it.", title))
             Row(Modifier.padding(bottom = 14.dp)) { Secondary("Allow more") { hub.askHere(what) } }
         }
-        else -> Note("On: $title from this phone on $name.")
+        else -> Note(l10n("On: {arg0} from this phone on {arg1}.", title, name))
     }
     return on && perm != "none"
 }
@@ -742,10 +742,10 @@ private fun HubHead(core: Core, v: Int, what: String, title: String, desc: Strin
 @Composable
 private fun CallsPage(core: Core, v: Int) {
     val name = them(core)
-    if (!HubHead(core, v, "calls", "Calls", "Answer, make and end this phone’s calls on ${them(core)}.")) return
+    if (!HubHead(core, v, "calls", "Calls", l10n("Answer, make and end this phone’s calls on {arg0}.", them(core)))) return
     MacCard("On $name") {
-        MacRow("Answer and decline", "A window on $name when this phone rings", first = true)
-        MacRow("Make calls", "The number pad, contacts and recent calls on $name’s Calls page")
+        MacRow("Answer and decline", l10n("A window on {arg0} when this phone rings", name), first = true)
+        MacRow("Make calls", l10n("The number pad, contacts and recent calls on {arg0}’s Calls page", name))
     }
     // The computer as this phone's headset: paired over classic Bluetooth by the person, in Bluetooth
     // settings (TwinDesk doesn't pair them itself). Forget at the bottom.
@@ -757,14 +757,14 @@ private fun CallsPage(core: Core, v: Int) {
         MacRow(
             "Bluetooth",
             when {
-                !allowed -> "Allow Nearby devices so DuoDesk sees this phone’s pairing with $name"
-                !bt.optBoolean("radio", true) -> "Bluetooth is off on this phone"
-                bt.optBoolean("bonding") -> "Pairing… Confirm the code here and on $name"
-                bt.optBoolean("forget") -> "Forget $name in Bluetooth settings here (Android keeps the old pairing for itself), then pair them again there"
-                bonded -> "Paired with $name: calls can play there"
-                bt.optBoolean("le") -> "Paired over Bluetooth LE only, which can’t carry a call: Forget, then pair them again in Bluetooth settings"
+                !allowed -> l10n("Allow Nearby devices so DuoDesk sees this phone’s pairing with {arg0}", name)
+                !bt.optBoolean("radio", true) -> l10n("Bluetooth is off on this phone")
+                bt.optBoolean("bonding") -> l10n("Pairing… Confirm the code here and on {arg0}", name)
+                bt.optBoolean("forget") -> l10n("Forget {arg0} in Bluetooth settings here (Android keeps the old pairing for itself), then pair them again there", name)
+                bonded -> l10n("Paired with {arg0}: calls can play there", name)
+                bt.optBoolean("le") -> l10n("Paired over Bluetooth LE only, which can’t carry a call: Forget, then pair them again in Bluetooth settings")
                 !hub.btKnown -> "Waiting for $name…"
-                else -> "Not paired with $name over classic Bluetooth: pair them in Bluetooth settings (here: Pair new device, or Add device on $name). DuoDesk connects once they are"
+                else -> l10n("Not paired with {arg0} over classic Bluetooth: pair them in Bluetooth settings (here: Pair new device, or Add device on {arg0}). DuoDesk connects once they are", name)
             },
             first = true,
         ) {
@@ -781,10 +781,10 @@ private fun CallsPage(core: Core, v: Int) {
 @Composable
 private fun MessagesPage(core: Core, v: Int) {
     val name = them(core)
-    if (!HubHead(core, v, "messages", "Messages", "Read and send this phone’s texts on ${them(core)}.")) return
+    if (!HubHead(core, v, "messages", "Messages", l10n("Read and send this phone’s texts on {arg0}.", them(core)))) return
     MacCard("On $name") {
-        MacRow("Conversations", "Texts and MMS pictures on $name’s Messages page", first = true)
-        MacRow("New texts", "Counted on the Messages tab on $name")
+        MacRow("Conversations", l10n("Texts and MMS pictures on {arg0}’s Messages page", name), first = true)
+        MacRow("New texts", l10n("Counted on the Messages tab on {arg0}", name))
     }
 }
 
@@ -792,10 +792,10 @@ private fun MessagesPage(core: Core, v: Int) {
 private fun PhotosPage(core: Core, v: Int) {
     val name = them(core)
     WifiGate(core, "Photos on $name")
-    if (!HubHead(core, v, "media", "Photos", "See this phone’s photos and videos on ${them(core)} and copy them there.")) return
+    if (!HubHead(core, v, "media", "Photos", l10n("See this phone’s photos and videos on {arg0} and copy them there.", them(core)))) return
     MacCard("On $name") {
-        MacRow("Photos, videos and screenshots", "Newest first on $name’s Photos page", first = true)
-        MacRow("Save", "Copies go to $name’s Downloads")
+        MacRow("Photos, videos and screenshots", l10n("Newest first on {arg0}’s Photos page", name), first = true)
+        MacRow("Save", l10n("Copies go to {arg0}’s Downloads", name))
     }
 }
 
@@ -803,10 +803,10 @@ private fun PhotosPage(core: Core, v: Int) {
 private fun FileAccessPage(core: Core, v: Int) {
     val name = them(core)
     WifiGate(core, "Phone Files on $name")
-    if (HubHead(core, v, "files", "File access", "Browse this phone’s storage on ${them(core)}, and copy files both ways.")) MacCard("On $name") {
-        MacRow("Phone Files", "Folders, Save to $name, Upload, New folder, Rename, Delete", first = true)
-        MacRow("No ADB", "DuoDesk reads and writes the files itself with All files access. Mount on $name is the ADB way")
-        MacRow("Where", "On USB, Wi-Fi or Wi-Fi Direct. Over Bluetooth $name says so, with Connect with Wi-Fi Direct")
+    if (HubHead(core, v, "files", "File access", l10n("Browse this phone’s storage on {arg0}, and copy files both ways.", them(core)))) MacCard("On $name") {
+        MacRow("Phone Files", l10n("Folders, Save to {arg0}, Upload, New folder, Rename, Delete", name), first = true)
+        MacRow("No ADB", l10n("DuoDesk reads and writes the files itself with All files access. Mount on {arg0} is the ADB way", name))
+        MacRow("Where", l10n("On USB, Wi-Fi or Wi-Fi Direct. Over Bluetooth {arg0} says so, with Connect with Wi-Fi Direct", name))
     }
     if (core.host != null) SharedFolders(core, v)
 }
@@ -825,10 +825,10 @@ private fun SharedFolders(core: Core, v: Int) {
         SwitchRow(
             "Share a folder with $name",
             when {
-                !sh.allowed -> "Needs All files access (above)"
-                ble && sh.on -> "${sh.shown()}: $name opens it over Wi-Fi Direct"
+                !sh.allowed -> l10n("Needs All files access (above)")
+                ble && sh.on -> l10n("{arg0}: {arg1} opens it over Wi-Fi Direct", sh.shown(), name)
                 sh.error.isNotEmpty() -> "Couldn’t share: ${sh.error}"
-                sh.on && sh.serving -> "${sh.shown()}: open on $name (Phone Files › Shared folders)"
+                sh.on && sh.serving -> l10n("{arg0}: open on {arg1} (Phone Files › Shared folders)", sh.shown(), name)
                 else -> sh.shown()
             },
             sh.on, first = true,
@@ -841,11 +841,11 @@ private fun SharedFolders(core: Core, v: Int) {
         MacRow(
             "$name’s shared folder",
             when {
-                ble && sh.opening -> "Connecting with Wi-Fi Direct…"
-                ble && sh.pcServe -> "Open connects with Wi-Fi Direct"
+                ble && sh.opening -> l10n("Connecting with Wi-Fi Direct…")
+                ble && sh.pcServe -> l10n("Open connects with Wi-Fi Direct")
                 pc != null -> "“${pc.name}” in the Files app and every app’s file picker"
                 sh.pcServe -> "Opening…"
-                else -> "Off: switch it on to see a folder of $name in the Files app"
+                else -> l10n("Off: switch it on to see a folder of {arg0} in the Files app", name)
             },
         ) {
             if (pc != null) Primary("Open") { openPcShare(ctx) }
@@ -885,7 +885,7 @@ private fun CameraPage(core: Core, v: Int) {
     val shown = if (cam.on) cam.facing ?: facing else facing
     PageHead(
         "Camera",
-        "This device’s camera on $name: in DuoDesk there, and as a camera its apps can pick.",
+        l10n("This device’s camera on {arg0}: in DuoDesk there, and as a camera its apps can pick.", name),
         master = if (host != null && (canShow || cam.on)) cam.on else null,
         onMaster = { adb.cameraOnComputer(it, facing) },
     )
@@ -893,7 +893,7 @@ private fun CameraPage(core: Core, v: Int) {
     MacCard("This camera on $name") {
         MacRow(
             "Camera",
-            if (cam.on) "Switching takes a moment" else "The one it starts with",
+            if (cam.on) "Switching takes a moment" else l10n("The one it starts with"),
             first = true,
         ) {
             SingleChoiceSegmentedButtonRow {
@@ -910,17 +910,17 @@ private fun CameraPage(core: Core, v: Int) {
         MacRow(
             "On $name",
             when {
-                !canShow -> "Needs wireless debugging: set it up from Overview"
+                !canShow -> l10n("Needs wireless debugging: set it up from Overview")
                 cam.error.isNotEmpty() -> "It stopped: ${cam.error}"
-                cam.on && cam.virtual -> "Running as “DuoDesk Camera”: in Zoom, Teams or the browser there, choose only that one"
-                cam.on -> "In DuoDesk’s Camera page there. Its Virtual camera makes it a camera other apps can pick"
+                cam.on && cam.virtual -> l10n("Running as “DuoDesk Camera”: in Zoom, Teams or the browser there, choose only that one")
+                cam.on -> l10n("In DuoDesk’s Camera page there. Its Virtual camera makes it a camera other apps can pick")
                 else -> "Off"
             },
         )
     }
     Note(
-        if (cam.virtual) "$name’s Virtual camera is on: apps there see this camera as “DuoDesk Camera”."
-        else "Turn on Virtual camera in DuoDesk’s Camera page on $name to use this camera as a real camera in its apps (Zoom, Teams, the browser…).",
+        if (cam.virtual) l10n("{arg0}’s Virtual camera is on: apps there see this camera as “DuoDesk Camera”.", name)
+        else l10n("Turn on Virtual camera in DuoDesk’s Camera page on {arg0} to use this camera as a real camera in its apps (Zoom, Teams, the browser…).", name),
     )
 }
 
@@ -932,7 +932,7 @@ private fun ScreenPage(core: Core, v: Int) {
     val s = core.screen
     val ctx = LocalContext.current
     val name = them(core)
-    PageHead("Screen", "Use this device as a screen for $name: its own screen (Mirror), or a second one (Extend).")
+    PageHead("Screen", l10n("Use this device as a screen for {arg0}: its own screen (Mirror), or a second one (Extend).", name))
     if (host == null) return NotConnected(core, v)
     // The other way round: this device's screen in a window on the computer, over wireless debugging.
     // Paired now or before: the computer brings it back by itself (on Bluetooth, onto Wi-Fi first).
@@ -940,11 +940,11 @@ private fun ScreenPage(core: Core, v: Int) {
     val canShow = adb.paired || adb.known
     MacCard("This screen on $name") {
         MacRow(
-            "Show this screen on $name",
+            l10n("Show this screen on {arg0}", name),
             when {
-                !canShow -> "Needs wireless debugging: set it up from Overview"
-                adb.viewed -> "This device’s windows are open on $name. Close shuts them"
-                else -> "In a window there, with its mouse and keyboard"
+                !canShow -> l10n("Needs wireless debugging: set it up from Overview")
+                adb.viewed -> l10n("This device’s windows are open on {arg0}. Close shuts them", name)
+                else -> l10n("In a window there, with its mouse and keyboard")
             },
             first = true,
         ) {
@@ -954,16 +954,16 @@ private fun ScreenPage(core: Core, v: Int) {
     }
     Note(
         when {
-            !s.sharing -> "$name isn’t sharing its screen."
-            s.mode == "extend" -> "$name shares a second screen the size of this one (Extend)."
-            else -> "$name shares its own screen (Mirror)."
+            !s.sharing -> l10n("{arg0} isn’t sharing its screen.", name)
+            s.mode == "extend" -> l10n("{arg0} shares a second screen the size of this one (Extend).", name)
+            else -> l10n("{arg0} shares its own screen (Mirror).", name)
         },
     )
     MacCard {
-        MacRow("Show $name’s screen", "Full screen. Tap the handle at the top for Mirror, Extend and the keyboard", first = true) {
+        MacRow(l10n("Show {arg0}’s screen", name), l10n("Full screen. Tap the handle at the top for Mirror, Extend and the keyboard"), first = true) {
             Primary("Open") { ctx.startActivity(Intent(ctx, ViewerActivity::class.java)) }
         }
-        if (s.remote) MacRow("Mode", "Extend makes $name a second screen the size of this one") {
+        if (s.remote) MacRow("Mode", l10n("Extend makes {arg0} a second screen the size of this one", name)) {
             // A phone: Mirror and Extend across the row's width, under the label.
             SingleChoiceSegmentedButtonRow(if (LocalConfiguration.current.screenWidthDp < 600) Modifier.fillMaxWidth() else Modifier) {
                 val modes = listOf("mirror" to "Mirror", "extend" to "Extend")
@@ -971,7 +971,7 @@ private fun ScreenPage(core: Core, v: Int) {
                     SegmentedButton(selected = s.sharing && s.mode == m, onClick = { s.control(share = true, mode = m) }, shape = SegmentedButtonDefaults.itemShape(i, modes.size)) { Text(label) }
                 }
             }
-        } else MacRow("Mode", "$name starts and switches its sharing itself")
+        } else MacRow("Mode", l10n("{arg0} starts and switches its sharing itself", name))
         if (s.sharing && s.remote) MacRow("Sharing", "") { Secondary("Stop") { s.control(share = false) } }
     }
     MacCard("Touch") {
@@ -979,7 +979,7 @@ private fun ScreenPage(core: Core, v: Int) {
         SwitchRow("Touchpad", "Slide to move the pointer; sliding never clicks. Off: the pointer goes where you touch", pad, first = true) { s.setOpt("screen.touchpad", it) }
         if (pad) {
             MacRow("Slide", "Move the pointer")
-            MacRow("Tap", if (core.remote.tapClick) "Left click" else "Nothing (Remote › Tap to click is off)")
+            MacRow("Tap", if (core.remote.tapClick) "Left click" else l10n("Nothing (Remote › Tap to click is off)"))
             MacRow("Hold", "Right click")
             MacRow("Two fingers", "Scroll")
         } else {
@@ -988,14 +988,14 @@ private fun ScreenPage(core: Core, v: Int) {
             MacRow("Drag", "Drag (select, move windows)")
             MacRow("Two fingers", "Scroll")
         }
-        if (!s.inputOn) MacRow("Input is off", "$name doesn’t take input from here (its Share screen › Receive input)")
+        if (!s.inputOn) MacRow("Input is off", l10n("{arg0} doesn’t take input from here (its Share screen › Receive input)", name))
     }
     MacCard("Stylus") {
-        SwitchRow("Pen", "Pressure, tilt, the eraser and the side button, as a drawing tablet on $name; your hand on the screen does nothing while the pen is near. Off: the stylus is a mouse", core.store.flag("screen.pen", true), first = true) { s.setOpt("screen.pen", it) }
+        SwitchRow("Pen", l10n("Pressure, tilt, the eraser and the side button, as a drawing tablet on {arg0}; your hand on the screen does nothing while the pen is near. Off: the stylus is a mouse", name), core.store.flag("screen.pen", true), first = true) { s.setOpt("screen.pen", it) }
     }
     MacCard("Playback") {
-        SwitchRow("$name’s sound with the screen", "When $name shares sound with its screen", core.store.flag("screen.sound", false), first = true) { s.setOpt("screen.sound", it) }
-        SwitchRow("Smooth", "Even motion, about one frame later. Off: each frame the moment it arrives", core.store.flag("screen.smooth", false)) { s.setOpt("screen.smooth", it) }
+        SwitchRow(l10n("{arg0}’s sound with the screen", name), l10n("When {arg0} shares sound with its screen", name), core.store.flag("screen.sound", false), first = true) { s.setOpt("screen.sound", it) }
+        SwitchRow("Smooth", l10n("Even motion, about one frame later. Off: each frame the moment it arrives"), core.store.flag("screen.smooth", false)) { s.setOpt("screen.smooth", it) }
     }
 }
 
@@ -1010,7 +1010,7 @@ private fun CursorPage(core: Core, v: Int) {
     // Over Bluetooth (pair.sync "ble", the computer's kvm.js): off, nothing crosses while the session runs through Bluetooth.
     val paused = core.link.ble && core.sync.value("ble") == "false"
     val shared = core.kvm.linked && core.sync.get("cursor", "in") && !paused
-    PageHead("Cursor", "Move $name’s pointer off the edge of its screen to use this device.", if (host != null) shared else null) {
+    PageHead("Cursor", l10n("Move {arg0}’s pointer off the edge of its screen to use this device.", name), if (host != null) shared else null) {
         // Through Bluetooth, with cursor sharing on, the switch is Over Bluetooth: off there leaves it on for Wi-Fi.
         if (core.link.ble && core.kvm.linked && core.sync.get("cursor", "in")) core.sync.setValue("ble", it)
         else {
@@ -1027,14 +1027,14 @@ private fun CursorPage(core: Core, v: Int) {
     val adbMissing = !viaPhone && !adbOn
     Note(
         when {
-            viaPhone && !core.input.supported -> "This build of DuoDesk can’t use Accessibility: Android’s Play Protect blocks downloaded apps that can. " +
-                "Use wireless debugging, or once it’s set up, $name installs DuoDesk with notifications, which can (on $name, Phone page › Install)."
-            viaPhone && !core.input.on -> "Allow DuoDesk in Accessibility, so $name’s pointer can tap and type here."
-            adbMissing -> "$name moves the pointer here through wireless debugging, which is off. Or choose Accessibility below."
-            !core.pointer.allowed -> "Allow “Show the pointer” in General › Setup to see $name’s pointer here."
-            !core.kvm.linked -> "Cursor sharing is off. Double-tap ${core.kvm.hotkey} on $name to turn it on."
-            paused -> "Cursor sharing is off over Bluetooth. It comes back on Wi-Fi, or double-tap ${core.kvm.hotkey} on $name to turn it on."
-            else -> "Push $name’s pointer past its edge to come here. Double-tap ${core.kvm.hotkey} to take everything back."
+            viaPhone && !core.input.supported -> l10n("This build of DuoDesk can’t use Accessibility: Android’s Play Protect blocks downloaded apps that can. ") +
+                l10n("Use wireless debugging, or once it’s set up, {arg0} installs DuoDesk with notifications, which can (on {arg0}, Phone page › Install).", name)
+            viaPhone && !core.input.on -> l10n("Allow DuoDesk in Accessibility, so {arg0}’s pointer can tap and type here.", name)
+            adbMissing -> l10n("{arg0} moves the pointer here through wireless debugging, which is off. Or choose Accessibility below.", name)
+            !core.pointer.allowed -> l10n("Allow “Show the pointer” in General › Setup to see {arg0}’s pointer here.", name)
+            !core.kvm.linked -> l10n("Cursor sharing is off. Double-tap {arg0} on {arg1} to turn it on.", core.kvm.hotkey, name)
+            paused -> l10n("Cursor sharing is off over Bluetooth. It comes back on Wi-Fi, or double-tap {arg0} on {arg1} to turn it on.", core.kvm.hotkey, name)
+            else -> l10n("Push {arg0}’s pointer past its edge to come here. Double-tap {arg1} to take everything back.", name, core.kvm.hotkey)
         },
         if (adbMissing || viaPhone && !core.input.on || !core.pointer.allowed) "warn" else "info",
     )
@@ -1049,12 +1049,12 @@ private fun CursorPage(core: Core, v: Int) {
     }
     MacCard {
         DirHead(name, false, me, true)
-        SwitchRow("Use $name’s mouse and keyboard on $me", "Push the pointer past the edge", core.sync.get("cursor", "in"), first = true) { core.sync.set("cursor", "in", it) }
+        SwitchRow(l10n("Use {arg0}’s mouse and keyboard on {arg1}", name, me), "Push the pointer past the edge", core.sync.get("cursor", "in"), first = true) { core.sync.set("cursor", "in", it) }
         MacRow("Through", when {
-            core.input.via == "auto" && core.input.effective == "adb" -> "Automatic: ADB, wireless debugging is on"
-            core.input.via == "auto" -> "Automatic: Accessibility until wireless debugging is on"
-            core.input.via == "phone" -> "Accessibility: DuoDesk taps and types itself, over Wi-Fi, Wi-Fi Direct or Bluetooth. No developer options"
-            else -> "ADB (wireless debugging): full control. Over Bluetooth without it, Accessibility"
+            core.input.via == "auto" && core.input.effective == "adb" -> l10n("Automatic: ADB, wireless debugging is on")
+            core.input.via == "auto" -> l10n("Automatic: Accessibility until wireless debugging is on")
+            core.input.via == "phone" -> l10n("Accessibility: DuoDesk taps and types itself, over Wi-Fi, Wi-Fi Direct or Bluetooth. No developer options")
+            else -> l10n("ADB (wireless debugging): full control. Over Bluetooth without it, Accessibility")
         }) {
             SingleChoiceSegmentedButtonRow {
                 val ways = listOf("adb" to "ADB", "phone" to "Accessibility")
@@ -1064,7 +1064,7 @@ private fun CursorPage(core: Core, v: Int) {
             }
         }
     }
-    MacCard("Where $name is") { LayoutPicker(me, name, core.kvm.macSide) { core.kvm.setMacSide(it) } }
+    MacCard(l10n("Where {arg0} is", name)) { LayoutPicker(me, name, core.kvm.macSide) { core.kvm.setMacSide(it) } }
     MacCard("Feel") {
         val speed = core.sync.value("speed").toFloatOrNull() ?: 1f
         MacRow("Pointer speed here", "", first = true) {
@@ -1079,7 +1079,7 @@ private fun CursorPage(core: Core, v: Int) {
         MacRow("Middle click", "Home")
     }
     MacCard("Not on the same network") {
-        SwitchRow("Over Bluetooth", "When $name isn’t on this network and you’re connected through Bluetooth (slower). Off: nothing crosses until you’re on Wi-Fi again. The same on both",
+        SwitchRow("Over Bluetooth", l10n("When {arg0} isn’t on this network and you’re connected through Bluetooth (slower). Off: nothing crosses until you’re on Wi-Fi again. The same on both", name),
             core.sync.value("ble") != "false", first = true) { core.sync.setValue("ble", it) }
     }
 }
@@ -1095,9 +1095,9 @@ private fun KeyboardPage(core: Core, v: Int) {
     val on = core.sync.value("keyboard") == "true"
     PageHead("Keyboard", "Type on whichever device the pointer is on.", if (host != null) on else null) { core.sync.setValue("keyboard", it) }
     if (host == null) return NotConnected(core, v)
-    Note(if (on) "$name’s keyboard types here while its pointer is here." else "Keyboard sharing is off: only the pointer comes here.")
+    Note(if (on) l10n("{arg0}’s keyboard types here while its pointer is here.", name) else l10n("Keyboard sharing is off: only the pointer comes here."))
     MacCard("Hotkey") {
-        MacRow(core.kvm.hotkey, "Double-tap on $name to turn cursor sharing on or off. Set it in DuoDesk on $name", first = true)
+        MacRow(core.kvm.hotkey, l10n("Double-tap on {arg0} to turn cursor sharing on or off. Set it in DuoDesk on {arg0}", name), first = true)
     }
     MacCard {
         DirHead(name, false, me, true)
@@ -1105,7 +1105,7 @@ private fun KeyboardPage(core: Core, v: Int) {
         MacRow("Typing", "Every key goes as a key, so any keyboard layout and the soft keyboard stay out of the way")
     }
     MacCard("In the screen view") {
-        MacRow("$name’s screen here", "A keyboard on this device types on $name. The Keyboard button opens the soft keyboard", first = true)
+        MacRow(l10n("{arg0}’s screen here", name), l10n("A keyboard on this device types on {arg0}. The Keyboard button opens the soft keyboard", name), first = true)
     }
 }
 
@@ -1118,11 +1118,11 @@ private fun RezumePage(core: Core, v: Int) {
     val r = core.rezume
     val ctx = LocalContext.current
     val name = them(core)
-    PageHead("ReZume", "Like Handoff on Apple devices: go on with what you were doing. $name’s page or document here, and this phone’s page or app on $name.", r.on) { r.set("on", it) }
-    if (!r.on) return Note("Off: nothing here is read or sent. Turned on, the page or app in front goes to $name, and $name’s comes here.")
+    PageHead("ReZume", l10n("Like Handoff on Apple devices: go on with what you were doing. {arg0}’s page or document here, and this phone’s page or app on {arg0}.", name), r.on) { r.set("on", it) }
+    if (!r.on) return Note(l10n("Off: nothing here is read or sent. Turned on, the page or app in front goes to {arg0}, and {arg0}’s comes here.", name))
     if (core.host == null) return NotConnected(core, v)
     val o = r.incoming
-    if (o != null) MacCard("Continue from $name") {
+    if (o != null) MacCard(l10n("Continue from {arg0}", name)) {
         MacRow(o.title, if (o.kind == "web") (android.net.Uri.parse(o.url).host ?: o.url) else o.name, first = true, localizeLabel = false) {
             Primary("Open") { r.take(o, ctx) }
             Spacer(Modifier.width(8.dp))
@@ -1131,33 +1131,33 @@ private fun RezumePage(core: Core, v: Int) {
     }
     val p = r.peer
     Note(when {
-        p == null -> "$name has no ReZume yet: update DuoDesk there."
-        !p.optBoolean("on") -> "ReZume is off on $name: turn it on there too."
+        p == null -> l10n("{arg0} has no ReZume yet: update DuoDesk there.", name)
+        !p.optBoolean("on") -> l10n("ReZume is off on {arg0}: turn it on there too.", name)
         InputService.running == null && core.adb.wifiDebugging -> "Ready. $name sees this phone’s apps through wireless debugging; for its pages too, turn on DuoDesk’s Accessibility."
-        InputService.running == null -> "$name’s pages and documents come here. For this phone’s to go there, turn on DuoDesk’s Accessibility (or wireless debugging, for apps)."
+        InputService.running == null -> l10n("{arg0}’s pages and documents come here. For this phone’s to go there, turn on DuoDesk’s Accessibility (or wireless debugging, for apps).", name)
         r.offered.isNotEmpty() -> "Offered to $name: ${r.offered}"
         else -> "Ready."
     }, if (p == null || !p.optBoolean("on")) "warn" else "info")
     if (r.message.isNotEmpty()) Note(r.message)
     if (InputService.running == null) MacCard {
-        MacRow("Accessibility", "Says which app is in front and reads a browser’s address bar, nothing else", first = true) {
+        MacRow("Accessibility", l10n("Says which app is in front and reads a browser’s address bar, nothing else"), first = true) {
             Secondary("Open settings") { ctx.startActivity(Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
         }
     }
     MacCard("What goes") {
-        SwitchRow("Web pages", "The tab in front in Chrome, Firefox, Edge, Samsung Internet, Brave, Opera, Vivaldi or DuckDuckGo, and $name’s here", r.opt("web"), first = true) { r.set("web", it) }
-        SwitchRow("Documents", "$name’s document in front comes here and opens", r.opt("docs")) { r.set("docs", it) }
-        SwitchRow("Apps", "The app in front here opens on $name in a window of its own (wireless debugging)", r.opt("apps")) { r.set("apps", it) }
+        SwitchRow("Web pages", l10n("The tab in front in Chrome, Firefox, Edge, Samsung Internet, Brave, Opera, Vivaldi or DuckDuckGo, and {arg0}’s here", name), r.opt("web"), first = true) { r.set("web", it) }
+        SwitchRow("Documents", l10n("{arg0}’s document in front comes here and opens", name), r.opt("docs")) { r.set("docs", it) }
+        SwitchRow("Apps", l10n("The app in front here opens on {arg0} in a window of its own (wireless debugging)", name), r.opt("apps")) { r.set("apps", it) }
     }
     MacCard("Which ways") {
-        SwitchRow("Offer what’s in use here", "$name can go on with it", r.opt("send"), first = true) { r.set("send", it) }
-        SwitchRow("Take $name’s", "What’s in use there shows here", r.opt("receive")) { r.set("receive", it) }
-        SwitchRow("Open what’s sent at once", "Send to on $name opens it here without asking (needs Display over other apps; else a notification)", r.opt("push")) { r.set("push", it) }
+        SwitchRow("Offer what’s in use here", l10n("{arg0} can go on with it", name), r.opt("send"), first = true) { r.set("send", it) }
+        SwitchRow(l10n("Take {arg0}’s", name), l10n("What’s in use there shows here"), r.opt("receive")) { r.set("receive", it) }
+        SwitchRow("Open what’s sent at once", l10n("Send to on {arg0} opens it here without asking (needs Display over other apps; else a notification)", name), r.opt("push")) { r.set("push", it) }
     }
-    MacCard("Where $name’s shows") {
-        SwitchRow("Notification", "A quiet one, replaced by the next. Off: only on this page", r.opt("notify"), first = true) { r.set("notify", it) }
+    MacCard(l10n("Where {arg0}’s shows", name)) {
+        SwitchRow("Notification", l10n("A quiet one, replaced by the next. Off: only on this page"), r.opt("notify"), first = true) { r.set("notify", it) }
     }
-    Note("Share a link to “Open on computer” to open it on $name now.")
+    Note(l10n("Share a link to “Open on computer” to open it on {arg0} now.", name))
 }
 
 @Composable
@@ -1167,16 +1167,16 @@ private fun RemotePage(core: Core, v: Int) {
     val ctx = LocalContext.current
     val name = them(core)
     val me = core.store.deviceName
-    PageHead("Remote", "Use this device as $name’s touchpad and keyboard, or as a gamepad.")
+    PageHead("Remote", l10n("Use this device as {arg0}’s touchpad and keyboard, or as a gamepad.", name))
     if (core.host == null) {
         NotConnected(core, v)
         return BtPadCard(core) // works without TwinDesk on the computer
     }
-    if (r.unsupported) Note("$name doesn’t answer the remote: update DuoDesk there.", "warn")
-    else if (r.allowed == false) Note(r.why.ifEmpty { "$name doesn’t take input from here. On $name, turn on Remote in DuoDesk." }, "warn")
+    if (r.unsupported) Note(l10n("{arg0} doesn’t answer the remote: update DuoDesk there.", name), "warn")
+    else if (r.allowed == false) Note(r.why.ifEmpty { l10n("{arg0} doesn’t take input from here. On {arg0}, turn on Remote in DuoDesk.", name) }, "warn")
     val open = { mode: String -> ctx.startActivity(Intent(ctx, RemoteActivity::class.java).putExtra("mode", mode)) }
     MacCard {
-        MacRow("Touchpad and keyboard", "Slide to move $name’s pointer, tap to click, hold to right click, two fingers to scroll. Keys and media keys too", first = true) {
+        MacRow("Touchpad and keyboard", l10n("Slide to move {arg0}’s pointer, tap to click, hold to right click, two fingers to scroll. Keys and media keys too", name), first = true) {
             Primary("Open") { open("pad") }
         }
         MacRow("Gamepad", "Held sideways, like a controller. The left stick is WASD, the right stick is the mouse; Keys in its top bar sets what each button presses") {
@@ -1184,18 +1184,18 @@ private fun RemotePage(core: Core, v: Int) {
         }
     }
     MacCard("Touchpad") {
-        MacRow("Pointer speed", "Also the gamepad’s right stick and the Screen page’s touchpad", first = true) {
+        MacRow("Pointer speed", l10n("Also the gamepad’s right stick and the Screen page’s touchpad"), first = true) {
             MacSlider(r.speed, 0.3f..3f, 0, { "%.1f×".format(java.util.Locale.ROOT, it) }) { r.setSpeed(it) }
         }
         SwitchRow("Tap to click", "A quick tap left-clicks; a slide never clicks. Off: only the click buttons click", r.tapClick) { r.setTapClick(it) }
-        SwitchRow("Smooth", "Even pointer motion on $name, about a frame later. Off: each move the moment it arrives", r.smooth) { r.setSmooth(it) }
+        SwitchRow("Smooth", l10n("Even pointer motion on {arg0}, about a frame later. Off: each move the moment it arrives", name), r.smooth) { r.setSmooth(it) }
     }
     BtPadCard(core)
     Note(
         when {
-            core.link.wired -> "On the USB cable: the quickest way for games."
-            core.link.ble -> "Through Bluetooth the pointer moves about 30 times a second. On Wi-Fi or a USB cable it’s quicker."
-            else -> "Over Wi-Fi it’s as quick as the delay at the top of the app. For games, a USB cable is quickest."
+            core.link.wired -> l10n("On the USB cable: the quickest way for games.")
+            core.link.ble -> l10n("Through Bluetooth the pointer moves about 30 times a second. On Wi-Fi or a USB cable it’s quicker.")
+            else -> l10n("Over Wi-Fi it’s as quick as the delay at the top of the app. For games, a USB cable is quickest.")
         },
     )
 }
@@ -1215,7 +1215,7 @@ private fun BtPadCard(core: Core) {
     }
     val state = pad?.state ?: "off"
     MacCard("As a Bluetooth gamepad") {
-        SwitchRow("As a Bluetooth gamepad", "A game controller for any computer over Bluetooth, the Mac too: no driver and no DuoDesk needed there. " +
+        SwitchRow("As a Bluetooth gamepad", l10n("A game controller for any computer over Bluetooth, the Mac too: no driver and no DuoDesk needed there. ") +
             "Games that take any controller (Steam, emulators); Xbox-only games on Windows want Real gamepad on the PC instead", on, first = true) { v ->
             if (!v) core.btPad.setOn(false)
             else if (!core.btPad.allowed()) ask.launch(BtPad.permissions())
@@ -1225,7 +1225,7 @@ private fun BtPadCard(core: Core) {
             MacRow("Now", when (state) {
                 "starting" -> "Starting…"
                 "unavailable" -> pad?.message ?: ""
-                "connected" -> "Connected to ${pad?.hostName}: open the gamepad"
+                "connected" -> l10n("Connected to {arg0}: open the gamepad", pad?.hostName)
                 "ready" -> "Ready: waiting for a computer"
                 else -> pad?.message?.ifEmpty { "Off" } ?: "Off"
             }) { if (state == "connected") Primary("Open") { ctx.startActivity(Intent(ctx, RemoteActivity::class.java).putExtra("mode", "gamepad")) } }
@@ -1247,16 +1247,16 @@ private fun ClipboardPage(core: Core, v: Int) {
     val name = them(core)
     val me = core.store.deviceName
     val ctx = LocalContext.current
-    PageHead("Clipboard", "Copy on one, paste on the other.")
+    PageHead("Clipboard", l10n("Copy on one, paste on the other."))
     if (core.host == null) NotConnected(core, v)
     MacCard {
         DirHead(name, false, me, true)
-        SwitchRow("Copies on $name land here", "At once", core.sync.get("clipboard", "in"), first = true) { core.sync.set("clipboard", "in", it) }
+        SwitchRow(l10n("Copies on {arg0} land here", name), "At once", core.sync.get("clipboard", "in"), first = true) { core.sync.set("clipboard", "in", it) }
     }
     MacCard {
         DirHead(me, true, name, false)
-        SwitchRow("Copies here go to $name", "While DuoDesk is open, or always with wireless debugging", core.sync.get("clipboard", "out"), first = true) { core.sync.set("clipboard", "out", it) }
-        if (core.host != null) MacRow("Send the clipboard now", "Also: the Send clipboard tile in Quick Settings") { Secondary("Send") { core.clip.sendCurrent(true) } }
+        SwitchRow(l10n("Copies here go to {arg0}", name), l10n("While DuoDesk is open, or always with wireless debugging"), core.sync.get("clipboard", "out"), first = true) { core.sync.set("clipboard", "out", it) }
+        if (core.host != null) MacRow("Send the clipboard now", l10n("Also: the Send clipboard tile in Quick Settings")) { Secondary("Send") { core.clip.sendCurrent(true) } }
     }
     // Pictures both ways, this device's screenshots among them (Clip.kt, Screenshots.kt). Finding
     // new screenshots needs photo access.
@@ -1267,11 +1267,11 @@ private fun ClipboardPage(core: Core, v: Int) {
         core.changed()
     }
     MacCard("Pictures") {
-        SwitchRow("Pictures", "Pictures and screenshots up to 10 MB, both ways, with Clipboard › Pictures on on $name too. Not over Bluetooth", clip.picturesOn, first = true) { clip.setPictures(it); shots.watch() }
-        if (clip.picturesOn && core.host != null && !clip.peerImages) MacRow("Off on $name", "Turn on Clipboard › Pictures there (an older version can’t: update DuoDesk)")
+        SwitchRow("Pictures", l10n("Pictures and screenshots up to 10 MB, both ways, with Clipboard › Pictures on on {arg0} too. Not over Bluetooth", name), clip.picturesOn, first = true) { clip.setPictures(it); shots.watch() }
+        if (clip.picturesOn && core.host != null && !clip.peerImages) MacRow(l10n("Off on {arg0}", name), l10n("Turn on Clipboard › Pictures there (an older version can’t: update DuoDesk)"))
         if (clip.picturesOn) {
-            SwitchRow("Screenshots go to $name", "Each one taken here lands on $name’s clipboard: paste it there", shots.on) { shots.setOn(it) }
-            if (shots.on && !shots.canRead) MacRow("Allow photo access", "DuoDesk looks only for new screenshots") { Primary("Allow") { askPhotos.launch(shots.permission) } }
+            SwitchRow(l10n("Screenshots go to {arg0}", name), l10n("Each one taken here lands on {arg0}’s clipboard: paste it there", name), shots.on) { shots.setOn(it) }
+            if (shots.on && !shots.canRead) MacRow("Allow photo access", l10n("DuoDesk looks only for new screenshots")) { Primary("Allow") { askPhotos.launch(shots.permission) } }
             if (shots.lastSent.isNotEmpty()) MacRow("Last screenshot sent", shots.lastSent)
         }
     }
@@ -1279,7 +1279,7 @@ private fun ClipboardPage(core: Core, v: Int) {
         clip.history.toList().take(12).forEachIndexed { i, item ->
             // A picture of ours isn't kept here: only the computer's copy again.
             val again = item.dir == "in" || item.picture == null
-            MacRow(item.text.replace('\n', ' ').take(120), (if (item.dir == "in") "From $name" else "To $name") + if (again) " · tap to copy" else "", first = i == 0, onClick = if (again) ({ clip.copyAgain(item) }) else null, localizeLabel = false)
+            MacRow(item.text.replace('\n', ' ').take(120), (if (item.dir == "in") l10n("From {arg0}", name) else l10n("To {arg0}", name)) + if (again) l10n(" · tap to copy") else "", first = i == 0, onClick = if (again) ({ clip.copyAgain(item) }) else null, localizeLabel = false)
         }
     }
 }
@@ -1292,24 +1292,24 @@ private fun NotificationsPage(core: Core, v: Int) {
     val name = them(core)
     val me = core.store.deviceName
     val ctx = LocalContext.current
-    PageHead("Notifications", "See each other’s notifications.")
+    PageHead("Notifications", l10n("See each other’s notifications."))
     if (core.host == null) NotConnected(core, v)
     if (!core.notifs.supported) Note(
-        "This build of DuoDesk can’t read this device’s notifications: Android’s Play Protect blocks downloaded apps that can. " +
-            "$name installs DuoDesk with notifications for you once wireless debugging is set up: on $name, Phone page › Install. Your settings and pairing stay.",
+        l10n("This build of DuoDesk can’t read this device’s notifications: Android’s Play Protect blocks downloaded apps that can. ") +
+            l10n("{arg0} installs DuoDesk with notifications for you once wireless debugging is set up: on {arg0}, Phone page › Install. Your settings and pairing stay.", name),
         "warn",
     )
-    else if (!core.notifs.hasAccess) Note("Allow Notification access so this device’s notifications can go to $name.", "warn")
+    else if (!core.notifs.hasAccess) Note(l10n("Allow Notification access so this device’s notifications can go to {arg0}.", name), "warn")
     MacCard {
         DirHead(me, true, name, false)
-        SwitchRow("Show this device’s notifications on $name", "${core.notifs.sent} sent", core.sync.get("notifs", "out"), first = true) { core.sync.set("notifs", "out", it) }
-        SwitchRow("Hide the message text", "Only the app and title go to $name", core.store.flag("notifs.hideText", false)) { core.store.setFlag("notifs.hideText", it); core.changed() }
+        SwitchRow(l10n("Show this device’s notifications on {arg0}", name), l10n("{arg0} sent", core.notifs.sent), core.sync.get("notifs", "out"), first = true) { core.sync.set("notifs", "out", it) }
+        SwitchRow("Hide the message text", l10n("Only the app and title go to {arg0}", name), core.store.flag("notifs.hideText", false)) { core.store.setFlag("notifs.hideText", it); core.changed() }
         if (core.notifs.supported && !core.notifs.hasAccess) MacRow("Notification access", "Needed to read them") { Primary("Allow") { ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } }
-        if (!core.notifs.supported && !core.adb.paired) MacRow("Wireless debugging", "Set it up first, then install from $name") { Primary("Guide") { Guide.open.value = true } }
+        if (!core.notifs.supported && !core.adb.paired) MacRow("Wireless debugging", l10n("Set it up first, then install from {arg0}", name)) { Primary("Guide") { Guide.open.value = true } }
     }
     MacCard {
         DirHead(name, false, me, true)
-        SwitchRow("Show $name’s notifications here", "${core.notifs.shown} shown", core.sync.get("notifs", "in"), first = true) { core.sync.set("notifs", "in", it) }
+        SwitchRow(l10n("Show {arg0}’s notifications here", name), l10n("{arg0} shown", core.notifs.shown), core.sync.get("notifs", "in"), first = true) { core.sync.set("notifs", "in", it) }
     }
 }
 
@@ -1324,11 +1324,11 @@ private fun FilesPage(core: Core, v: Int) {
     val name = them(core)
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris -> if (uris.isNotEmpty()) core.files.send(core.files.describe(uris), "send") }
     val pickCopy = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris -> if (uris.isNotEmpty()) core.fclip.copy(core.files.describe(uris)) }
-    PageHead("Files", "Send files, copy and paste them, drag them across.")
+    PageHead("Files", l10n("Send files, copy and paste them, drag them across."))
     if (host == null) return NotConnected(core, v)
 
     core.fclip.incoming?.let { o ->
-        MacCard("Copied on $name") {
+        MacCard(l10n("Copied on {arg0}", name)) {
             MacRow(if (o.names.size == 1) o.names[0] else "${o.names.size} items", FileClip.size(o.bytes), first = true, localizeLabel = false) {
                 Primary("Copy") { core.fclip.fetch(o.id, save = false) }
                 Secondary("Save") { core.fclip.fetch(o.id, save = true) }
@@ -1336,9 +1336,9 @@ private fun FilesPage(core: Core, v: Int) {
         }
     }
 
-    MacCard("Send to $name") {
-        MacRow("Send files", "They land in $name’s Downloads. From any app: Share › $name", first = true) { Primary("Choose…") { pick.launch("*/*") } }
-        MacRow("Copy files", "Paste them on $name with ⌃⌥V, where you want them") { Secondary("Choose…") { pickCopy.launch("*/*") } }
+    MacCard(l10n("Send to {arg0}", name)) {
+        MacRow("Send files", l10n("They land in {arg0}’s Downloads. From any app: Share › {arg0}", name), first = true) { Primary("Choose…") { pick.launch("*/*") } }
+        MacRow("Copy files", l10n("Paste them on {arg0} with ⌃⌥V, where you want them", name)) { Secondary("Choose…") { pickCopy.launch("*/*") } }
         // Drag files here from another app (split screen or a floating window).
         var over by remember { mutableStateOf(false) }
         val target = remember {
@@ -1364,16 +1364,16 @@ private fun FilesPage(core: Core, v: Int) {
                 .background(if (over) pal.accentSoft else Color.Transparent)
                 .dragAndDropTarget(shouldStartDragAndDrop = { ev -> ev.mimeTypes().isNotEmpty() }, target = target),
             contentAlignment = Alignment.Center,
-        ) { Text(if (over) "Drop to send to $name" else "Drag files here to send them to $name", color = pal.muted) }
+        ) { Text(if (over) l10n("Drop to send to {arg0}", name) else l10n("Drag files here to send them to {arg0}", name), color = pal.muted) }
     }
-    MacCard("From $name") {
-        MacRow("Drag across the edge", "Files dragged onto this device land in Downloads › DuoDesk", first = true)
-        MacRow("⌃⌥C on $name", "This device offers to copy them to its clipboard or save them")
-        MacRow("Drop on the phone window", "Files dropped on this device’s window on $name come here")
+    MacCard(l10n("From {arg0}", name)) {
+        MacRow("Drag across the edge", l10n("Files dragged onto this device land in Downloads › DuoDesk"), first = true)
+        MacRow(l10n("⌃⌥C on {arg0}", name), l10n("This device offers to copy them to its clipboard or save them"))
+        MacRow("Drop on the phone window", l10n("Files dropped on this device’s window on {arg0} come here", name))
     }
 
-    val moving = core.files.sending.map { "Sending ${it.name}" to Files.pct(it.sent, it.bytes) } +
-        core.files.receiving.map { "Receiving ${Files.plural(it.count, "file")}" to Files.pct(it.got, it.bytes) }
+    val moving = core.files.sending.map { l10n("Sending {arg0}", it.name) to Files.pct(it.sent, it.bytes) } +
+        core.files.receiving.map { l10n(if (it.count == 1) "Receiving {arg0} file" else "Receiving {arg0} files", it.count) to Files.pct(it.got, it.bytes) }
     if (moving.isNotEmpty() || core.fclip.status.isNotEmpty()) MacCard("Now") {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((label, pct) in moving) {
@@ -1405,24 +1405,25 @@ private fun SoundPage(core: Core, v: Int) {
     }
     MacCard {
         DirHead(me, true, name, false)
-        SwitchRow("Play this device’s sound on $name", soundHint(core), core.sync.get("audio", "out"), first = true) { core.sync.set("audio", "out", it) }
+        SwitchRow(l10n("Play this device’s sound on {arg0}", name), soundHint(core), core.sync.get("audio", "out"), first = true) { core.sync.set("audio", "out", it) }
         SoundStart(core)
     }
-    Note("Sound that comes with the screen plays in the screen view (Screen › Playback).")
+    Note(l10n("Sound that comes with the screen plays in the screen view (Screen › Playback)."))
 }
 
 // This device's sound there: through wireless debugging, else captured here (Sound.kt).
+@Composable
 private fun soundHint(core: Core) = when {
-    core.sound.on -> "Playing there (captured here: Stop in the notification)"
+    core.sound.on -> l10n("Playing there (captured here: Stop in the notification)")
     core.sound.error.isNotEmpty() -> core.sound.error
-    else -> "Through wireless debugging, else DuoDesk captures it (Start, each time)"
+    else -> l10n("Through wireless debugging, else DuoDesk captures it (Start, each time)")
 }
 
 // The computer is waiting for the capture: Start here, as in the notification.
 @Composable
 private fun SoundStart(core: Core) {
     val ctx = LocalContext.current
-    if (core.sound.wanted && !core.sound.on) MacRow("Start the sound", "Android asks to allow the capture") { Primary("Start") { core.sound.start(ctx) } }
+    if (core.sound.wanted && !core.sound.on) MacRow("Start the sound", l10n("Android asks to allow the capture")) { Primary("Start") { core.sound.start(ctx) } }
     else if (core.sound.on) MacRow("Captured sound", "Plays here too: only wireless debugging moves it off this phone") { Secondary("Stop") { core.sound.stop() } }
 }
 
@@ -1463,36 +1464,36 @@ private fun GeneralPage(core: Core, v: Int) {
     // Every permission and feature in one place: each is asked for only when switched on elsewhere,
     // or here.
     MacCard("Allow") {
-        if (Build.VERSION.SDK_INT >= 33) Setup("Notifications", "Files arriving, invites from $name, and DuoDesk staying connected",
+        if (Build.VERSION.SDK_INT >= 33) Setup("Notifications", l10n("Files arriving, invites from {arg0}, and DuoDesk staying connected", name),
             ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED, "Allow") {
             askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
         // Calls, Messages, Photos and Files on $name (Hub): what each needs, asked here too.
         for ((what, hint) in listOf(
-            "calls" to "Answer and make calls on $name",
-            "messages" to "Read and send texts on $name",
-            "media" to "Your photos and videos on $name",
-            "files" to "This device’s storage and shared folders on $name, no ADB",
+            "calls" to l10n("Answer and make calls on {arg0}", name),
+            "messages" to l10n("Read and send texts on {arg0}", name),
+            "media" to l10n("Your photos and videos on {arg0}", name),
+            "files" to l10n("This device’s storage and shared folders on {arg0}, no ADB", name),
         )) {
             val perm = core.hub.perm(what)
-            if (perm == "none") MacRow(Hub.label(what), if (what == "files") "Needs Android 11 or later" else "Needs DuoDesk with notifications ($name installs it)")
-            else Setup(Hub.label(what), if (perm == "partial") "Some access is missing: $hint" else hint, perm == "ok", "Allow") { core.hub.askHere(what) }
+            if (perm == "none") MacRow(Hub.label(what), if (what == "files") "Needs Android 11 or later" else l10n("Needs DuoDesk with notifications ({arg0} installs it)", name))
+            else Setup(Hub.label(what), if (perm == "partial") l10n("Some access is missing: {arg0}", hint) else hint, perm == "ok", "Allow") { core.hub.askHere(what) }
         }
-        if (core.notifs.supported) Setup("Notification access", "To show this device’s notifications on $name", core.notifs.hasAccess, "Allow") {
+        if (core.notifs.supported) Setup("Notification access", l10n("To show this device’s notifications on {arg0}", name), core.notifs.hasAccess, "Allow") {
             ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
-        } else MacRow("Notification access", "Comes with DuoDesk with notifications, which $name installs (its Phone page)")
-        Setup("Run in the background", "So $name can reach this device any time", pm.isIgnoringBatteryOptimizations(ctx.packageName), "Allow") {
+        } else MacRow("Notification access", l10n("Comes with DuoDesk with notifications, which {arg0} installs (its Phone page)", name))
+        Setup("Run in the background", l10n("So {arg0} can reach this device any time", name), pm.isIgnoringBatteryOptimizations(ctx.packageName), "Allow") {
             @Suppress("BatteryLife")
             ctx.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${ctx.packageName}")))
         }
         MacRow(
             "Wireless debugging",
             when {
-                core.adb.paired -> "Paired with $name: this screen and sound there, its mouse and keyboard here"
-                core.link.ble -> "Only available over Wi-Fi: you’re connected over Bluetooth"
+                core.adb.paired -> l10n("Paired with {arg0}: this screen and sound there, its mouse and keyboard here", name)
+                core.link.ble -> l10n("Only available over Wi-Fi: you’re connected over Bluetooth")
                 core.adb.wifiDebugging && !core.adb.setupNeeded -> "Paired with $name, reconnecting…"
-                core.adb.wifiDebugging -> "On. Pair it with $name once (the guide walks you through it)"
-                else -> "For this screen and sound on $name, and its mouse and keyboard here"
+                core.adb.wifiDebugging -> l10n("On. Pair it with {arg0} once (the guide walks you through it)", name)
+                else -> l10n("For this screen and sound on {arg0}, and its mouse and keyboard here", name)
             },
         ) {
             if (core.adb.paired) Pill("Paired", "good")
@@ -1504,35 +1505,35 @@ private fun GeneralPage(core: Core, v: Int) {
         }
         // Off until switched on (Adb.autoOffEnabled): only what TwinDesk switched on goes off again.
         SwitchRow(
-            "Turn off wireless debugging when disconnected",
+            l10n("Turn off wireless debugging when disconnected"),
             when {
-                !core.adb.canEnable -> "Once paired with $name: off again 2 minutes after it disconnects, when DuoDesk switched it on"
+                !core.adb.canEnable -> l10n("Once paired with {arg0}: off again 2 minutes after it disconnects, when DuoDesk switched it on", name)
                 core.adb.autoOffEnabled -> "2 minutes after $name disconnects, when DuoDesk switched it on, and on again as it connects. Switched on by you, it stays on"
-                else -> "Wireless debugging stays on after $name disconnects"
+                else -> l10n("Wireless debugging stays on after {arg0} disconnects", name)
             },
             core.adb.autoOffEnabled, enabled = core.adb.canEnable,
         ) { core.adb.setAutoOff(it) }
-        Setup("Nearby devices", "Bluetooth and Wi-Fi Direct, for $name when it isn’t on this network", nearbyAllowed, "Allow") {
+        Setup("Nearby devices", l10n("Bluetooth and Wi-Fi Direct, for {arg0} when it isn’t on this network", name), nearbyAllowed, "Allow") {
             askNearby.launch(nearbyPerms)
         }
-        if (core.input.supported) Setup("Mouse and keyboard", "Accessibility: $name’s cursor on this phone without wireless debugging, on any network. Only needed when ADB isn’t used", core.input.on, "Allow") { core.input.openSettings() }
-        else MacRow("Mouse and keyboard", "Through wireless debugging. Without it: comes with DuoDesk with notifications, which $name installs (its Phone page)")
-        Setup("Show the pointer", "Draws $name’s pointer over other apps", core.pointer.allowed, "Allow") {
+        if (core.input.supported) Setup("Mouse and keyboard", l10n("Accessibility: {arg0}’s cursor on this phone without wireless debugging, on any network. Only needed when ADB isn’t used", name), core.input.on, "Allow") { core.input.openSettings() }
+        else MacRow("Mouse and keyboard", l10n("Through wireless debugging. Without it: comes with DuoDesk with notifications, which {arg0} installs (its Phone page)", name))
+        Setup("Show the pointer", l10n("Draws {arg0}’s pointer over other apps", name), core.pointer.allowed, "Allow") {
             ctx.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${ctx.packageName}")))
         }
-        if (Build.VERSION.SDK_INT >= 30) Setup("All files access", "Your wallpaper on $name, Files and shared folders", android.os.Environment.isExternalStorageManager(), "Allow") {
+        if (Build.VERSION.SDK_INT >= 30) Setup("All files access", l10n("Your wallpaper on {arg0}, Files and shared folders", name), android.os.Environment.isExternalStorageManager(), "Allow") {
             ctx.startActivity(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:${ctx.packageName}")))
         }
     }
     MacCard("Not on the same network") {
         BleSwitch(core, "Allow Nearby devices above", first = true)
-        SwitchRow("Turn off Bluetooth on Wi-Fi connections", if (core.bleWifiOff) "On the same Wi-Fi network as $name (not Wi-Fi Direct), Bluetooth goes off until the connection ends"
+        SwitchRow("Turn off Bluetooth on Wi-Fi connections", if (core.bleWifiOff) l10n("On the same Wi-Fi network as {arg0} (not Wi-Fi Direct), Bluetooth goes off until the connection ends", name)
             else "Bluetooth stays on beside the Wi-Fi, the way back if it drops", core.bleWifiOff) { core.store.setFlag("bleWifiOff", it); core.changed() }
         val n = core.net
         if (n.state != "idle") MacRow("Wi-Fi", when (n.state) {
-            "asking", "hosting" -> "Starting a direct Wi-Fi link…"
+            "asking", "hosting" -> l10n("Starting a direct Wi-Fi link…")
             "joining" -> "Joining $name’s Wi-Fi…"
-            "joined" -> "On a direct Wi-Fi link with $name"
+            "joined" -> l10n("On a direct Wi-Fi link with {arg0}", name)
             "failed" -> n.error
             else -> ""
         })
@@ -1555,7 +1556,7 @@ private fun AboutPage(core: Core, v: Int) {
     Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Logo(110)
         Text("DuoDesk", fontSize = 32.sp, fontWeight = FontWeight.Light, letterSpacing = (-0.8).sp, color = pal.text, modifier = Modifier.padding(top = 10.dp))
-        Text("Version ${BuildConfig.VERSION_NAME}", color = pal.muted)
+        Text(l10n("Version {arg0}", BuildConfig.VERSION_NAME), color = pal.muted)
         Text(l10n("Use your computer and this device as one desk."), color = pal.muted, modifier = Modifier.padding(top = 6.dp, bottom = 20.dp))
     }
     val ctx = LocalContext.current
@@ -1567,10 +1568,10 @@ private fun AboutPage(core: Core, v: Int) {
             when {
                 u.checking -> "Checking…"
                 u.error.isNotEmpty() -> "Couldn’t check: ${u.error}"
-                u.available -> "${u.latest} is available. You have ${u.current}. " + (u.download?.let { "Download ${it.name}" } ?: "Opens the release page")
-                u.noReleases -> "Version ${u.current}. No releases published yet"
+                u.available -> l10n("{arg0} is available. You have {arg1}. ", u.latest, u.current) + (u.download?.let { "Download ${it.name}" } ?: "Opens the release page")
+                u.noReleases -> l10n("Version {arg0}. No releases published yet", u.current)
                 u.checkedAt > 0 -> "Up to date · checked " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(u.checkedAt))
-                else -> "Version ${u.current}"
+                else -> l10n("Version {arg0}", u.current)
             },
             first = true,
         ) {

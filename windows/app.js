@@ -148,11 +148,11 @@
     const dot = l.state === 'connected' ? 'good' : l.state === 'identity_changed' ? 'bad'
       : (s.pairing || l.state === 'connecting' || l.state === 'reconnecting') ? 'warn' : '';
     $('peer-dot').className = 'dot ' + dot;
-    let text = 'Not paired';
+    let text = DuoDeskL10n.tr('Not paired');
     if (l.state === 'connected') text = l.macName + (UI.via(s) !== 'Wi-Fi' ? ' · ' + UI.via(s) : '') + (l.rtt != null ? ' · ' + l.rtt + ' ms' : '');
-    else if (s.pairing) text = 'Pairing…';
-    else if (l.state === 'connecting' || l.state === 'reconnecting') text = 'Reconnecting…';
-    else if (l.state === 'identity_changed') text = 'Identity changed';
+    else if (s.pairing) text = DuoDeskL10n.tr('Pairing…');
+    else if (l.state === 'connecting' || l.state === 'reconnecting') text = DuoDeskL10n.tr('Reconnecting…');
+    else if (l.state === 'identity_changed') text = DuoDeskL10n.tr('Identity changed');
     $('peer-text').textContent = text;
     renderPhones(s);
     // Tabs that don't apply to the peer (a phone has no terminal or screen to share to it…).
@@ -192,7 +192,7 @@
     // their wallpaper) built again only when something else changed, else they flicker.
     const subOf = (d) => (d.connected
       ? (ph.connected.rttMs != null ? ph.connected.rttMs + ' ms' : 'Connected') + (info.battery != null ? ' · ' + info.battery + '%' + (info.charging ? ' ⚡' : '') : '')
-      : ph.connecting && ph.connecting.id === d.id ? 'Connecting…' : 'Nearby · Click to connect');
+      : ph.connecting && ph.connecting.id === d.id ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Nearby · Click to connect'));
     const key = JSON.stringify([ph.nearby, ph.connecting, ph.held, colors, UI.phoneWall ? UI.phoneWall.length : 0, current && current.def.id]);
     if (key === phonesKey) {
       ph.nearby.forEach((d, i) => {
@@ -207,7 +207,7 @@
       if (d.connected && UI.phoneWall) wall.style.backgroundImage = UI.phoneWall;
       else if (d.connected && colors) wall.style.backgroundImage = 'linear-gradient(160deg, ' + colors.join(', ') + (colors.length === 1 ? ', ' + colors[0] : '') + ')';
       const sub = subOf(d);
-      const b = el('button', { class: 'phone-tile' + (d.connected ? ' connected' : ''), title: d.connected ? d.name : 'Connect to ' + d.name }, [
+      const b = el('button', { class: 'phone-tile' + (d.connected ? ' connected' : ''), title: d.connected ? d.name : DuoDeskL10n.fmt('Connect to {device}', {device: d.name}) }, [
         wall,
         el('span', { class: 'phone-text' }, [el('span', { class: 'phone-name', text: d.name }), el('span', { class: 'phone-sub', text: sub })]),
         d.connected ? el('span', { class: 'dot good' }) : ph.connecting && ph.connecting.id === d.id ? el('span', { class: 'spin', attrs: { 'aria-hidden': 'true' } }) : null,
@@ -224,30 +224,30 @@
     $('banner').hidden = !s.pairing && !inv;
     if (inv) { // this PC asked a phone to pair: it goes on there
       $('banner').classList.remove('failed');
-      $('pair-title').textContent = 'Press Pair on ' + inv.name;
+      $('pair-title').textContent = DuoDeskL10n.fmt('Press Pair on {device}', {device: inv.name});
       $('pair-code-wrap').hidden = true;
       $('pair-match').hidden = true;
       $('pair-cancel').textContent = DuoDeskL10n.tr('Cancel');
-      $('pair-hint').textContent = 'DuoDesk on ' + inv.name + ' asks to pair with this PC. Press Pair there, then compare the codes.';
+      $('pair-hint').textContent = DuoDeskL10n.fmt('DuoDesk on {device} asks to pair with this PC. Press Pair there, then compare the codes.', {device: inv.name});
       return;
     }
     const p = s.pairing;
     if (!p) return;
     $('banner').classList.toggle('failed', p.phase === 'failed');
     const host = p.role === 'host'; // another computer asks to pair with this PC
-    $('pair-title').textContent = host ? p.macName + ' wants to pair' : 'Pairing with ' + p.macName;
+    $('pair-title').textContent = host ? DuoDeskL10n.fmt('{device} wants to pair', {device: p.macName}) : DuoDeskL10n.fmt('Pairing with {device}', {device: p.macName});
     $('pair-code-wrap').hidden = !p.code || !!p.wired; // on the USB cable: nothing to compare
     $('pair-code').textContent = p.code ? p.code.slice(0, 3) + ' ' + p.code.slice(3) : '';
     $('pair-match').hidden = host ? !p.code || p.allowed : p.phase !== 'code';
-    $('pair-match').textContent = host ? 'Allow' : 'Codes match';
-    $('pair-cancel').textContent = host ? 'Deny' : p.phase === 'failed' ? 'Close' : 'Cancel';
+    $('pair-match').textContent = DuoDeskL10n.tr(host ? 'Allow' : 'Codes match');
+    $('pair-cancel').textContent = DuoDeskL10n.tr(host ? 'Deny' : p.phase === 'failed' ? 'Close' : 'Cancel');
     const hints = {
-      connecting: 'Connecting to ' + p.address + '…',
-      starting: 'Waiting for ' + p.macName + '…',
-      code: 'Check that ' + p.macName + ' shows the same code, then click Codes match.',
-      waiting: 'Waiting for Allow on ' + p.macName + '…',
+      connecting: DuoDeskL10n.fmt('Connecting to {device}…', {device: p.address}),
+      starting: DuoDeskL10n.fmt('Waiting for {device}…', {device: p.macName}),
+      code: DuoDeskL10n.fmt('Check that {device} shows the same code, then click Codes match.', {device: p.macName}),
+      waiting: DuoDeskL10n.fmt('Waiting for Allow on {device}…', {device: p.macName}),
       failed: p.error,
-      request: p.wired ? (p.allowed ? 'Pairing…' : p.macName + ' is on the USB cable. Click Allow to pair.') : !p.code ? 'Waiting for the code…' : p.allowed ? 'Waiting for ' + p.macName + '…' : 'Check that ' + p.macName + ' shows the same code, then click Allow.',
+      request: p.wired ? (p.allowed ? 'Pairing…' : DuoDeskL10n.fmt('{device} is on the USB cable. Click Allow to pair.', {device: p.macName})) : !p.code ? DuoDeskL10n.tr('Waiting for the code…') : p.allowed ? DuoDeskL10n.fmt('Waiting for {device}…', {device: p.macName}) : DuoDeskL10n.fmt('Check that {device} shows the same code, then click Allow.', {device: p.macName}),
     };
     $('pair-hint').textContent = hints[p.phase] || '';
   }
@@ -271,7 +271,7 @@
     for (const e of document.querySelectorAll('[data-dir="m2p"]')) e.textContent = p.toMe;
     for (const e of document.querySelectorAll('[data-dir="p2m"]')) e.textContent = p.fromMe;
     // Sentences and route heads with the real name ({name}, {the}, {them}).
-    for (const e of document.querySelectorAll('[data-peer]')) e.textContent = e.dataset.peer.replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
+    for (const e of document.querySelectorAll('[data-peer]')) e.textContent = DuoDeskL10n.fmt(e.dataset.peer, p);
     for (const e of document.querySelectorAll('[data-os="peer"]')) e.className = 'os-ico ' + UI.osClass(p.os);
     for (const e of document.querySelectorAll('.route')) e.setAttribute('aria-label', [...e.querySelectorAll('.nm')].map((n) => n.textContent).join(' to '));
   }

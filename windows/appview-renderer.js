@@ -22,7 +22,7 @@ let lastPos = { x: 0.5, y: 0.5 };
 let pacing = 'fast';
 
 function setOverlay(text) {
-  overlay.textContent = text || '';
+  overlay.textContent = DuoDeskL10n.tr(text || '');
   overlay.classList.toggle('hidden', !text);
 }
 
@@ -70,7 +70,7 @@ async function onOffer(m) {
     for (const c of queue) await my.addIceCandidate(c).catch(() => {});
     if (my === pc) pending = null;
   } catch (e) {
-    if (my === pc) setOverlay('Could not show the window: ' + e.message);
+    if (my === pc) setOverlay(DuoDeskL10n.fmt('Could not show the window: {detail}', { detail: e.message }));
   }
 }
 

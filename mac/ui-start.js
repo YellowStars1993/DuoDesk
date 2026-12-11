@@ -145,7 +145,7 @@
     $('peer-dot').className = `dot ${c ? 'good' : s.pairing ? 'warn' : ''}`;
     const gs = s.guest && s.guest.status && s.guest.status.state;
     $('peer-text').textContent = c ? `${c.name}${UI.via(s) !== 'Wi-Fi' ? ` · ${UI.via(s)}` : ''}${c.rttMs != null ? ` · ${c.rttMs} ms` : ''}`
-      : s.pairing || (s.guest && s.guest.pairing) ? 'Pairing…' : gs === 'connecting' || gs === 'reconnecting' ? 'Connecting…' : 'Not connected';
+      : s.pairing || (s.guest && s.guest.pairing) ? 'Pairing…' : gs === 'connecting' || gs === 'reconnecting' ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Not connected');
     renderPhones(s);
     // Tabs that don't apply to the peer (a phone has no terminal or screen to share to it…).
     for (const v of views.values()) {
@@ -242,12 +242,12 @@
     }
     $('pair-title').replaceChildren('Pairing with ', el('strong', { text: g.name }));
     $('pair-allow').textContent = DuoDeskL10n.tr('Codes match');
-    $('pair-deny').textContent = g.phase === 'failed' ? 'OK' : 'Cancel';
+    $('pair-deny').textContent = g.phase === 'failed' ? DuoDeskL10n.tr('OK') : DuoDeskL10n.tr('Cancel');
     $('pair-allow').hidden = g.phase === 'failed';
     $('pair-allow').disabled = g.phase !== 'code';
     $('pair-hint').textContent = g.phase === 'failed' ? g.error
       : g.phase === 'code' ? `Check that ${g.name} shows the same code.`
-        : g.phase === 'waiting' ? `Waiting for Allow on ${g.name}…` : 'Connecting…';
+        : g.phase === 'waiting' ? `Waiting for Allow on ${g.name}…` : DuoDeskL10n.tr('Connecting…');
   }
 
   // Wi-Fi for a session through Bluetooth (netlink.js): what's happening, and for a phone's screen
@@ -263,11 +263,11 @@
     const form = n.state === 'hotspot';
     $('net-form').hidden = !form;
     $('net-join').hidden = !form;
-    $('net-cancel').textContent = n.state === 'failed' ? 'OK' : 'Cancel';
+    $('net-cancel').textContent = n.state === 'failed' ? DuoDeskL10n.tr('OK') : DuoDeskL10n.tr('Cancel');
     if (form && netShown !== 'hotspot') { // fill in once, not while typing
       $('net-ssid').value = n.hotspotSsid || '';
       $('net-pass').value = '';
-      $('net-pass').placeholder = n.hotspotSaved ? 'Password (saved)' : 'Password';
+      $('net-pass').placeholder = n.hotspotSaved ? 'Password (saved)' : DuoDeskL10n.tr('Password');
       setTimeout(() => (n.hotspotSsid ? $('net-pass') : $('net-ssid')).focus(), 0);
     }
     netShown = n.state;

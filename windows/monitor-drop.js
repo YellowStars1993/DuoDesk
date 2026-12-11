@@ -31,11 +31,15 @@
     if (v.current) {
       const c = v.current;
       const pct = c.size ? Math.floor((c.sent / c.size) * 100) : 100;
-      status.textContent = 'Sending ' + c.name + (c.count > 1 ? ' (' + (c.index + 1) + ' of ' + c.count + ')' : '') +
-        ', ' + pct + '%  ' + mb(c.sent) + ' / ' + mb(c.size);
+      const file = c.count > 1 ? DuoDeskL10n.fmt('{file} ({index} of {count})', {
+        file: c.name, index: c.index + 1, count: c.count,
+      }) : c.name;
+      status.textContent = DuoDeskL10n.fmt('Sending {file}, {progress}', {
+        file, progress: pct + '%  ' + mb(c.sent) + ' / ' + mb(c.size),
+      });
       status.className = '';
     } else if (v.last) {
-      status.textContent = (v.last.name ? v.last.name + ': ' : '') + v.last.text;
+      status.textContent = (v.last.name ? v.last.name + ': ' : '') + DuoDeskL10n.tr(v.last.text);
       status.className = v.last.ok ? 'ok' : 'bad';
       hideTimer = setTimeout(() => { status.className = 'hidden'; }, 6000);
     }

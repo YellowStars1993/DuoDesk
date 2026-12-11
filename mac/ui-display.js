@@ -55,10 +55,10 @@ UI.tab({
       { value: 0, label: DuoDeskL10n.tr('Full size') },
     ], (v) => api.setStreamMaxHeight(Number(v)));
     const quality = UI.select([
-      { value: 10, label: 'Low, 10 Mbps' },
-      { value: 20, label: 'Medium, 20 Mbps' },
-      { value: 30, label: 'High, 30 Mbps' },
-      { value: 50, label: 'Best, 50 Mbps (wired)' },
+      { value: 10, label: DuoDeskL10n.tr('Low, 10 Mbps') },
+      { value: 20, label: DuoDeskL10n.tr('Medium, 20 Mbps') },
+      { value: 30, label: DuoDeskL10n.tr('High, 30 Mbps') },
+      { value: 50, label: DuoDeskL10n.tr('Best, 50 Mbps (wired)') },
       { value: 80, label: 'Max, 80 Mbps (wired)' },
     ], (v) => api.setBitrate(Number(v)));
 
@@ -136,7 +136,7 @@ UI.tab({
       const st = s.stream || { status: 'off' };
       const live = st.status === 'live';
       const p = UI.peer(s);
-      statVals.status.textContent = !sh.on ? 'Off' : !c ? `Waiting for ${p.name}` : UI.fill(STATUS[st.status] || st.status);
+      statVals.status.textContent = !sh.on ? DuoDeskL10n.tr('Off') : !c ? `Waiting for ${p.name}` : UI.fill(STATUS[st.status] || st.status);
       const shown = sh.displays.find((d) => d.id === sh.targetId);
       statVals.display.textContent = shown ? `${shown.virtual ? 'DuoDesk virtual display' : shown.label} · ${shown.pixelWidth} × ${shown.pixelHeight}` : '';
       statVals.picture.textContent = live ? `${st.width} × ${st.height} · ${st.fps} fps` : '';

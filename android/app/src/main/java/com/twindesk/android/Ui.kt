@@ -414,6 +414,6 @@ fun LayoutPicker(me: String, other: String, side: String, onPick: (String) -> Un
         }
         Slot("bottom", Modifier.width(150.dp).height(44.dp))
         val where = mapOf("left" to "to the left of", "right" to "to the right of", "top" to "above", "bottom" to "below")[side]
-        Text("$other is $where $me. Tap a side to move it.", color = pal.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
+        Text(l10n("{arg0} is {arg1} {arg2}. Tap a side to move it.", other, l10n(where.orEmpty()), me), color = pal.muted, fontSize = 13.sp, textAlign = TextAlign.Center)
     }
 }

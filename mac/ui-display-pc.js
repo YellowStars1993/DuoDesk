@@ -76,7 +76,7 @@ UI.tab({
       inputSw.set(r.input);
       const p = UI.peer(s);
       const pc = p.name;
-      showBtn.textContent = r.open ? 'Show' : 'Open';
+      showBtn.textContent = r.open ? DuoDeskL10n.tr('Show') : DuoDeskL10n.tr('Open');
       const canStart = r.remote && r.remote.remote;
       winRow.setHint(!s.client ? `Waiting for ${pc}`
         : r.session ? `Showing ${pc}` : canStart ? `Open starts it on ${pc}` : `Choose what to share in DuoDesk on ${pc}`);

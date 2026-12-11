@@ -56,7 +56,7 @@ UI.tab({
       UI.card('Feel', [gestureRow]),
       UI.card('Not on the same network', [bleRow]),
       UI.card('Right now', [status], { cls: 'keep-on' }),
-      el('div', { class: 'card-title', text: 'Where the other computer is' }),
+      el('div', { class: 'card-title', text: DuoDeskL10n.tr('Where the other computer is') }),
       el('div', { class: 'card layout' }, [map.el]),
     );
 

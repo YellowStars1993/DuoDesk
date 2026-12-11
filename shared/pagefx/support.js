@@ -49,9 +49,9 @@
     function paint(ctx, d) {
       if (!r) return;
       const st = d.state || 'loading';
-      ctx.text(r.fig, st === 'offline' ? 'Offline' : d.label || (st === 'loading' ? '…' : '–'));
+      ctx.text(r.fig, st === 'offline' ? DuoDeskL10n.tr('Offline') : d.label || (st === 'loading' ? '…' : '–'));
       ctx.text(r.per, d.label && d.monthly ? '/ month' : '');
-      ctx.text(r.kick, st === 'offline' ? 'can’t reach the tip jar' : st === 'opened' ? 'checkout opened in your browser' : d.monthly ? 'monthly tip' : 'one-time tip');
+      ctx.text(r.kick, st === 'offline' ? DuoDeskL10n.tr('can’t reach the tip jar') : st === 'opened' ? DuoDeskL10n.tr('checkout opened in your browser') : d.monthly ? 'monthly tip' : 'one-time tip');
       ctx.text(r.cap, d.name ? 'to ' + d.name + ' · through Stripe' : 'through Stripe');
       ctx.text(r.n, d.count != null ? String(d.count) : '–');
       ctx.text(r.nk, d.count === 1 ? 'supporter' : 'supporters');
@@ -122,7 +122,7 @@
       ctx.attr(r.caret, 'y2', onTwo ? '23.8' : '17.8');
       ctx.text(r.fig, d.label || 'Bug');
       const sent = d.state === 'sent' || d.state === 'copied';
-      ctx.text(r.kick, d.state === 'copied' ? 'copied to the clipboard' : d.state === 'sent' ? 'opened in your mail app' : d.info === false ? 'just your words' : 'with version and system info');
+      ctx.text(r.kick, d.state === 'copied' ? 'copied to the clipboard' : d.state === 'sent' ? DuoDeskL10n.tr('opened in your mail app') : d.info === false ? 'just your words' : DuoDeskL10n.tr('with version and system info'));
       ctx.text(r.n, String(len));
       ctx.cls(r.h, 'sent', sent);
       ctx.cls(r.h, 'love', d.kind === 'love');

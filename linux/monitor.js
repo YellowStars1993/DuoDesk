@@ -32,7 +32,8 @@ function pace(receiver) {
 // The peer's screen.state: while we wait for its picture, say what is happening.
 api.onRemote((r) => {
   if (pc || !r) return;
-  setOverlay(r.on ? 'Waiting for ' + (streamName || 'the picture') + '…' : r.remote ? 'Starting the screen over there…' : 'Not sharing. Turn on sharing over there.');
+  const waiting = streamName ? DuoDeskL10n.fmt('Waiting for {name}…', { name: streamName }) : 'Waiting for the picture…';
+  setOverlay(r.on ? waiting : r.remote ? 'Starting the screen over there…' : 'Not sharing. Turn on sharing over there.');
 });
 api.onPacing((p) => {
   const was = pacing;
@@ -67,7 +68,7 @@ function showFrameGen() {
 }
 
 function setOverlay(text) {
-  overlay.textContent = text || '';
+  overlay.textContent = DuoDeskL10n.tr(text || '');
   overlay.classList.toggle('hidden', !text);
 }
 
@@ -93,7 +94,7 @@ async function onOffer(msg) {
   const my = (pc = new RTCPeerConnection({ iceServers: [] }));
   session = msg.session;
   const queue = (pending = []);
-  setOverlay('Connecting to ' + (streamName || 'the other computer') + '…');
+  setOverlay(DuoDeskL10n.fmt('Connecting to {name}…', { name: streamName || DuoDeskL10n.tr('the other computer') }));
 
   my.ontrack = (e) => {
     if (e.track.kind === 'video') pace(e.receiver);
@@ -126,7 +127,7 @@ async function onOffer(msg) {
     api.send({ t: T.RTC_ANSWER, session: msg.session, sdp: my.localDescription.sdp });
   } catch (err) {
     console.error('[monitor] offer failed', err);
-    if (my === pc) setOverlay('Could not start the video: ' + err.message);
+    if (my === pc) setOverlay(DuoDeskL10n.fmt('Could not start the video: {detail}', { detail: err.message }));
   }
 }
 
@@ -144,7 +145,7 @@ let statsTimer = null;
 let lastIn = null;
 
 async function updateStats() {
-  if (!pc) { statsBox.textContent = 'no video session'; return; }
+  if (!pc) { statsBox.textContent = DuoDeskL10n.tr('no video session'); return; }
   const rep = await pc.getStats();
   let inb = null, pair = null;
   const byId = new Map();
@@ -153,7 +154,7 @@ async function updateStats() {
     if (r.type === 'inbound-rtp' && r.kind === 'video') inb = r;
     if (r.type === 'candidate-pair' && r.nominated && r.state === 'succeeded') pair = r;
   });
-  if (!inb) { statsBox.textContent = 'waiting for video…'; return; }
+  if (!inb) { statsBox.textContent = DuoDeskL10n.tr('waiting for video…'); return; }
   const now = performance.now();
   const d = (k) => (lastIn ? inb[k] - (lastIn[k] || 0) : 0);
   const mbps = lastIn ? (d('bytesReceived') * 8) / ((now - lastIn.at) * 1000) : 0;
@@ -261,7 +262,7 @@ if (new URLSearchParams(location.search).get('test') === '1') {
         streamName = msg.name;
         streamAudio = msg.audio === true;
         applyAudio();
-        if (!pc) setOverlay('Waiting for ' + (streamName || 'the other computer') + '…');
+        if (!pc) setOverlay(DuoDeskL10n.fmt('Waiting for {name}…', { name: streamName || DuoDeskL10n.tr('the other computer') }));
         break;
       case T.RTC_OFFER: onOffer(msg); break;
       case T.RTC_ICE: onIce(msg); break;

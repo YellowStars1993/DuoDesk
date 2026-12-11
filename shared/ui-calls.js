@@ -43,8 +43,8 @@ UI.tab({
         return b;
       }),
       el('span'),
-      Object.assign(el('button', { class: 'hub-key hub-key-call', title: DuoDeskL10n.tr('Call'), attrs: { 'aria-label': 'Call' } }, [UI.icon('call')]), { onclick: () => dial(number.value) }),
-      Object.assign(el('button', { class: 'hub-key hub-key-del', text: '⌫', title: DuoDeskL10n.tr('Delete'), attrs: { 'aria-label': 'Delete' } }), {
+      Object.assign(el('button', { class: 'hub-key hub-key-call', title: DuoDeskL10n.tr('Call'), attrs: { 'aria-label': DuoDeskL10n.tr('Call') } }, [UI.icon('call')]), { onclick: () => dial(number.value) }),
+      Object.assign(el('button', { class: 'hub-key hub-key-del', text: '⌫', title: DuoDeskL10n.tr('Delete'), attrs: { 'aria-label': DuoDeskL10n.tr('Delete') } }), {
         onclick: () => { number.value = number.value.slice(0, -1); typed(); number.focus(); },
       }),
     ]);
@@ -81,7 +81,7 @@ UI.tab({
     let contacts = []; // [{name, starred, numbers: [{n, label}]}]
     let contactsLoaded = false;
     let shownContacts = 60;
-    const search = el('input', { type: 'search', class: 'hub-input hub-grow', placeholder: DuoDeskL10n.tr('Search contacts'), spellcheck: false, attrs: { 'aria-label': 'Search contacts' } });
+    const search = el('input', { type: 'search', class: 'hub-input hub-grow', placeholder: DuoDeskL10n.tr('Search contacts'), spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Search contacts') } });
     const contactList = el('div', { class: 'hub-list hub-scroll' });
     const moreContacts = UI.button('Show more', () => { shownContacts += 100; showContacts(); }, 'small');
     const loadContacts = () => { contactsLoaded = true; UI.hubAsk({ t: 'contacts', q: '' }); };
@@ -222,9 +222,9 @@ UI.tab({
         decline.hidden = !ringing;
         end.hidden = ringing;
         mute.hidden = ringing;
-        mute.textContent = h.muted ? 'Unmute' : 'Mute';
+        mute.textContent = h.muted ? 'Unmute' : DuoDeskL10n.tr('Mute');
         where.hidden = ringing || !bt || h.audio.canMove === false;
-        where.textContent = bt && h.audio.here ? 'Sound on the phone' : 'Sound here';
+        where.textContent = bt && h.audio.here ? 'Sound on the phone' : DuoDeskL10n.tr('Sound here');
       }
       dialCard.hidden = !ready;
       contactsCard.hidden = !canContacts(s);

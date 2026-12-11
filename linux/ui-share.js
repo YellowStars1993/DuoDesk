@@ -32,15 +32,15 @@ UI.tab({
       { value: '3840x2160', label: '3840 × 2160' },
     ], (v) => set({ extendSize: v }));
     const streamSize = UI.select([
-      { value: 1080, label: '1080p (1920 × 1080), fastest' },
-      { value: 1440, label: '1440p (2560 × 1440), sharper' },
+      { value: 1080, label: DuoDeskL10n.tr('1080p (1920 × 1080), fastest') },
+      { value: 1440, label: DuoDeskL10n.tr('1440p (2560 × 1440), sharper') },
       { value: 0, label: DuoDeskL10n.tr('Full size') },
     ], (v) => set({ maxHeight: Number(v) }));
     const quality = UI.select([
-      { value: 10, label: 'Low, 10 Mbps' },
-      { value: 20, label: 'Medium, 20 Mbps' },
-      { value: 30, label: 'High, 30 Mbps' },
-      { value: 50, label: 'Best, 50 Mbps (wired)' },
+      { value: 10, label: DuoDeskL10n.tr('Low, 10 Mbps') },
+      { value: 20, label: DuoDeskL10n.tr('Medium, 20 Mbps') },
+      { value: 30, label: DuoDeskL10n.tr('High, 30 Mbps') },
+      { value: 50, label: DuoDeskL10n.tr('Best, 50 Mbps (wired)') },
     ], (v) => set({ mbps: Number(v) }));
     const paceRow = UI.paceRow(); // One Playback setting, synced with the other computer
     const sound = UI.switch((v) => set({ sound: v }), { label: DuoDeskL10n.tr('Include sound') });
@@ -113,7 +113,7 @@ UI.tab({
       driverCard.hidden = !(v.setup || v.removable || v.busy);
       installBtn.hidden = !v.setup;
       installBtn.disabled = !!v.busy;
-      installBtn.textContent = v.busy === 'install' ? 'Installing…' : 'Install';
+      installBtn.textContent = v.busy === 'install' ? DuoDeskL10n.tr('Installing…') : DuoDeskL10n.tr('Install');
       removeBtn.hidden = !v.removable;
       removeBtn.disabled = !!v.busy || p.mode === 'extend';
       driver.setHint(v.busy === 'remove' ? 'Removing…' : v.busy === 'install' ? 'Installing…' : v.hint ? v.hint : v.removable ? 'Installed. Adds the extra screen for Extend.'

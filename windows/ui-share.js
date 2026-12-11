@@ -30,15 +30,15 @@ UI.tab({
       { value: '3840x2160', label: '3840 × 2160' },
     ], (v) => set({ extendSize: v }));
     const streamSize = UI.select([
-      { value: 1080, label: '1080p (1920 × 1080), fastest' },
-      { value: 1440, label: '1440p (2560 × 1440), sharper' },
+      { value: 1080, label: DuoDeskL10n.tr('1080p (1920 × 1080), fastest') },
+      { value: 1440, label: DuoDeskL10n.tr('1440p (2560 × 1440), sharper') },
       { value: 0, label: DuoDeskL10n.tr('Full size') },
     ], (v) => set({ maxHeight: Number(v) }));
     const quality = UI.select([
-      { value: 10, label: 'Low, 10 Mbps' },
-      { value: 20, label: 'Medium, 20 Mbps' },
-      { value: 30, label: 'High, 30 Mbps' },
-      { value: 50, label: 'Best, 50 Mbps (wired)' },
+      { value: 10, label: DuoDeskL10n.tr('Low, 10 Mbps') },
+      { value: 20, label: DuoDeskL10n.tr('Medium, 20 Mbps') },
+      { value: 30, label: DuoDeskL10n.tr('High, 30 Mbps') },
+      { value: 50, label: DuoDeskL10n.tr('Best, 50 Mbps (wired)') },
     ], (v) => set({ mbps: Number(v) }));
     const paceRow = UI.paceRow(); // One Playback setting, synced with the other computer
     const sound = UI.switch((v) => set({ sound: v }), { label: DuoDeskL10n.tr('Include sound') });
@@ -57,7 +57,7 @@ UI.tab({
     const note = UI.note('bad', '');
     // No driver: Extend is greyed out; say why, with Install right there.
     const missingBtn = UI.button('Install', () => api.installVdd(), 'small primary');
-    const missing = el('div', { class: 'note warn' }, [el('span', { text: 'Virtual display driver not installed. Install it to use Extend.' }), missingBtn]);
+    const missing = el('div', { class: 'note warn' }, [el('span', { text: DuoDeskL10n.tr('Virtual display driver not installed. Install it to use Extend.') }), missingBtn]);
     missing.style.alignItems = 'center';
     missing.style.justifyContent = 'space-between';
 
@@ -95,11 +95,11 @@ UI.tab({
       const who = UI.peer(s).the;
       const mon = p.monitors.find((m) => m.id === p.monitor) || p.monitors.find((m) => /\(main\)$/.test(m.label)) || p.monitors[0];
       details.set({
-        Status: (!on ? 'Off' : p.busy ? 'Starting the extra screen…' : p.status === 'live' ? 'On ' + who
-          : !connected ? 'Waiting for ' + who : !p.mac.accept ? 'Ready, starts when ' + who + ' opens it' : 'Connecting…') + (p.error ? ': ' + p.error : ''),
-        Display: !on ? '' : p.mode === 'extend' ? `DuoDesk virtual display, ${p.extendPx[0]} × ${p.extendPx[1]}` : mon ? mon.label : '',
+        Status: (!on ? 'Off' : p.busy ? DuoDeskL10n.tr('Starting the extra screen…') : p.status === 'live' ? DuoDeskL10n.fmt('On {device}', {device: who})
+          : !connected ? DuoDeskL10n.fmt('Waiting for {device}', {device: who}) : !p.mac.accept ? DuoDeskL10n.fmt('Ready, starts when {device} opens it', {device: who}) : 'Connecting…') + (p.error ? ': ' + DuoDeskL10n.tr(p.error) : ''),
+        Display: !on ? '' : p.mode === 'extend' ? DuoDeskL10n.fmt('DuoDesk virtual display, {width} × {height}', {width: p.extendPx[0], height: p.extendPx[1]}) : mon ? mon.label : '',
         Picture: st ? `${st.width} × ${st.height}, ${st.fps} fps` : '',
-        Speed: st ? `${st.mbps} Mbps sent` + (st.targetMbps ? `, network allows ${st.targetMbps}` : '') : '',
+        Speed: st ? DuoDeskL10n.fmt('{rate} Mbps sent', {rate: st.mbps}) + (st.targetMbps ? DuoDeskL10n.fmt(', network allows {rate}', {rate: st.targetMbps}) : '') : '',
         'Round trip': st && st.rttMs != null ? st.rttMs + ' ms' : '',
         Codec: st && st.codec ? st.codec.toUpperCase() : '',
         Encoder: st && st.encoder ? UI.codecImpl(st.encoder, st.hw) : '',
@@ -108,17 +108,17 @@ UI.tab({
 
       missing.hidden = !v.checked || v.installed;
       missingBtn.disabled = !!v.busy;
-      missingBtn.textContent = v.busy === 'install' ? 'Installing…' : 'Install';
+      missingBtn.textContent = v.busy === 'install' ? DuoDeskL10n.tr('Installing…') : DuoDeskL10n.tr('Install');
       installBtn.hidden = v.installed;
       installBtn.disabled = !!v.busy || !v.checked;
-      installBtn.textContent = v.busy === 'install' ? 'Installing…' : 'Install';
+      installBtn.textContent = v.busy === 'install' ? DuoDeskL10n.tr('Installing…') : DuoDeskL10n.tr('Install');
       removeBtn.hidden = !v.installed;
       removeBtn.disabled = !!v.busy || p.mode === 'extend';
       driver.setHint(v.busy === 'remove' ? 'Removing…' : v.busy === 'install' ? 'Installing…' : v.installed ? 'Installed. Adds the extra screen for Extend.' : 'Adds an extra screen for Extend. Installs a display driver and asks for administrator rights once.');
-      inputRow.label.textContent = 'Receive input from ' + UI.peer(s).them;
-      remoteRow.label.textContent = 'Let ' + UI.peer(s).the + ' start and switch this screen';
+      inputRow.label.textContent = DuoDeskL10n.fmt('Receive input from {device}', {device: UI.peer(s).them});
+      remoteRow.label.textContent = DuoDeskL10n.fmt('Let {device} start and switch this screen', {device: UI.peer(s).the});
       remoteRow.setHint(p.remote ? 'Opening the screen window there starts sharing; Extend and Mirror can be switched from there.' : '');
-      note.set(v.message);
+      note.set(DuoDeskL10n.displayDriverError(v.message));
     };
   },
 });

@@ -90,7 +90,7 @@ bar.addEventListener('mouseleave', () => pokeBar(0));
 for (const ev of ['mousedown', 'mouseup', 'wheel']) bar.addEventListener(ev, (e) => e.stopPropagation());
 
 function setOverlay(text) {
-  overlay.textContent = text || '';
+  overlay.textContent = DuoDeskL10n.tr(text || '');
   overlay.classList.toggle('hidden', !text);
 }
 
@@ -155,7 +155,7 @@ async function onOffer(m) {
     statsTimer = setInterval(() => stats(my).catch(() => {}), 1000);
   } catch (e) {
     if (my === pc) {
-      setOverlay('Could not show the screen: ' + e.message);
+      setOverlay(DuoDeskL10n.fmt('Could not show the screen: {detail}', { detail: e.message }));
       report('failed');
     }
   }

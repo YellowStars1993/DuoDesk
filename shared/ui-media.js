@@ -76,10 +76,10 @@ UI.tab({
 
     function paint() {
       wrap.classList.toggle('selecting', selecting);
-      selectBtn.textContent = selecting ? 'Done' : 'Select';
+      selectBtn.textContent = selecting ? DuoDeskL10n.tr('Done') : DuoDeskL10n.tr('Select');
       saveBtn.hidden = !selecting;
       saveBtn.disabled = !chosen.size;
-      saveBtn.textContent = chosen.size ? `Save ${chosen.size} to ${UI.fill('{me}')}` : 'Save';
+      saveBtn.textContent = chosen.size ? `Save ${chosen.size} to ${UI.fill('{me}')}` : DuoDeskL10n.tr('Save');
       for (const [id, t] of tiles) t.classList.toggle('chosen', chosen.has(id));
       status.textContent = items.length ? `${items.length}${more ? '+' : ''} ${kind === 'videos' ? 'videos' : kind === 'all' ? 'items' : kind}` : '';
     }

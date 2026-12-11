@@ -286,7 +286,7 @@
             t.b.classList.toggle('on', !!qs[id]);
             t.b.setAttribute('aria-pressed', String(!!qs[id]));
             const detail = qs.detail && qs.detail[id];
-            t.state.textContent = qs[id] ? detail || 'On' : 'Off';
+            t.state.textContent = qs[id] ? detail || 'On' : DuoDeskL10n.tr('Off');
             t.b.title = qs.panel && qs.panel[id] ? 'Opens the setting on the phone' : '';
           }
           cols();

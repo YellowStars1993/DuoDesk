@@ -175,6 +175,7 @@ const UI = {
   card(title, rows, { actions, cls = '' } = {}) {
     const wrap = UI.el('div', { class: 'card-wrap' });
     const tEl = title ? UI.el('span', { text: UI.fill(title) }) : null;
+    if (title) tEl.dataset.cardTitle = title;
     if (title && title.includes('{')) tEl.dataset.peer = title;
     if (title) wrap.append(UI.el('div', { class: 'card-title' }, [tEl, actions ? UI.el('span', { class: 'actions' }, actions) : null]));
     const card = UI.el('div', { class: `card ${cls}`.trim() }, rows);
@@ -263,7 +264,7 @@ const UI = {
     for (const e of document.querySelectorAll('[data-os]')) e.className = `os-ico ${UI.osClass(p.os)}`;
     for (const e of document.querySelectorAll('.route')) e.setAttribute('aria-label', `From ${e.firstChild.textContent} to ${e.lastChild.textContent}`);
     for (const e of document.querySelectorAll('[data-peer]')) {
-      e.textContent = e.dataset.peer.replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
+      e.textContent = DuoDeskL10n.fmt(e.dataset.peer, p);
     }
     return p;
   },

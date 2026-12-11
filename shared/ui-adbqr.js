@@ -24,7 +24,7 @@ UI.adbQr = () => {
 
   function paint(s) {
     const q = s && s.adbQr;
-    btn.textContent = open ? 'Hide' : 'Show QR Code';
+    btn.textContent = open ? 'Hide' : DuoDeskL10n.tr('Show QR Code');
     box.hidden = !open;
     if (!open) return;
     if (q && q.text && q.text !== drawn) {

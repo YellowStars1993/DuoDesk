@@ -16,7 +16,7 @@
   const vcam = kind === 'camera' && window.CamOut ? window.CamOut() : null;
   let turn = 0;
   document.body.classList.add(kind);
-  document.getElementById('title').textContent = q.get('title') || 'Phone';
+  document.getElementById('title').textContent = q.get('title') || DuoDeskL10n.tr('Phone');
   const canvas = document.getElementById('screen');
   const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
   const status = document.getElementById('status');
@@ -38,7 +38,7 @@
   }
 
   const setStatus = (t) => {
-    status.textContent = t || '';
+    status.textContent = DuoDeskL10n.tr(t || '');
     status.hidden = !t;
   };
 
@@ -110,11 +110,11 @@
       const el = document.getElementById('via');
       el.textContent = s.via === 'usb' ? 'USB' : 'Wi-Fi';
       el.className = s.via;
-      el.title = s.via === 'usb' ? 'Through the USB cable' : 'Through wireless debugging';
+      el.title = DuoDeskL10n.tr(s.via === 'usb' ? 'Through the USB cable' : 'Through wireless debugging');
       el.hidden = false;
     }
     if (s.error) setStatus(s.error);
-    else if (s.closed) setStatus(`The phone stopped sharing (${s.closed}).`);
+    else if (s.closed) setStatus(DuoDeskL10n.fmt('The phone stopped sharing ({detail}).', { detail: s.closed }));
     else if (s.ready && !size) setStatus('Waiting for the picture…');
   });
 

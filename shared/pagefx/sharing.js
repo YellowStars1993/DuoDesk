@@ -173,7 +173,7 @@
         r.fig.disabled = !can;
         r.fig.title = can ? 'Copy it again' : '';
         r.fig.setAttribute('aria-label', can ? 'Copy the latest item again' : (r.figText.textContent || 'Clipboard'));
-        ctx.text(r.kick, !h0 ? 'Clipboard' : h0.dir === 'out' ? 'Latest · to ' + pn : 'Latest · from ' + pn);
+        ctx.text(r.kick, !h0 ? DuoDeskL10n.tr('Clipboard') : h0.dir === 'out' ? 'Latest · to ' + pn : 'Latest · from ' + pn);
 
         // the caption
         const copied = Date.now() < copiedUntil;
@@ -183,7 +183,7 @@
             : refused ? 'Clipboard is off on ' + pn
               : h0 ? [ctx.ago(h0.at), h0.size != null ? ctx.bytes(h0.size) : ''].filter(Boolean).join(' · ')
                 : histOff ? 'Copies still go across'
-                  : c.receive && c.send ? 'Copy on either one, paste on the other'
+                  : c.receive && c.send ? DuoDeskL10n.tr('Copy on either one, paste on the other')
                     : c.receive ? 'Copies on ' + pn + ' paste here'
                       : c.send ? 'Copies here paste on ' + pn : 'Both directions are off');
         showTag(ctx, r.mode, true, c.mode === 'switch' ? 'On switch' : 'Instant');
@@ -322,7 +322,7 @@
         showTag(ctx, r.hide, !!n.hideText && !!n.send && !unreadable, 'Text hidden');
         showTag(ctx, r.warn, unreadable, n.access === 'noAccess' ? 'Needs Full Disk Access' : ctx.platform === 'win' ? 'Can’t read Windows’ list' : 'Can’t read the list');
         ctx.text(r.cap, !on ? 'Nothing comes in until ' + pn + ' connects'
-          : !hist.length ? (n.receive ? 'Waiting for the first one' : 'Receiving is off')
+          : !hist.length ? (n.receive ? DuoDeskL10n.tr('Waiting for the first one') : 'Receiving is off')
             : 'Latest ' + [hist[0].appName || hist[0].app, ctx.ago(hist[0].at)].filter(Boolean).join(' · '));
         toasts(ctx, n, hist);
         const id = hist[0] ? (hist[0].id != null ? hist[0].id : hist[0].at) : null;
@@ -686,8 +686,8 @@
         ctx.text(r.sSize.v, files.length ? ctx.bytes(size) : '–');
         const perm = ctx.get(s, 'hub.perm.files.perm', '');
         const imp = (s && s.files && s.files.importTo) || null;
-        ctx.text(r.cap, st === 'off' ? (!hub.connected ? 'Connect ' + ph : perm === 'ask' ? 'Waiting for All files access' : 'Getting ' + ph + ' ready')
-          : st === 'ble' ? 'Over Bluetooth · connect with Wi-Fi Direct to browse'
+        ctx.text(r.cap, st === 'off' ? (!hub.connected ? 'Connect ' + ph : perm === 'ask' ? DuoDeskL10n.tr('Waiting for All files access') : 'Getting ' + ph + ' ready')
+          : st === 'ble' ? DuoDeskL10n.tr('Over Bluetooth · connect with Wi-Fi Direct to browse')
             : st === 'error' ? clip(err, 80)
               : st === 'loading' ? 'Opening Storage'
                 : 'of ' + gb(fs.total) + ' GB · ' + pct(used) + '% used · in ' + ((fs.path && fs.path.split('/').pop()) || 'Storage'));
@@ -768,11 +768,11 @@
         const vol = !letter && typeof d.mounted === 'string' ? clip(d.mounted.split(/[\\/]/).filter(Boolean).pop() || '', 12) : '';
         ctx.text(r.letter, letter || vol || (d.mounted ? '●' : st === 'mounting' || st === 'unmounting' ? '…' : '—'));
         ctx.cls(r.letter, 'long', !letter && !!vol);
-        ctx.text(r.bayLbl, ctx.platform === 'mac' ? 'This Mac' : ctx.platform === 'linux' ? 'This computer' : 'This PC');
+        ctx.text(r.bayLbl, ctx.platform === 'mac' ? 'This Mac' : ctx.platform === 'linux' ? DuoDeskL10n.tr('This computer') : 'This PC');
         ctx.text(r.cVia.v, ble ? '—' : via === 'usb' ? 'USB' : via === 'wifi' ? 'Wireless' : '—');
         ctx.text(r.cDrive.v, letter || (d.mounted ? 'Mounted' : '—'));
-        ctx.text(r.cap, st === 'ble' ? 'Needs Wi-Fi · Bluetooth can’t carry a drive' : st === 'error' ? clip(d.message, 90)
-          : st === 'adb' ? 'Wireless debugging is off on the phone'
+        ctx.text(r.cap, st === 'ble' ? DuoDeskL10n.tr('Needs Wi-Fi · Bluetooth can’t carry a drive') : st === 'error' ? clip(d.message, 90)
+          : st === 'adb' ? DuoDeskL10n.tr('Wireless debugging is off on the phone')
             : st === 'mounting' ? 'Mounting…' : st === 'unmounting' ? 'Unmounting…'
               : st === 'mounted' ? (letter ? 'In ' + (ctx.platform === 'win' ? 'File Explorer' : 'the file manager') + ' as ' + letter : 'In your file manager') + (via === 'usb' ? ', through the cable' : via === 'wifi' ? ', over wireless debugging' : '')
                 : 'Ready · Mount puts it in ' + (ctx.platform === 'win' ? 'This PC' : 'the file manager'));

@@ -30,7 +30,7 @@ UI.tab({
     // How the mouse and keyboard reach the phone (settings.phone.input; the phone's own toggle too).
     const via = UI.segmented([
       { value: 'adb', label: 'ADB', title: 'Wireless debugging: full control' },
-      { value: 'phone', label: 'Accessibility', title: 'DuoDesk on the phone taps and types itself, over Wi-Fi, Wi-Fi Direct or Bluetooth. No developer options' },
+      { value: 'phone', label: DuoDeskL10n.tr('Accessibility'), title: 'DuoDesk on the phone taps and types itself, over Wi-Fi, Wi-Fi Direct or Bluetooth. No developer options' },
     ], (v) => api.setPhone({ input: v, inputPicked: true })); // picked: no longer automatic
     // What plays on the phone, on the card's right, while it plays (shared/ui-nowplaying.js).
     const media = UI.nowPlaying();
@@ -47,8 +47,8 @@ UI.tab({
     const adbRow = UI.row('Wireless debugging', '', []);
     const adbPill = el('span', { class: 'pill muted' });
     adbRow.querySelector('.controls').append(adbPill, UI.button('Try Again', () => api.phoneRetry(), 'small'));
-    const code = el('input', { type: 'text', placeholder: '123456', maxLength: 6, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing code' } });
-    const where = el('input', { type: 'text', placeholder: 'Address:port (optional)', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
+    const code = el('input', { type: 'text', placeholder: '123456', maxLength: 6, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Pairing code') } });
+    const where = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Address:port (optional)'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
     const pairBtn = UI.button('Pair', () => api.phonePair({ code: code.value, where: where.value }), 'small primary');
     code.onkeydown = where.onkeydown = (e) => { if (e.key === 'Enter') pairBtn.click(); };
     const pairRow = UI.row('Pairing code', 'Or type it on the phone, in DuoDesk’s notification', [code, where, pairBtn]);
@@ -70,7 +70,7 @@ UI.tab({
     const adbCard = UI.card('Screen, mouse and keyboard', [adbRow, how, pairRow, steps, fullRow]);
 
     // ---- apps ----
-    const search = el('input', { type: 'search', placeholder: 'Search apps', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
+    const search = el('input', { type: 'search', placeholder: DuoDeskL10n.tr('Search apps'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Search apps') } });
     const grid = el('div', { class: 'app-grid' });
     const appsNote = UI.note('info', '');
     search.oninput = () => { appsKey = ''; render(UI.state); };
@@ -129,12 +129,12 @@ UI.tab({
       showBtn.disabled = !ready;
       const n = s.net || {};
       wifiOn = (n.why || []).includes('user') || !!n.linked; // made for the screen or files too
-      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : 'Connect with Wi-Fi Direct';
+      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : DuoDeskL10n.tr('Connect with Wi-Fi Direct');
       wifiBtn.hidden = !(wifiOn || !!(s.net && s.net.transport === 'ble'));
       hotspotBtn.hidden = wifiOn || n.state === 'hotspot' || !(s.net && s.net.transport === 'ble');
       const off = br.state === 'waitingWifi';
       howBtn.hidden = !off;
-      howBtn.textContent = howOpen ? 'Hide' : 'Show me how';
+      howBtn.textContent = howOpen ? 'Hide' : DuoDeskL10n.tr('Show me how');
       how.hidden = !off || !howOpen;
       const [cls, label] = STATES[br.state] || STATES.off;
       adbPill.className = `pill ${ready && br.inputBlocked ? 'bad' : cls}`;

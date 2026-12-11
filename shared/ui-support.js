@@ -239,7 +239,7 @@
       const kindSeg = UI.segmented(KINDS.map(({ value, label }) => ({ value, label })), (v) => { kind = v; kindSeg.set(v); sync(); preview(); });
       kindSeg.el.classList.add('sp-kind');
       kindSeg.el.setAttribute('aria-label', 'What it is');
-      const msg = el('textarea', { class: 'sp-input sp-msg', maxLength: 5000, rows: 7, attrs: { 'aria-label': 'Your message' } });
+      const msg = el('textarea', { class: 'sp-input sp-msg', maxLength: 5000, rows: 7, attrs: { 'aria-label': DuoDeskL10n.tr('Your message') } });
       const msgCount = el('span', { class: 'sp-count', text: '0 / 5000' });
       const email = el('input', { type: 'email', class: 'sp-input sp-email', maxLength: 200, placeholder: 'you@example.com', attrs: { autocomplete: 'email', 'aria-label': 'Reply email (optional)' } });
       const infoSw = UI.switch((v) => { sync(); preview(); }, { label: DuoDeskL10n.tr('Include version and system info') });

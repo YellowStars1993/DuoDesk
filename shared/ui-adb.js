@@ -25,7 +25,7 @@ UI.adbCard = () => {
     'After the first pairing, DuoDesk turns wireless debugging on by itself.',
   ].map((t) => el('li', { text: t })));
 
-  const code = el('input', { type: 'text', placeholder: '123456', maxLength: 7, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing code' } });
+  const code = el('input', { type: 'text', placeholder: '123456', maxLength: 7, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Pairing code') } });
   const where = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Address:port (optional)'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
   const pairBtn = UI.button('Pair', () => api.phonePair({ code: code.value.replace(/\D/g, ''), where: where.value }), 'small primary'); // "123 456", "123-456" too
   code.onkeydown = where.onkeydown = (e) => { if (e.key === 'Enter') pairBtn.click(); };
@@ -56,7 +56,7 @@ UI.adbCard = () => {
         : ready ? 'Screen, apps, touch and keyboard, and the clipboard in the background' : br.message || '');
     const pairable = br.state === 'needsPair' || !!br.canPair;
     howBtn.hidden = ready;
-    howBtn.textContent = howOpen ? 'Hide steps' : 'Show steps';
+    howBtn.textContent = howOpen ? 'Hide steps' : DuoDeskL10n.tr('Show steps');
     how.hidden = ready || !howOpen;
     pairRow.hidden = !pairable;
     steps.set(br.state === 'needsPair' ? 'DuoDesk pairs with the phone’s wireless debugging once. After that, mirroring, phone apps and ADB control work without this step.' : '');

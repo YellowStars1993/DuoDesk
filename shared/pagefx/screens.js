@@ -42,19 +42,18 @@
   // ---------- finding the page's own nodes (attributes only, no wrappers) ----------
   const titleOf = (wrap) => {
     const t = wrap && wrap.querySelector(':scope > .card-title > span');
-    return t ? String(t.dataset.peer || t.textContent || '').trim() : '';
+    return t ? String(t.dataset.cardTitle || t.dataset.peer || t.textContent || '').trim() : '';
   };
   const wrapsOf = (body) => (body ? [...body.querySelectorAll(':scope > .card-wrap')] : []);
   const cardBy = (body, title) => wrapsOf(body).find((w) => titleOf(w) === title) || null;
   const cardStarts = (body, prefix) => wrapsOf(body).find((w) => titleOf(w).startsWith(prefix)) || null;
   const role = (e, name) => { if (e && !e.hasAttribute('data-pg-role')) e.setAttribute('data-pg-role', name); return e; };
   // The Details card's Status row gets a quiet dot (data-pg-st on the row; never its text).
-  function statusDot(ctx, wrap, good, warn) {
+  function statusDot(ctx, wrap, state) {
     const row = wrap && wrap.querySelector(':scope > .card > .row');
     const v = row && row.querySelector('.value');
     if (!v) return;
-    const t = v.textContent || '';
-    ctx.attr(row, 'data-pg-st', good.test(t) ? 'good' : warn.test(t) ? 'warn' : 'off');
+    ctx.attr(row, 'data-pg-st', state);
     ctx.attr(row, 'data-pg-status', '');
   }
 
@@ -200,11 +199,11 @@
       // text
       const mp = safe(() => G.meshPeer(s), null);
       const rtt = num(G.get(s, 'link.rtt')) ?? num(G.get(s, 'client.rttMs')) ?? num(mp && mp.rtt);
-      ctx.text(t.kick, st === 'nopeer' ? 'Receive screen' : 'From ' + who);
+      ctx.text(t.kick, st === 'nopeer' ? DuoDeskL10n.tr('Receive screen') : DuoDeskL10n.fmt('From {device}', {device: who}));
       if (st === 'live') setFig(ctx, t, num(x && x.fps) != null ? x.fps : 'Live', num(x && x.fps) != null ? 'fps' : '');
       else setFig(ctx, t, st === 'nopeer' ? 'Waiting' : st === 'paused' ? 'Paused' : st === 'ready' ? 'Ready' : 'Off', '');
       const res = x && num(x.width) ? x.width + ' × ' + x.height : m.w && m.h ? m.w + ' × ' + m.h : '';
-      ctx.text(t.cap, st === 'nopeer' ? 'Waiting for ' + who
+      ctx.text(t.cap, st === 'nopeer' ? DuoDeskL10n.fmt('Waiting for {device}', {device: who})
         : st === 'live' ? [m.mode === 'extend' ? 'Extra screen' : 'Main screen', res, m.watching ? '' : 'window closed'].filter(Boolean).join(' · ')
           : st === 'paused' ? 'Nobody is watching it' : st === 'ready' ? 'Open starts sharing on ' + who : 'Turn on sharing on ' + who);
       ctx.text(t.meta, st === 'live' && x
@@ -224,7 +223,7 @@
         ctx.attr(r.spDot, 'cx', p.last[0].toFixed(1));
         ctx.attr(r.spDot, 'cy', p.last[1].toFixed(1));
       }
-      statusDot(ctx, page.querySelector('[data-pg-role=details]'), /^Live/, /^Paused/);
+      statusDot(ctx, page.querySelector('[data-pg-role=details]'), st === 'live' ? 'good' : st === 'paused' ? 'warn' : 'off');
     },
   });
 
@@ -355,11 +354,11 @@
       const cyc = mbps != null ? clamp(8 - 4 * (mbps / cap), 4, 8) : 6;
       if (ctx.changed('cyc', Math.round(cyc * 2))) ctx.css(h, '--sx-cycle', cyc.toFixed(1) + 's');
       // text
-      ctx.text(t.kick, ext ? 'Extra screen · Extend' : m.mode === 'mirror' ? (m.monName || 'This screen') + ' · Mirror' : 'Share screen');
+      ctx.text(t.kick, ext ? DuoDeskL10n.tr('Extra screen · Extend') : m.mode === 'mirror' ? (m.monName || 'This screen') + ' · Mirror' : DuoDeskL10n.tr('Share screen'));
       if (st === 'live' && mbps != null) setFig(ctx, t, mbps, m.cap ? 'of ' + m.cap + ' Mbps' : 'Mbps');
       else setFig(ctx, t, { off: 'Off', busy: 'Starting', live: 'Live', nopeer: 'Waiting', armed: 'Ready', connecting: 'Connecting' }[st], '');
-      ctx.text(t.cap, m.error && st !== 'live' ? m.error : st === 'live' ? 'On ' + who : st === 'busy' ? 'Adding the virtual display…'
-        : st === 'nopeer' ? 'Waiting for ' + who : st === 'armed' ? 'Starts when ' + who + ' opens it' : st === 'connecting' ? 'Connecting to ' + who : '');
+      ctx.text(t.cap, m.error && st !== 'live' ? m.error : st === 'live' ? DuoDeskL10n.fmt('On {device}', {device: who}) : st === 'busy' ? DuoDeskL10n.tr('Adding the virtual display…')
+        : st === 'nopeer' ? DuoDeskL10n.fmt('Waiting for {device}', {device: who}) : st === 'armed' ? 'Starts when ' + who + ' opens it' : st === 'connecting' ? 'Connecting to ' + who : '');
       const impl = x ? ((x.encoder != null && typeof x.hw === 'boolean' ? (x.hw ? 'HW ' : 'SW ') : '') + String(x.codec || '').toUpperCase()).trim() : '';
       ctx.text(t.meta, st === 'live' && x
         ? [num(x.fps) != null ? x.fps + ' fps' : '', impl, (num(x.rttMs) ?? num(G.get(s, 'client.rttMs'))) != null ? (num(x.rttMs) ?? num(G.get(s, 'client.rttMs'))) + ' ms' : '', m.sound ? 'sound' : ''].filter(Boolean).join('  ·  ')
@@ -376,7 +375,7 @@
       }
       const drv = page.querySelector('[data-pg-role=driver]');
       ctx.attr(drv, 'data-quiet', m.vdd && m.vdd.installed && !m.vdd.busy ? '' : null);
-      statusDot(ctx, page.querySelector('[data-pg-role=details]'), /^(On |Live)/, /^(Ready|Connecting|Starting|Waiting)/);
+      statusDot(ctx, page.querySelector('[data-pg-role=details]'), st === 'live' ? 'good' : m.mode !== 'off' ? 'warn' : 'off');
     },
   });
 
@@ -449,15 +448,15 @@
       ctx.attr(h, 'data-open', m.open > 0 ? '' : null);
       const who = whoOf(s);
       // left: the apps over there
-      ctx.text(r.L.kick, 'On ' + who);
+      ctx.text(r.L.kick, DuoDeskL10n.fmt('On {device}', {device: who}));
       if (st === 'ready') setFig(ctx, r.L, m.list.length, m.list.length === 1 ? 'app' : 'apps');
       else setFig(ctx, r.L, st === 'nopeer' ? 'Waiting' : st === 'loading' ? 'Loading' : 'No apps', '');
-      ctx.text(r.L.cap, st === 'nopeer' ? 'Waiting for ' + who : !m.inOn ? 'Opening them here is off' : 'Each opens in its own window here');
+      ctx.text(r.L.cap, st === 'nopeer' ? DuoDeskL10n.fmt('Waiting for {device}', {device: who}) : !m.inOn ? DuoDeskL10n.tr('Opening them here is off') : DuoDeskL10n.tr('Each opens in its own window here'));
       ctx.text(r.L.meta, '');
       // right: windows open here, and what goes the other way
-      ctx.text(r.R.kick, 'Open here');
+      ctx.text(r.R.kick, DuoDeskL10n.tr('Open here'));
       setFig(ctx, r.R, st === 'nopeer' ? '–' : m.open, '');
-      ctx.text(r.R.cap, st === 'nopeer' ? '' : !m.outOn ? 'Sharing yours is off' : m.ret ? 'Off on ' + who : m.streaming ? plural(m.streaming, 'window', 'windows') + ' on ' + who : 'Yours can open there');
+      ctx.text(r.R.cap, st === 'nopeer' ? '' : !m.outOn ? DuoDeskL10n.tr('Sharing yours is off') : m.ret ? 'Off on ' + who : m.streaming ? plural(m.streaming, 'window', 'windows') + ' on ' + who : DuoDeskL10n.tr('Yours can open there'));
       ctx.text(r.R.meta, '');
       // the direction cards count what's open
       const cards = page.querySelectorAll(':scope > .page-body > .dir-pair > .dir-card');
@@ -572,9 +571,9 @@
       ctx.text(t.kick, [name, /usb/i.test(via) ? 'USB' : 'Wi-Fi', rtt != null ? rtt + ' ms' : ''].filter(Boolean).join(' · '));
       if (st === 'casting') setFig(ctx, t, wins.length, wins.length === 1 ? 'window' : 'windows');
       else setFig(ctx, t, st === 'idle' ? 'Ready' : st === 'connecting' ? 'Connecting' : 'Not set up', '');
-      ctx.text(t.cap, st === 'nobridge' ? 'Wireless debugging, once, on Connection' : st === 'connecting' ? br.message || 'Connecting to the phone…'
-        : st === 'idle' ? 'Show Phone Screen opens it here'
-          : wins.length === 1 ? (wins[0].kind === 'screen' ? 'The phone’s screen, open here' : wins[0].kind === 'camera' ? 'The phone’s camera, open here' : (wins[0].title || 'An app') + ', open here')
+      ctx.text(t.cap, st === 'nobridge' ? DuoDeskL10n.tr('Wireless debugging, once, on Connection') : st === 'connecting' ? br.message || 'Connecting to the phone…'
+        : st === 'idle' ? DuoDeskL10n.tr('Show Phone Screen opens it here')
+          : wins.length === 1 ? (wins[0].kind === 'screen' ? DuoDeskL10n.tr('The phone’s screen, open here') : wins[0].kind === 'camera' ? DuoDeskL10n.tr('The phone’s camera, open here') : (wins[0].title || 'An app') + ', open here')
             : 'Open on ' + G.myName(s));
       ctx.text(t.meta, [lvl != null ? lvl + '%' + (info.charging ? ' charging' : '') : '', (num(set.bitrateMbps) || 8) + ' Mb/s', set.sound ? (br.sound && br.sound.on ? 'sound on' : 'sound') : ''].filter(Boolean).join('  ·  '));
       // page inserts
@@ -646,11 +645,11 @@
       // sides
       const p = G.phone(s) || {};
       const name = p.name || (ph.connected && ph.connected.name) || 'Phone';
-      ctx.text(r.L.kick, 'App drawer');
-      ctx.text(r.L.cap, ready ? 'Each opens in its own window' : br.state === 'connecting' ? 'Connecting…' : 'Needs wireless debugging');
+      ctx.text(r.L.kick, DuoDeskL10n.tr('App drawer'));
+      ctx.text(r.L.cap, ready ? DuoDeskL10n.tr('Each opens in its own window') : br.state === 'connecting' ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Needs wireless debugging'));
       ctx.text(r.L.meta, name);
-      ctx.text(r.Rt.kick, 'In windows');
-      ctx.text(r.Rt.cap, wins.length ? openApps.slice(0, 2).map((a) => a.name).join(', ') + (wins.length > 2 ? ' +' + (wins.length - 2) : '') || plural(wins.length, 'app', 'apps') : 'None open');
+      ctx.text(r.Rt.kick, DuoDeskL10n.tr('In windows'));
+      ctx.text(r.Rt.cap, wins.length ? openApps.slice(0, 2).map((a) => a.name).join(', ') + (wins.length > 2 ? ' +' + (wins.length - 2) : '') || plural(wins.length, 'app', 'apps') : DuoDeskL10n.tr('None open'));
       ctx.text(r.Rt.meta, ready ? (/usb/i.test(br.via || '') ? 'USB' : 'Wi-Fi') : '');
       ctx.attr(r.Rt.el, 'data-n', String(wins.length));
     },

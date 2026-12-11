@@ -128,12 +128,12 @@ private fun Viewer(core: Core, host: WebHost, close: () -> Unit) {
                     for (mode in listOf("mirror", "extend")) {
                         val on = s.sharing && s.mode == mode
                         val label = if (mode == "mirror") "Mirror" else "Extend"
-                        if (on) FilledTonalButton(onClick = { bar = true }) { Text(label) }
-                        else TextButton(onClick = { s.pick(mode); bar = true }) { Text(label, color = ink) }
+                        if (on) FilledTonalButton(onClick = { bar = true }) { Text(l10n(label)) }
+                        else TextButton(onClick = { s.pick(mode); bar = true }) { Text(l10n(label), color = ink) }
                     }
                     if (s.sharing) TextButton(onClick = { s.control(share = false) }) { Text(l10n("Stop"), color = ink) }
                 }
-                TextButton(onClick = { keyboard = !keyboard; s.keyboard(keyboard); bar = true }) { Text(if (keyboard) "Hide keyboard" else "Keyboard", color = ink) }
+                TextButton(onClick = { keyboard = !keyboard; s.keyboard(keyboard); bar = true }) { Text(l10n(if (keyboard) "Hide keyboard" else "Keyboard"), color = ink) }
                 TextButton(onClick = { s.end(); close() }) { Text(l10n("Close"), color = ink) }
             }
         }

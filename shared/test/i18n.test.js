@@ -69,3 +69,41 @@ test('catalog entries preserve their placeholder names and match Android generat
     assert.ok(kotlin.includes(`${escape(english)} to ${escape(chinese)}`), english);
   }
 });
+
+
+test('live layouts localize app prose without modifying device names and diagnostic details', () => {
+  const zh = load({setting: 'zh-Hans'}).l;
+  const en = load({setting: 'en'}).l;
+  const deviceName = 'PC $& {Windows}';
+  const rawError = "Error in C:\\User Files\\{error}";
+  assert.equal(zh.fmt('Ready, starts when {device} opens it', {device: deviceName}), '已准备就绪，PC $& {Windows} 打开后即开始共享');
+  assert.equal(en.fmt('Ready, starts when {device} opens it', {device: deviceName}), 'Ready, starts when PC $& {Windows} opens it');
+  assert.equal(zh.displayDriverError('Installing the display driver failed: ' + rawError), '安装虚拟显示驱动失败：' + rawError);
+  assert.equal(en.displayDriverError('Installing the display driver failed: ' + rawError), 'Installing the display driver failed: ' + rawError);
+  assert.equal(zh.tr('Installed. Adds the extra screen for Extend.'), '已安装。扩展模式下会添加一块虚拟显示器。');
+});
+
+test('pairing shortcut uses stable QR toggle semantics in either language', () => {
+  const root = path.join(base, 'shared');
+  const card = fs.readFileSync(path.join(root, 'ui-qrpair.js'), 'utf8');
+  const action = fs.readFileSync(path.join(root, 'aurora-shell.js'), 'utf8');
+  assert.match(card, /showBtn\.dataset\.qrPairToggle/);
+  assert.match(card, /setAttribute\('aria-expanded', String\(open\)\)/);
+  assert.match(action, /button\[data-qr-pair-toggle\]/);
+  assert.match(action, /getAttribute\('aria-expanded'\) !== 'true'/);
+});
+
+test('graphics diagnostics keep readable text and codes, not replacement characters', () => {
+  const en = load({setting: 'en'}).l;
+  const zh = load({setting: 'zh-Hans'}).l;
+  const readable = 'Installing the display driver failed: 访问被拒绝（0x80070005）';
+  assert.equal(en.displayDriverError(readable), readable);
+  assert.match(zh.displayDriverError(readable), /安装虚拟显示驱动失败：访问被拒绝（0x80070005）/);
+  const corrupted = 'Installing the display driver failed: \uFFFD\uFFFD Open \uFFFD\uFFFD 0x80070005';
+  for (const l of [en, zh]) {
+    const message = l.displayDriverError(corrupted);
+    assert.match(message, /0x80070005/);
+    assert.doesNotMatch(message, /\uFFFD|Open/);
+  }
+  assert.match(zh.displayDriverError('Installing the display driver failed: \uFFFD'), /Windows 设备安装日志/);
+});

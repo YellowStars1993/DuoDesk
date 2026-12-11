@@ -31,8 +31,8 @@ UI.tab({
     const helperNote = UI.note('bad', 'Something went wrong in the background. Restart DuoDesk.');
 
     const mode = UI.segmented([
-      { value: 'extend', label: 'Extend' },
-      { value: 'mirror', label: 'Mirror' },
+      { value: 'extend', label: DuoDeskL10n.tr('Extend') },
+      { value: 'mirror', label: DuoDeskL10n.tr('Mirror') },
     ], (v) => api.setDisplayMode(v));
     const modeRow = UI.row('Mode', '', [mode]);
     const display = UI.select([], (v) => api.selectDisplay(v === 'virtual' ? null : Number(v)));
@@ -52,13 +52,13 @@ UI.tab({
     const streamSize = UI.select([
       { value: 1080, label: '1080p, fastest' },
       { value: 1440, label: '1440p, sharper' },
-      { value: 0, label: 'Full size' },
+      { value: 0, label: DuoDeskL10n.tr('Full size') },
     ], (v) => api.setStreamMaxHeight(Number(v)));
     const quality = UI.select([
-      { value: 10, label: 'Low, 10 Mbps' },
-      { value: 20, label: 'Medium, 20 Mbps' },
-      { value: 30, label: 'High, 30 Mbps' },
-      { value: 50, label: 'Best, 50 Mbps (wired)' },
+      { value: 10, label: DuoDeskL10n.tr('Low, 10 Mbps') },
+      { value: 20, label: DuoDeskL10n.tr('Medium, 20 Mbps') },
+      { value: 30, label: DuoDeskL10n.tr('High, 30 Mbps') },
+      { value: 50, label: DuoDeskL10n.tr('Best, 50 Mbps (wired)') },
       { value: 80, label: 'Max, 80 Mbps (wired)' },
     ], (v) => api.setBitrate(Number(v)));
 
@@ -113,7 +113,7 @@ UI.tab({
       targetsKey = key;
       targetsBox.textContent = '';
       for (const t of st.targets) {
-        const choices = [{ value: 'default', label: 'As set above' }, { value: 'none', label: 'Off' }, { value: 'virtual', label: 'Virtual display' },
+        const choices = [{ value: 'default', label: 'As set above' }, { value: 'none', label: DuoDeskL10n.tr('Off') }, { value: 'virtual', label: DuoDeskL10n.tr('Virtual display') },
           ...st.displays.map((d) => ({ value: 'mirror:' + d.id, label: 'Mirror ' + d.name }))];
         const sel = UI.select(choices, (v) => api.setStreamTarget(t.id, v.startsWith('mirror:') ? { mode: 'mirror', displayId: v.slice(7) } : { mode: v }));
         sel.set(t.mode === 'mirror' ? 'mirror:' + t.displayId : t.mode);
@@ -151,7 +151,7 @@ UI.tab({
       modeRow.setHint({ extend: 'Shows the DuoDesk virtual display', mirror: 'Shows {me}’s main screen', custom: '' }[s.displayMode]);
 
       display.options([
-        { value: 'virtual', label: 'DuoDesk virtual display' },
+        { value: 'virtual', label: DuoDeskL10n.tr('DuoDesk virtual display') },
         ...sh.displays.filter((d) => !d.virtual).map((d) => ({ value: d.id, label: `${d.label}${d.primary ? ' (main)' : ''}` })),
       ]);
       const picked = sh.displays.find((d) => d.id === sh.displayId && !d.virtual);
@@ -179,7 +179,7 @@ UI.tab({
       const st = s.stream || { status: 'off' };
       const live = st.status === 'live';
       const p = UI.peer(s);
-      statVals.status.textContent = !sh.on ? 'Off' : !c ? `Waiting for ${p.name}` : UI.fill(STATUS[st.status] || st.status);
+      statVals.status.textContent = !sh.on ? DuoDeskL10n.tr('Off') : !c ? `Waiting for ${p.name}` : UI.fill(STATUS[st.status] || st.status);
       const shown = sh.displays.find((d) => d.id === sh.targetId);
       statVals.display.textContent = shown ? `${shown.virtual ? 'DuoDesk virtual display' : shown.label} · ${shown.pixelWidth} × ${shown.pixelHeight}` : '';
       statVals.picture.textContent = live ? `${st.width} × ${st.height} · ${st.fps} fps` : '';

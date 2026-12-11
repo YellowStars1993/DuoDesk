@@ -22,10 +22,10 @@ UI.setup = (() => {
   const page = el('section', { class: 'setup-page', hidden: true }, [
     el('div', { class: 'app-mark', attrs: { 'aria-hidden': 'true' } }),
     el('h1', { text: DuoDeskL10n.tr('Set up DuoDesk') }),
-    el('p', { text: 'A few things before {me} can share with the other computer.' }),
+    el('p', { text: DuoDeskL10n.tr('A few things before {me} can share with the other computer.') }),
     UI.card('', [fwRow, helperRow, drvRow]),
     el('div', { class: 'setup-foot' }, [
-      el('span', { class: 'hint', text: 'You can change these later in General and Display.' }),
+      el('span', { class: 'hint', text: DuoDeskL10n.tr('You can change these later in General and Display.') }),
       UI.button('Skip for now', () => api.skipSetup(), ''),
     ]),
   ]);

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob: mediastream:">
-  <title>Monitor 2</title>
+  <title data-l10n-text>Monitor 2</title>
   <link rel="stylesheet" href="monitor.css">
   <link rel="stylesheet" href="../shared/aurora-aux.css">
 </head>
@@ -12,18 +12,21 @@
   <video id="video" autoplay muted playsinline disablepictureinpicture disableremoteplayback></video>
   <canvas id="framegen" class="hidden"></canvas>
   <audio id="audio" autoplay></audio>
-  <div id="overlay">Mac is not sharing</div>
+  <div id="overlay" data-l10n-text>Mac is not sharing</div>
   <pre id="stats" class="hidden"></pre>
   <div id="drop-status" class="hidden"></div>
   <div id="bar">
-    <button id="b-extend" title="Use this window as an extra screen of the other computer" hidden>Extend</button>
-    <button id="b-mirror" title="Show the other computer’s main screen" hidden>Mirror</button>
+    <button id="b-extend" title="Use this window as an extra screen of the other computer" hidden data-l10n="title" data-l10n-text>Extend</button>
+    <button id="b-mirror" title="Show the other computer’s main screen" hidden data-l10n="title" data-l10n-text>Mirror</button>
     <span class="sep" id="sep-mode" hidden></span>
-    <button id="b-fg" title="Frame generation: fills in late or dropped frames">Frame generation</button>
-    <button id="b-full" title="Full screen (F11)">Full screen</button>
+    <button id="b-fg" title="Frame generation: fills in late or dropped frames" data-l10n="title" data-l10n-text>Frame generation</button>
+    <button id="b-full" title="Full screen (F11)" data-l10n="title" data-l10n-text>Full screen</button>
     <span class="sep" id="sep-stop" hidden></span>
-    <button id="b-stop" title="Stop sharing on the other computer" hidden>Stop</button>
+    <button id="b-stop" title="Stop sharing on the other computer" hidden data-l10n="title" data-l10n-text>Stop</button>
   </div>
+  <script src="../shared/i18n-zh.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n-page.js"></script>
   <script src="../shared/protocol.js"></script>
   <script src="../shared/framegen.js"></script>
   <script src="monitor.js"></script>

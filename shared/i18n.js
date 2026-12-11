@@ -15,6 +15,23 @@
     if (typeof text !== 'string' || resolve(setting(), navigator.language) !== 'zh-Hans') return text;
     return Object.hasOwn(messages, text) ? messages[text] : text;
   }
+  // Translate the format before inserting device names, paths, or diagnostic details.
+  function fmt(text, args) {
+    return tr(text).replace(/\{(\w+)\}/g, (token, name) => Object.hasOwn(args, name) ? String(args[name]) : token);
+  }
+  function displayDriverError(error) {
+    if (typeof error !== 'string') return error;
+    const parsed = /^(Installing the display driver failed|Removing the display driver failed|Couldn’t check the display driver|Couldn’t switch the virtual monitor): ([\s\S]*)$/.exec(error);
+    if (!parsed) return tr(error);
+    const [_, action, detail] = parsed;
+    if (detail.includes('\uFFFD')) {
+      const code = detail.match(/0x[a-f\d]{8}(?![a-f\d])/i)?.[0] || '';
+      return code
+        ? fmt('{action}. Windows returned unreadable error details (code: {code}).', {action: tr(action), code})
+        : fmt('{action}. Windows returned unreadable error details. Check the Windows device installation log.', {action: tr(action)});
+    }
+    return fmt(action + ': {error}', {error: detail});
+  }
   function set(value) {
     if (!options.includes(value) || value === setting()) return;
     localStorage.setItem(key, value);
@@ -36,5 +53,5 @@
     }
     for (const element of document.querySelectorAll('[data-l10n-text]')) element.textContent = tr(element.textContent);
   }
-  globalThis.DuoDeskL10n = Object.freeze({tr, setting, set, addCard, staticPage});
+  globalThis.DuoDeskL10n = Object.freeze({tr, fmt, displayDriverError, setting, set, addCard, staticPage});
 })();

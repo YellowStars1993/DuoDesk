@@ -100,7 +100,7 @@ UI.tab({
       recvRow.setHint((f.receivedFolder && f.received !== f.receivedFolder ? f.receivedFolder + ' isn’t there now: Downloads meanwhile. ' : (f.received || 'Downloads') + ' · ')
         + 'Files sent to {me} from another computer or a phone, and what’s saved from a phone’s Files and Photos');
       const fw = s.firewall || {};
-      fwPill.textContent = fw.checking ? 'Checking…' : fw.ok ? 'OK' : fw.ok === false ? 'Needs a fix' : '';
+      fwPill.textContent = fw.checking ? DuoDeskL10n.tr('Checking…') : fw.ok ? DuoDeskL10n.tr('OK') : fw.ok === false ? DuoDeskL10n.tr('Needs a fix') : '';
       fwPill.className = 'pill ' + (fw.checking ? 'muted' : fw.ok ? 'good' : 'bad');
       fwRow.setHint(fw.checking ? '' : fw.message || '');
       fwCheck.disabled = !!fw.checking;
@@ -115,20 +115,20 @@ UI.tab({
       const ss = s.session || {};
       const x11 = ss.type === 'x11';
       const wl = ss.type === 'wayland';
-      sessPill.textContent = x11 ? 'X11' : wl ? 'Wayland' : 'Unknown';
+      sessPill.textContent = x11 ? 'X11' : wl ? 'Wayland' : DuoDeskL10n.tr('Unknown');
       sessPill.className = 'pill ' + (x11 || wl ? 'good' : 'muted');
       sessRow.setHint([ss.desktop, ss.wsl ? 'WSL' : '', ss.input ? 'input through ' + (ss.input === 'uinput' ? 'uinput (Wayland)' : 'XInput2 and XTest') : ''].filter(Boolean).join(' · '));
       inRow.hidden = !wl;
       const a = ss.access || {};
       const ok = a.uinput && a.read;
-      inPill.textContent = ok ? 'OK' : a.uinput ? 'Partly' : 'Needs a fix';
+      inPill.textContent = ok ? DuoDeskL10n.tr('OK') : a.uinput ? DuoDeskL10n.tr('Partly') : DuoDeskL10n.tr('Needs a fix');
       inPill.className = 'pill ' + (ok ? 'good' : 'bad');
       inFix.hidden = ok;
       inRow.setHint(ss.inputNote || (ok ? 'Reads the mouse and keyboard for crossing; injects through uinput'
         : a.uinput ? 'Can be controlled, but can’t read the mouse and keyboard to cross over (log out and back in after Fix)'
           : 'Needed to share the mouse and keyboard on Wayland. Asks for your password once'));
       const h = s.kvmState.helper;
-      helperPill.textContent = h ? (h === 'starting' ? 'Starting…' : 'Not running') : 'Running';
+      helperPill.textContent = h ? (h === 'starting' ? DuoDeskL10n.tr('Starting…') : DuoDeskL10n.tr('Not running')) : DuoDeskL10n.tr('Running');
       helperPill.className = 'pill ' + (h ? (h === 'starting' ? 'muted' : 'bad') : 'good');
       helperRow.setHint(h && h !== 'starting' ? h : '');
       const n = s.net || {};
@@ -161,7 +161,7 @@ UI.tab({
             : sd.setup === 'declined' ? 'Not set up: the password prompt was cancelled. Until it is, hosting takes this computer off its Wi-Fi network'
               : sd.setup ? `Setup didn’t work: ${sd.setup}`
                 : 'This Wi-Fi adapter can host beside its network. Asks for your password once (the first time it’s needed, or Set up)');
-      btPill.textContent = n.radio === 'off' ? 'Off' : n.radio === 'unsupported' ? 'Not supported' : n.radio === 'idle' ? 'Idle' : n.radio ? 'On' : 'Unknown';
+      btPill.textContent = n.radio === 'off' ? DuoDeskL10n.tr('Off') : n.radio === 'unsupported' ? DuoDeskL10n.tr('Not supported') : n.radio === 'idle' ? DuoDeskL10n.tr('Idle') : n.radio ? DuoDeskL10n.tr('On') : DuoDeskL10n.tr('Unknown');
       btPill.className = 'pill ' + (n.radio === 'off' || n.radio === 'unsupported' ? 'bad' : n.radio === 'idle' ? 'muted' : n.radio ? 'good' : 'muted');
       deviceName.textContent = s.device.name;
     };

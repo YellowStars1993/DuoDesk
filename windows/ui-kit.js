@@ -173,6 +173,7 @@ const UI = {
   card(title, rows, { actions, cls = '' } = {}) {
     const wrap = UI.el('div', { class: 'card-wrap' });
     const tEl = title ? UI.el('span', { text: UI.fill(title) }) : null;
+    if (title) tEl.dataset.cardTitle = title;
     if (title && title.includes('{')) tEl.dataset.peer = title;
     if (title) wrap.append(UI.el('div', { class: 'card-title' }, [tEl, actions ? UI.el('span', { class: 'actions' }, actions) : null]));
     const card = UI.el('div', { class: `card ${cls}`.trim() }, rows);

@@ -37,8 +37,8 @@ UI.tab({
     // A phone: its hotspot instead. It switches it on; its name and password here once (saved for it).
     const hotspotBtn = UI.button('Connect with hotspot', () => api.netWifi('hotspot'), 'small');
     hotspotBtn.hidden = true;
-    const hsSsid = el('input', { type: 'text', placeholder: 'Hotspot name', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Hotspot name' } });
-    const hsPass = el('input', { type: 'password', placeholder: 'Password', autocomplete: 'off', attrs: { 'aria-label': 'Hotspot password' } });
+    const hsSsid = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Hotspot name'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Hotspot name') } });
+    const hsPass = el('input', { type: 'password', placeholder: DuoDeskL10n.tr('Password'), autocomplete: 'off', attrs: { 'aria-label': 'Hotspot password' } });
     const hsJoin = UI.button('Join', () => api.netJoinHotspot({ ssid: hsSsid.value, pass: hsPass.value }), 'small primary');
     hsSsid.onkeydown = hsPass.onkeydown = (e) => { if (e.key === 'Enter') hsJoin.click(); };
     const hsForm = el('div', { class: 'hero-actions' }, [hsSsid, hsPass, hsJoin]);
@@ -124,15 +124,15 @@ UI.tab({
       api.refreshFound();
       refresh.disabled = true;
       refresh.textContent = 'Looking…';
-      setTimeout(() => { refresh.disabled = false; refresh.textContent = 'Refresh'; }, 1500);
+      setTimeout(() => { refresh.disabled = false; refresh.textContent = DuoDeskL10n.tr('Refresh'); }, 1500);
     }, 'small');
 
     // ---- a connected phone's wireless debugging, until it works (the Phone page has it too) ----
     const ADB = { needsPair: ['bad', 'Pair once'], waitingWifi: ['bad', 'Off'], connecting: ['muted', 'Looking…'], missing: ['bad', 'Missing'], error: ['bad', 'Problem'] };
     const adbPill = el('span', { class: 'pill bad' });
     const adbRow = UI.row('Wireless debugging', '', [adbPill, UI.button('Try Again', () => api.phoneRetry(), 'small')]);
-    const adbCode = el('input', { type: 'text', placeholder: '123456', maxLength: 6, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing code' } });
-    const adbWhere = el('input', { type: 'text', placeholder: 'Address:port (optional)', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
+    const adbCode = el('input', { type: 'text', placeholder: '123456', maxLength: 6, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Pairing code') } });
+    const adbWhere = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Address:port (optional)'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
     const adbPair = UI.button('Pair', () => api.phonePair({ code: adbCode.value, where: adbWhere.value }), 'small primary');
     adbCode.onkeydown = adbWhere.onkeydown = (e) => { if (e.key === 'Enter') adbPair.click(); };
     const adbPairRow = UI.row('Pairing code', 'Or type it on the phone, in DuoDesk’s notification', [adbCode, adbWhere, adbPair]);
@@ -186,12 +186,12 @@ UI.tab({
       linkLine.className = 'hero-link' + (connected ? ' up' : '');
       const ble = s.net && s.net.transport === 'ble';
       linkText.textContent = connected ? (l.rtt != null ? l.rtt + ' ms · ' : '') + UI.via(s)
-        : s.pairing ? 'Pairing…' : s.paired ? 'Connecting…' : 'Not connected';
+        : s.pairing ? 'Pairing…' : s.paired ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Not connected');
       const bad = l.state === 'identity_changed';
       status.textContent = bad ? 'This ' + p.kind + ' looks different now. Forget it and pair again.'
         : connected ? s.kvmState.message || (WHERE[s.input] || 'Connected').replace('{there}', p.the).replace('{There}', p.the.charAt(0).toUpperCase() + p.the.slice(1))
           : s.peer ? 'Open DuoDesk on ' + s.peer.name + '.'
-            : 'Pick a computer below, or connect by address.';
+            : DuoDeskL10n.tr('Pick a computer below, or connect by address.');
       status.classList.toggle('bad', bad);
       // Disconnected here or by the other side, taken over, or in use by another device.
       const stopped = l.state === 'stopped';
@@ -201,7 +201,7 @@ UI.tab({
       }
       discBtn.hidden = !connected;
       againBtn.hidden = connected || !s.paired || !(stopped || busyBy);
-      againBtn.textContent = busyBy || (stopped && l.message) ? 'Take over' : 'Connect';
+      againBtn.textContent = busyBy || (stopped && l.message) ? DuoDeskL10n.tr('Take over') : DuoDeskL10n.tr('Connect');
       sessionBtns.hidden = discBtn.hidden && againBtn.hidden;
       // Moving the session to Wi-Fi (files, screens through Bluetooth: netlink.js)
       const n = s.net || {};
@@ -215,13 +215,13 @@ UI.tab({
       if (!hsForm.hidden && !hsShown) { // filled in once, not while typing
         hsSsid.value = n.hotspotSsid || '';
         hsPass.value = '';
-        hsPass.placeholder = n.hotspotSaved ? 'Password (saved)' : 'Password';
+        hsPass.placeholder = n.hotspotSaved ? 'Password (saved)' : DuoDeskL10n.tr('Password');
         setTimeout(() => (n.hotspotSsid ? hsPass : hsSsid).focus(), 0);
       }
       hsShown = !hsForm.hidden;
       netLocation.hidden = !(connected && n.state === 'failed' && n.location);
       wifiOn = (n.why || []).includes('user') || !!n.linked; // made for the screen or files too
-      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : 'Connect with Wi-Fi Direct';
+      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : DuoDeskL10n.tr('Connect with Wi-Fi Direct');
       wifiBtn.hidden = !connected || !netCancel.hidden || !(wifiOn || ble);
       hotspotBtn.hidden = !connected || !netCancel.hidden || wifiOn || !ble || !UI.isPhone(s);
 
@@ -298,7 +298,7 @@ UI.tab({
           if (take) take.disabled = busy;
           if (btn && dev.invited && !busy) focus = btn;
           const r = UI.row(dev.name, dev.address + (dev.invited ? ' · wants to connect' : ''), [
-            online ? el('span', { class: 'pill good', text: 'Connected' }) : isKnown ? el('span', { class: 'pill muted', text: 'Paired' }) : null, btn, take]);
+            online ? el('span', { class: 'pill good', text: DuoDeskL10n.tr('Connected') }) : isKnown ? el('span', { class: 'pill muted', text: DuoDeskL10n.tr('Paired') }) : null, btn, take]);
           r.querySelector('.text').prepend(UI.osIcon(dev.os));
           r.classList.add('with-ico');
           return r;
@@ -321,7 +321,7 @@ UI.tab({
             : d.state === 'waiting' ? 'Waiting for it to connect'
               : d.state === 'identity_changed' ? 'Looks different now. Forget it and pair again.'
                 : d.state === 'connecting' || d.state === 'reconnecting' ? 'Connecting…' : 'Not connected';
-          const pill = d.selected ? el('span', { class: 'pill good', text: 'Selected' }) : d.connected ? el('span', { class: 'pill muted', text: 'Connected' }) : null;
+          const pill = d.selected ? el('span', { class: 'pill good', text: 'Selected' }) : d.connected ? el('span', { class: 'pill muted', text: DuoDeskL10n.tr('Connected') }) : null;
           const use = d.connected && !d.selected ? UI.button('Use', () => api.setActivePeer(d.id), 'small') : null;
           const viaPill = d.state === 'via' ? el('span', { class: 'pill muted', text: 'via ' + (d.via || []).join(', ') }) : null;
           const forget = d.state === 'via' ? null : UI.button('Forget', () => api.forgetPeer(d.id), 'small');
@@ -355,7 +355,7 @@ UI.tab({
         const wakeBtn = !online && wk.peers[x.id] ? UI.button(waking ? 'Waking…' : 'Wake', () => api.wakePeer(x.id), 'small') : null;
         if (wakeBtn) wakeBtn.disabled = waking;
         const r = UI.row(x.name, online ? 'Connected' : waking ? 'Waking ' + x.name + '…' : x.hint, [
-          online ? el('span', { class: 'pill good', text: 'Online' }) : null,
+          online ? el('span', { class: 'pill good', text: DuoDeskL10n.tr('Online') }) : null,
           wakeBtn,
           // Switch to it: whatever the session is now, it ends (paired, and nearby to be reached).
           !online && x.connect ? UI.button(live ? 'Switch' : 'Connect', x.connect, 'small') : null,

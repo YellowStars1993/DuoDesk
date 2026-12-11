@@ -382,7 +382,7 @@
       if (showBanner) {
         banner._refs.lead.textContent = `DuoDesk ${u.latest} is available.`;
         banner._refs.sub.textContent = u.current ? `(current: v${u.current})` : '';
-        banner._refs.getBtn.textContent = u.download ? 'Download' : 'Update';
+        banner._refs.getBtn.textContent = u.download ? DuoDeskL10n.tr('Download') : 'Update';
       }
     }
 

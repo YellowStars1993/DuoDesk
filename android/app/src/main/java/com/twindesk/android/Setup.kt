@@ -98,7 +98,7 @@ fun SetupScreen(core: Core, ctx: Context, v: Int, done: () -> Unit) {
             Logo(84)
             Text(l10n("Set up DuoDesk"), fontSize = 28.sp, fontWeight = FontWeight.Light, letterSpacing = (-0.8).sp, color = pal.text, modifier = Modifier.padding(top = 12.dp))
             Text(
-                "Allow these so this device and your computer work as one. You can change them any time in General › Setup.",
+                l10n("Allow these so this device and your computer work as one. You can change them any time in General › Setup."),
                 color = pal.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp, bottom = 22.dp),
             )
             MacCard {
@@ -108,8 +108,8 @@ fun SetupScreen(core: Core, ctx: Context, v: Int, done: () -> Unit) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                             Tile(it.icon, it.colors, 30)
                             Column(Modifier.weight(1f).padding(start = 12.dp, end = 10.dp)) {
-                                Text(it.title + if (it.required) "" else " (optional)", color = pal.text, fontSize = 15.sp)
-                                Text(it.hint, color = pal.muted, fontSize = 12.5.sp)
+                                Text(l10n(it.title) + if (it.required) "" else l10n(" (optional)"), color = pal.text, fontSize = 15.sp)
+                                Text(l10n(it.hint), color = pal.muted, fontSize = 12.5.sp)
                             }
                             if (it.done) Pill("Allowed", "good")
                             else PrimaryButton(if (it.id == "adb") "Turn on" else "Allow") {

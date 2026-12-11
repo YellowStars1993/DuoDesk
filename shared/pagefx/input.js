@@ -248,7 +248,7 @@
         c.cls(v.h, 'has-res', res > 0);
         // Status line, the big numeral (pointer speed), the mono caption.
         const where = { home: 'On ' + nm.me, driving: 'On ' + nm.name, driven: nm.Name + ' is using ' + nm.me };
-        c.text(v.status, nop ? 'Not connected' : st === 'paused' ? 'Paused · over Bluetooth' : st === 'off' ? 'Sharing off' : (ks.locked ? 'Edges locked · ' : '') + where[mode]);
+        c.text(v.status, nop ? DuoDeskL10n.tr('Not connected') : st === 'paused' ? 'Paused · over Bluetooth' : st === 'off' ? 'Sharing off' : (ks.locked ? 'Edges locked · ' : '') + where[mode]);
         c.attr(v.statusDot, 'data-on', !nop && (st === 'home' || st === 'driving' || st === 'driven' || st === 'locked') ? '1' : null);
         c.text(v.big, (num(k.speed) || 1).toFixed(2) + '×');
         const rt = pcRtt(s);
@@ -316,7 +316,7 @@
         const mode = modeOf(ks);
         const toPeer = mode === 'driving';
         c.attr(v.h, 'data-dest', toPeer ? 'peer' : 'me');
-        c.text(v.big, nop ? 'Not connected' : toPeer ? nm.name : nm.me);
+        c.text(v.big, nop ? DuoDeskL10n.tr('Not connected') : toPeer ? nm.name : nm.me);
         c.text(v.cap, nop ? 'keyboard stays here' : st === 'off' ? 'keyboard off' : st === 'cut' ? 'sharing paused'
           : mode === 'driven' ? 'typing from ' + nm.name : toPeer ? 'keys go to' : 'typing here');
         c.text(v.hint, k.mouse ? 'follows the pointer' : 'double-tap ' + hk + (k.hotkeySwitch ? ' to switch' : ''));
@@ -390,7 +390,7 @@
         else if (st === 'using') c.attr(v.h, 'data-fade', null);
         lastSt = st;
         const big = { off: 'Off', blocked: 'Unavailable', using: 'In use', open: 'Open', ready: 'Ready' }[st];
-        c.text(v.big, pad.busy ? 'Setting up…' : live ? 'Gamepad' : big);
+        c.text(v.big, pad.busy ? 'Setting up…' : live ? DuoDeskL10n.tr('Gamepad') : big);
         c.text(v.cap, !s.remote ? 'not available here' : live ? nm.name + ' as a controller'
           : st === 'ready' ? 'open remote on ' + nm.name : nm.name + ' as a remote');
         c.text(v.warn, r.allow && r.why ? clip(r.why, 60) : '');

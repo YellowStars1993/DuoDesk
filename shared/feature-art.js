@@ -491,13 +491,13 @@
       drawn.push({ id, pic });
       const [head, text] = TEXT[id];
       const h = document.createElement('h2');
-      h.textContent = head;
+      h.textContent = DuoDeskL10n.tr(head);
       const p = document.createElement('p');
-      p.textContent = text;
+      p.textContent = DuoDeskL10n.tr(text);
       const ok = document.createElement('button');
       ok.className = 'btn';
-      ok.textContent = 'Dismiss';
-      ok.title = 'Show the settings';
+      ok.textContent = DuoDeskL10n.tr('Dismiss');
+      ok.title = DuoDeskL10n.tr('Show the settings');
       ok.onclick = () => {
         gone = true;
         if (keep) dismiss(id);

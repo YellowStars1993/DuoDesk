@@ -93,7 +93,7 @@ UI.tab({
       recvRow.setHint((f.receivedFolder && f.received !== f.receivedFolder ? f.receivedFolder + ' isn’t there now: Downloads meanwhile. ' : (f.received || 'Downloads') + ' · ')
         + 'Files sent to {me} from another computer or a phone, and what’s saved from a phone’s Files and Photos');
       const fw = s.firewall || {};
-      fwPill.textContent = fw.checking ? 'Checking…' : fw.ok ? 'OK' : fw.ok === false ? 'Needs a fix' : '';
+      fwPill.textContent = fw.checking ? DuoDeskL10n.tr('Checking…') : fw.ok ? DuoDeskL10n.tr('OK') : fw.ok === false ? DuoDeskL10n.tr('Needs a fix') : '';
       fwPill.className = 'pill ' + (fw.checking ? 'muted' : fw.ok ? 'good' : 'bad');
       fwRow.setHint(fw.ok === false ? fw.message || '' : '');
       fwCheck.disabled = !!fw.checking;
@@ -106,15 +106,15 @@ UI.tab({
           : 'Its network adapter wakes {me} on a magic packet. Asks for administrator rights to change it');
       sendToRow.setHint(s.peer ? 'Right-click files › Send to › ' + s.peer.name + ' (DuoDesk)' : 'Shows up once a computer is paired');
       const h = s.kvmState.helper;
-      helperPill.textContent = h ? (h === 'starting' ? 'Starting…' : 'Not running') : 'Running';
+      helperPill.textContent = h ? (h === 'starting' ? DuoDeskL10n.tr('Starting…') : DuoDeskL10n.tr('Not running')) : DuoDeskL10n.tr('Running');
       helperPill.className = 'pill ' + (h ? (h === 'starting' ? 'muted' : 'bad') : 'good');
       helperRow.setHint(h && h !== 'starting' ? h : '');
       const v = s.pcScreen.vdd;
-      vddPill.textContent = !v.checked ? 'Checking…' : v.busy === 'install' ? 'Installing…' : v.busy === 'remove' ? 'Removing…' : v.installed ? 'Installed' : 'Not installed';
+      vddPill.textContent = !v.checked ? DuoDeskL10n.tr('Checking…') : v.busy === 'install' ? DuoDeskL10n.tr('Installing…') : v.busy === 'remove' ? DuoDeskL10n.tr('Removing…') : v.installed ? 'Installed' : 'Not installed';
       vddPill.className = 'pill ' + (!v.checked || v.busy ? 'muted' : v.installed ? 'good' : 'bad');
       vddInstall.hidden = !v.checked || v.installed;
       vddInstall.disabled = !!v.busy;
-      vddRow.setHint(v.message ? v.message : v.installed ? 'Adds the extra screen for Share screen › Extend'
+      vddRow.setHint(v.message ? DuoDeskL10n.displayDriverError(v.message) : v.installed ? 'Adds the extra screen for Share screen › Extend'
         : 'Needed for Share screen › Extend. Asks for administrator rights once');
       const n = s.net || {};
       const radio = n.radio === 'off' ? 'Bluetooth is off in Windows settings'
@@ -129,7 +129,7 @@ UI.tab({
           : 'On the same Wi-Fi network (not Wi-Fi Direct), Bluetooth goes off until the session ends. With a computer, phones can’t find this one meanwhile');
       blePcRow.setHint(n.blePc !== true ? 'Only computers on this network connect'
         : radio || 'A computer nearby connects through Bluetooth; files and screens switch to Wi-Fi Direct for a moment');
-      btPill.textContent = n.radio === 'off' ? 'Off' : n.radio === 'unsupported' ? 'Not supported' : n.radio ? 'On' : 'Unknown';
+      btPill.textContent = n.radio === 'off' ? DuoDeskL10n.tr('Off') : n.radio === 'unsupported' ? DuoDeskL10n.tr('Not supported') : n.radio ? DuoDeskL10n.tr('On') : DuoDeskL10n.tr('Unknown');
       btPill.className = 'pill ' + (n.radio === 'off' || n.radio === 'unsupported' ? 'bad' : n.radio ? 'good' : 'muted');
       deviceName.textContent = s.device.name;
     };

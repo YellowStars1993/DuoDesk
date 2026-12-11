@@ -60,7 +60,7 @@ UI.tab({
     const chatScroll = el('div', { class: 'hub-conv-scroll' });
     const chatBubbles = el('div', { class: 'hub-bubbles' });
     chatScroll.append(chatBubbles);
-    const chatBox = el('textarea', { class: 'hub-compose', rows: 1, placeholder: DuoDeskL10n.tr('Reply'), attrs: { 'aria-label': 'Reply' } });
+    const chatBox = el('textarea', { class: 'hub-compose', rows: 1, placeholder: DuoDeskL10n.tr('Reply'), attrs: { 'aria-label': DuoDeskL10n.tr('Reply') } });
     const chatSend = UI.button('Send', () => chatReply(), 'primary');
     chatBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatReply(); } });
     const chatNote = el('div', { class: 'hint hub-group-note' });
@@ -379,7 +379,7 @@ UI.tab({
       const canSend = !(s.hub.perm.messages.missing || []).includes('send');
       send.disabled = !canSend;
       box.disabled = !canSend;
-      box.placeholder = canSend ? 'Text message' : 'Allow sending on the phone to answer here';
+      box.placeholder = canSend ? DuoDeskL10n.tr('Text message') : 'Allow sending on the phone to answer here';
     };
   },
 });

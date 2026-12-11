@@ -101,7 +101,7 @@ UI.tab({
         // as allowed then, with its own switch in System Settings still off (that's fine).
         const viaAx = p.kind === 'inputMonitoring' && ok && s.permissions.accessibility === true;
         pill.hidden = unknown && !!p.state; // macOS doesn't tell: Open shows it
-        pill.textContent = unknown ? 'Unknown' : viaAx ? 'Allowed by Accessibility' : ok ? 'Allowed' : 'Not allowed';
+        pill.textContent = unknown ? DuoDeskL10n.tr('Unknown') : viaAx ? 'Allowed by Accessibility' : ok ? DuoDeskL10n.tr('Allowed') : 'Not allowed';
       }
       if (s.app) {
         loginSw.set(s.app.openAtLogin);
@@ -125,7 +125,7 @@ UI.tab({
         blePcRow.setHint(s.net.blePc !== true ? 'Only computers on this network connect'
           : RADIO[s.net.radio] || 'PCs nearby connect over Bluetooth. Files and screens move to a direct Wi-Fi link for a while');
       }
-      helperVal.textContent = s.helper && s.helper.running ? 'Running' : 'Not running';
+      helperVal.textContent = s.helper && s.helper.running ? DuoDeskL10n.tr('Running') : DuoDeskL10n.tr('Not running');
       deviceName.textContent = s.macName || '';
     };
   },

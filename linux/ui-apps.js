@@ -18,7 +18,7 @@ UI.tab({
     const { el, api } = UI;
     const note = UI.note('warn', '');
     const refresh = UI.button('Refresh', () => api.listApps(), 'small');
-    const filter = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Search apps'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
+    const filter = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Search apps'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Search apps') } });
     const grid = el('div', { class: 'app-grid' });
     const status = UI.row('', '');
     const openCount = UI.row('', '');
@@ -47,7 +47,7 @@ UI.tab({
       const pa = s.pcApps;
       pcState.hidden = !pa.allow;
       pcState.label.textContent = pa.streaming ? pa.streaming + ' open on {name}'
-        : !connected ? 'Waiting for {name}' : !pa.macAccepts ? 'Turned off on {name}' : pa.open ? 'Connecting…' : 'None open';
+        : !connected ? 'Waiting for {name}' : !pa.macAccepts ? 'Turned off on {name}' : pa.open ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('None open');
       pcState.setHint(pa.message || (pa.wayland ? 'Needs an Xorg session: Wayland doesn’t let apps show other apps’ windows' : ''));
       if (!connected) asked = false;
       note.set(a.message || '');

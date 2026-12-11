@@ -167,15 +167,15 @@
       ctx.cls(V.nowEq, 'paused', p.k === 'm' && !x.playing);
       const peer = G.peerName(s) || 'the other device';
       if (p.k === 'm') {
-        ctx.text(V.nowK, x.playing ? 'Now playing' : 'Paused');
+        ctx.text(V.nowK, x.playing ? DuoDeskL10n.tr('Now playing') : 'Paused');
         ctx.text(V.nowT, x.title);
         ctx.text(V.nowSub, x.artist || x.appName || '');
       } else if (p.k === 'n') {
-        ctx.text(V.nowK, 'Notification');
+        ctx.text(V.nowK, DuoDeskL10n.tr('Notification'));
         ctx.text(V.nowT, x.title || x.appName || x.app || 'Notification');
         ctx.text(V.nowSub, [x.appName || x.app, G.ago(x.at)].filter(Boolean).join(' · '));
       } else {
-        ctx.text(V.nowK, 'Clipboard');
+        ctx.text(V.nowK, DuoDeskL10n.tr('Clipboard'));
         ctx.text(V.nowT, x.image ? (x.dir === 'out' ? 'Picture sent' : 'Picture received') : (x.dir === 'out' ? 'Copied to ' : 'Copied from ') + peer);
         ctx.text(V.nowSub, G.ago(x.at));
       }
@@ -600,7 +600,7 @@
         ctx.text(M.capT, mesh ? (n === 1 ? 'device in the mesh' : 'devices in the mesh') : n === 1 ? 'device could join' : 'devices could join');
         ctx.text(M.sub, M.restarting ? (mesh ? 'Restarting…' : 'Restarting into mesh mode…')
           : mesh ? (n ? live + ' connected now' : 'Pair devices first; they show up here')
-          : n ? 'One clipboard and one set of notifications for all of them' : 'Pair devices first; they show up here');
+          : n ? DuoDeskL10n.tr('One clipboard and one set of notifications for all of them') : 'Pair devices first; they show up here');
         ctx.cls(M.h, 'empty', !n);
       },
       leave() { if (!M) return; if (M.walking) M.walking(); M.walking = null; FX.css(M.pulse, 'opacity', 0); },
@@ -699,7 +699,7 @@
           ctx.attr(l.btn, 'aria-label', l.label + ': ' + txt + (l.btn.disabled ? '' : '. Go to the setting'));
         });
         ctx.attr(Gx.sum, 'data-st', bad ? 'bad' : busy ? 'busy' : 'good');
-        ctx.text(Gx.sumT, bad ? bad + (bad === 1 ? ' needs a fix' : ' need a fix') : busy ? 'Checking…' : 'All good');
+        ctx.text(Gx.sumT, bad ? bad + (bad === 1 ? ' needs a fix' : ' need a fix') : busy ? DuoDeskL10n.tr('Checking…') : 'All good');
         ctx.text(Gx.sumSub, shown + ' checks · ' + G.myName(s));
         // the Overview mini-map
         const map = ensureMap(page);

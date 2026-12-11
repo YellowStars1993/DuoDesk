@@ -374,9 +374,9 @@
             ctx.text(H.cap, 'Calls ring here · ' + ph);
             ctx.text(H.line, lastLine || 'No recent calls');
           } else {
-            ctx.text(H.big, st === 'off' ? 'Off' : st === 'nopeer' ? 'No phone' : 'Waiting');
+            ctx.text(H.big, st === 'off' ? DuoDeskL10n.tr('Off') : st === 'nopeer' ? 'No phone' : 'Waiting');
             ctx.text(H.cap, STATE_CAP[st](ph));
-            ctx.text(H.line, st === 'off' ? 'Turn on Calls at the top' : lastLine);
+            ctx.text(H.line, st === 'off' ? DuoDeskL10n.tr('Turn on Calls at the top') : lastLine);
           }
         }
         paintWeek();
@@ -477,7 +477,7 @@
         const label = kind === 'videos' ? 'Videos' : kind === 'all' ? 'Items' : kind.charAt(0).toUpperCase() + kind.slice(1);
         const has = st === 'ready' && listed;
         if (has) ctx.text(H.big, items.length + (more ? '+' : ''));
-        else ctx.text(H.big, st === 'ble' ? 'Wi-Fi only' : st === 'ready' ? '–' : { off: 'Off', nopeer: 'No phone', perm: 'Allow', wait: 'Waiting' }[st] || '–');
+        else ctx.text(H.big, st === 'ble' ? DuoDeskL10n.tr('Wi-Fi only') : st === 'ready' ? '–' : { off: 'Off', nopeer: 'No phone', perm: 'Allow', wait: 'Waiting' }[st] || '–');
         ctx.cls(H.big, 'word', !has);
         const v = items.filter((x) => x.video).length;
         const partial = safe(() => s.hub.perm.media.perm, '') === 'partial';
@@ -485,7 +485,7 @@
           ctx.text(H.cap, join([label, kind === 'all' && v ? v + (more ? '+' : '') + ' videos' : '']));
           ctx.text(H.meta, join([items[0] ? 'Newest ' + clock(items[0].at) : (kind === 'all' ? 'No photos or videos' : 'No ' + kind), partial ? 'Only chosen photos' : '']));
         } else {
-          ctx.text(H.cap, st === 'ble' ? 'Photos need Wi-Fi or USB' : st === 'ready' ? 'Loading ' + ph + '…' : STATE_CAP[st] ? STATE_CAP[st](ph) : '');
+          ctx.text(H.cap, st === 'ble' ? DuoDeskL10n.tr('Photos need Wi-Fi or USB') : st === 'ready' ? 'Loading ' + ph + '…' : STATE_CAP[st] ? STATE_CAP[st](ph) : '');
           ctx.text(H.meta, '');
         }
         paintStrip();
@@ -748,7 +748,7 @@
         // the page's own words about the picture (its overlay), else ours
         const overlay = H.said && !H.said.hidden ? (H.said.textContent || '').trim() : '';
         ctx.text(H.big, { off: 'Off', nopeer: 'No device', idle: overlay ? 'Waiting' : 'Ready', starting: 'Starting', live: 'Live', err: 'Stopped' }[st]);
-        ctx.text(H.cap, st === 'nopeer' ? 'Connect a device to use its camera' : who + '’s camera');
+        ctx.text(H.cap, st === 'nopeer' ? DuoDeskL10n.tr('Connect a device to use its camera') : who + '’s camera');
         const isLive = on && !!v.picture && st === 'live';
         ctx.cls(H.live, 'on', isLive);
         if (isLive && ctx.changed('livefps', fps == null)) ctx.text(H.live.lastElementChild, fps ? 'Live · ' + fps + ' fps' : 'Live');

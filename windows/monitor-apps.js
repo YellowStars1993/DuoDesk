@@ -21,7 +21,7 @@
       if (!e || e.win.closed) e = create(w);
       if (!e) continue;
       e.rect = w;
-      if (e.win.document.title !== w.title) e.win.document.title = w.title || 'Mac app';
+      if (e.win.document.title !== w.title) e.win.document.title = w.title || DuoDeskL10n.tr('Mac app');
       layout(e);
     }
     for (const [wid, e] of open) {
@@ -42,7 +42,7 @@
     const win = window.open('about:blank', 'app-' + w.wid, 'width=800,height=600');
     if (!win) return null;
     const doc = win.document;
-    doc.title = w.title || 'Mac app';
+    doc.title = w.title || DuoDeskL10n.tr('Mac app');
     const s = doc.body.style; // CSSOM only: the inherited CSP has no inline styles
     s.margin = '0'; s.overflow = 'hidden'; s.background = '#000'; s.cursor = 'none';
     doc.documentElement.style.height = '100%';

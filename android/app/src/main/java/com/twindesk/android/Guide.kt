@@ -72,11 +72,11 @@ fun WirelessGuide(core: Core, ctx: Context, v: Int) {
                 Tile(Ico.display, listOf(Hue.pink, Hue.pink), 44)
                 Column(Modifier.padding(start = 14.dp)) {
                     Text(l10n("Wireless debugging"), fontSize = 26.sp, fontWeight = FontWeight.Light, letterSpacing = (-0.6).sp, color = pal.text)
-                    Text("Once, so $name can show this screen and use its mouse and keyboard here", color = pal.muted, fontSize = 13.5.sp)
+                    Text(l10n("Once, so {arg0} can show this screen and use its mouse and keyboard here", name), color = pal.muted, fontSize = 13.5.sp)
                 }
             }
             Spacer(Modifier.height(20.dp))
-            if (a.paired) Note("Done: $name is paired with this device’s wireless debugging.", "info")
+            if (a.paired) Note(l10n("Done: {arg0} is paired with this device’s wireless debugging.", name), "info")
             WirelessSteps(core, ctx, "")
             Spacer(Modifier.height(8.dp))
             PrimaryButton("Done", Modifier.fillMaxWidth()) { Guide.close(core) }
@@ -91,25 +91,25 @@ private fun WirelessSteps(core: Core, ctx: Context, title: String, foot: @Compos
     val a = core.adb
     val name = core.host?.name ?: core.hosts().firstOrNull()?.name ?: "your computer"
     val connected = core.host != null
-    class S(val title: String, val hint: String, val done: Boolean, val optional: Boolean = false, val action: @Composable () -> Unit = {})
+    class S(val title: String, val hint: String, val done: Boolean, val optional: Boolean = false, val doneLabel: String = title, val action: @Composable () -> Unit = {})
     val steps = listOfNotNull(
-        S("Connect to $name", "Open DuoDesk on $name, then tap Connect on Overview.", connected) {
+        S(l10n("Connect to {arg0}", name), l10n("Open DuoDesk on {arg0}, then tap Connect on Overview.", name), connected, doneLabel = l10n("Connected")) {
             core.hosts().firstOrNull()?.let { h -> Secondary("Connect") { core.connect(h) } }
         },
         S(
-            "Turn on Developer options",
-            if (xiaomi) "About phone › tap “OS version” 7 times." else "About phone › tap “Build number” 7 times.", a.devOptions,
+            l10n("Turn on Developer options"),
+            if (xiaomi) l10n("About phone › tap “OS version” 7 times.") else l10n("About phone › tap “Build number” 7 times."), a.devOptions, doneLabel = l10n("Developer options"),
         ) { Secondary("Open") { ctx.startActivity(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } },
         // Without it MIUI and HyperOS refuse the computer's touches and keys (the computer tells us).
         if (xiaomi) S(
-            "Xiaomi: “USB debugging (Security settings)”",
-            "Developer options › USB debugging (Security settings): on, for touch, mouse and keyboard from $name. It asks for a Mi account.",
+            l10n("Xiaomi: “USB debugging (Security settings)”"),
+            l10n("Developer options › USB debugging (Security settings): on, for touch, mouse and keyboard from {arg0}. It asks for a Mi account.", name),
             a.paired && !a.inputBlocked, optional = !a.inputBlocked,
         ) { Secondary("Open") { a.openSettings() } } else null,
-        S("Turn on USB and Wireless debugging", "Developer options › USB debugging and Wireless debugging: both on.", a.wifiDebugging) { Secondary("Open") { a.turnOn() } },
+        S(l10n("Turn on USB and Wireless debugging"), l10n("Developer options › USB debugging and Wireless debugging: both on."), a.wifiDebugging, doneLabel = l10n("Wireless debugging")) { Secondary("Open") { a.turnOn() } },
         S(
-            "Pair with $name",
-            if (a.pairing) "Pairing…" else "“Pair device with pairing code”, then type the code in DuoDesk’s notification.", a.paired,
+            l10n("Pair with {arg0}", name),
+            if (a.pairing) "Pairing…" else l10n("“Pair device with pairing code”, then type the code in DuoDesk’s notification."), a.paired, doneLabel = l10n("Paired"),
         ) { Primary("Pair") { a.askForCode(); a.openSettings() } },
     )
     val current = steps.indexOfFirst { !it.done && !it.optional }
@@ -119,7 +119,7 @@ private fun WirelessSteps(core: Core, ctx: Context, title: String, foot: @Compos
             Box(Modifier.size(22.dp).clip(CircleShape).background(pal.good), contentAlignment = Alignment.Center) {
                 Text("✓", color = Color(0xFF040405), fontWeight = FontWeight.Bold, fontSize = 12.sp)
             }
-            Text(done.joinToString(" · ") { it.title.removePrefix("Turn on ").removeSuffix(" with $name").removeSuffix(" to $name") }, color = pal.muted, fontSize = 13.sp, modifier = Modifier.padding(start = 10.dp))
+            Text(done.joinToString(" · ") { it.doneLabel }, color = pal.muted, fontSize = 13.sp, modifier = Modifier.padding(start = 10.dp))
         }
         var first = done.isEmpty()
         steps.forEachIndexed { i, st ->

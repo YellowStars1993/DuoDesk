@@ -158,14 +158,14 @@
           url = '';
           img.removeAttribute('src');
         }
-        startBtn.textContent = on ? 'Stop' : 'Start';
+        startBtn.textContent = on ? DuoDeskL10n.tr('Stop') : DuoDeskL10n.tr('Start');
         startBtn.disabled = !c.on || (!on && !!why);
         startBtn.title = !on && why ? fill(s, why) : '';
         controls.label.textContent = fill(s, '{name}’s camera'); // Multi-device: whose runs here
         facingSeg.el.hidden = !phone;
         rotate.disabled = !on;
         windowBtn.disabled = !on;
-        windowBtn.textContent = (phone ? w && w.shown : c.viewShown) ? 'Window ✓' : 'Window';
+        windowBtn.textContent = (phone ? w && w.shown : c.viewShown) ? 'Window ✓' : DuoDeskL10n.tr('Window');
         controls.setHint(on ? `Turned ${v.rotate || 0}°. Click the picture or Window for a window of its own` : '');
 
         // Virtual camera.

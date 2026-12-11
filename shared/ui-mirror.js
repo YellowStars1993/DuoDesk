@@ -100,7 +100,7 @@
     build(body) {
       const { el, api } = UI;
       const adb = needAdb();
-      const search = el('input', { type: 'search', placeholder: DuoDeskL10n.tr('Search apps'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
+      const search = el('input', { type: 'search', placeholder: DuoDeskL10n.tr('Search apps'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Search apps') } });
       const count = el('span', { class: 'hint' });
       const grid = el('div', { class: 'app-grid' });
       const note = UI.note('info', '');

@@ -37,7 +37,7 @@ UI.tab({
     // A phone: its hotspot instead. It switches it on; its name and password here once (saved for it).
     const hotspotBtn = UI.button('Connect with hotspot', () => api.netWifi('hotspot'), 'small');
     hotspotBtn.hidden = true;
-    const hsSsid = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Hotspot name'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Hotspot name' } });
+    const hsSsid = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Hotspot name'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': DuoDeskL10n.tr('Hotspot name') } });
     const hsPass = el('input', { type: 'password', placeholder: DuoDeskL10n.tr('Password'), autocomplete: 'off', attrs: { 'aria-label': 'Hotspot password' } });
     const hsJoin = UI.button('Join', () => api.netJoinHotspot({ ssid: hsSsid.value, pass: hsPass.value }), 'small primary');
     hsSsid.onkeydown = hsPass.onkeydown = (e) => { if (e.key === 'Enter') hsJoin.click(); };
@@ -169,12 +169,12 @@ UI.tab({
       linkLine.className = 'hero-link' + (connected ? ' up' : '');
       const ble = s.net && s.net.transport === 'ble';
       linkText.textContent = connected ? (l.rtt != null ? l.rtt + ' ms · ' : '') + UI.via(s)
-        : s.pairing ? 'Pairing…' : s.paired ? 'Connecting…' : 'Not connected';
+        : s.pairing ? 'Pairing…' : s.paired ? DuoDeskL10n.tr('Connecting…') : DuoDeskL10n.tr('Not connected');
       const bad = l.state === 'identity_changed';
       status.textContent = bad ? 'This ' + p.kind + ' looks different now. Forget it and pair again.'
         : connected ? s.kvmState.message || (WHERE[s.input] || 'Connected').replace('{there}', p.the).replace('{There}', p.the.charAt(0).toUpperCase() + p.the.slice(1))
           : s.peer ? 'Open DuoDesk on ' + s.peer.name + '.'
-            : 'Pick a computer below, or connect by address.';
+            : DuoDeskL10n.tr('Pick a computer below, or connect by address.');
       status.classList.toggle('bad', bad);
       // Disconnected here or by the other side, taken over, or in use by another device.
       const stopped = l.state === 'stopped';
@@ -184,7 +184,7 @@ UI.tab({
       }
       discBtn.hidden = !connected;
       againBtn.hidden = connected || !s.paired || !(stopped || busyBy);
-      againBtn.textContent = busyBy || (stopped && l.message) ? 'Take over' : 'Connect';
+      againBtn.textContent = busyBy || (stopped && l.message) ? DuoDeskL10n.tr('Take over') : DuoDeskL10n.tr('Connect');
       sessionBtns.hidden = discBtn.hidden && againBtn.hidden;
       // Moving the session to Wi-Fi (files, screens through Bluetooth: netlink.js)
       const n = s.net || {};
@@ -198,12 +198,12 @@ UI.tab({
       if (!hsForm.hidden && !hsShown) { // filled in once, not while typing
         hsSsid.value = n.hotspotSsid || '';
         hsPass.value = '';
-        hsPass.placeholder = n.hotspotSaved ? 'Password (saved)' : 'Password';
+        hsPass.placeholder = n.hotspotSaved ? 'Password (saved)' : DuoDeskL10n.tr('Password');
         setTimeout(() => (n.hotspotSsid ? hsPass : hsSsid).focus(), 0);
       }
       hsShown = !hsForm.hidden;
       wifiOn = (n.why || []).includes('user') || !!n.linked; // made for the screen or files too
-      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : 'Connect with Wi-Fi Direct';
+      wifiBtn.textContent = wifiOn ? 'Back to Bluetooth' : DuoDeskL10n.tr('Connect with Wi-Fi Direct');
       wifiBtn.hidden = !connected || !netCancel.hidden || !(wifiOn || ble);
       hotspotBtn.hidden = !connected || !netCancel.hidden || wifiOn || !ble || !UI.isPhone(s);
 

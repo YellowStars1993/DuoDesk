@@ -83,7 +83,7 @@ UI.tab({
       // Send files
       canSend = s.link.state === 'connected';
       zone.classList.toggle('off', !canSend);
-      zoneText.textContent = canSend ? 'Drop files or folders here' : 'Connect to send files';
+      zoneText.textContent = canSend ? DuoDeskL10n.tr('Drop files or folders here') : 'Connect to send files';
       zoneHint.textContent = !canSend ? '' : p.phone ? 'They go to ' + p.the + '’s Downloads'
         : 'They go to ' + p.the + '’s Downloads, or the folder chosen there for received files';
       sendBtn.disabled = !canSend;

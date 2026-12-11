@@ -46,7 +46,7 @@ UI.tab({
       const phone = UI.phoneSound && UI.phoneSound(s);
       recvState.label.textContent = phone != null ? phone : a.receiving ? 'Playing ' + nm : connected ? 'Turned off on ' + nm : 'Waiting for ' + nm;
       sendState.hidden = !a.send && !a.error;
-      sendState.label.textContent = a.sending ? 'Playing on ' + nm : !connected ? 'Waiting for ' + nm : !a.macAccepts ? 'Turned off on ' + nm : 'Connecting…';
+      sendState.label.textContent = a.sending ? 'Playing on ' + nm : !connected ? 'Waiting for ' + nm : !a.macAccepts ? 'Turned off on ' + nm : DuoDeskL10n.tr('Connecting…');
       sendState.setHint(a.error || '');
     };
   },
