@@ -7,7 +7,7 @@ UI.tab({
   id: 'notifications',
   group: 'Share',
   order: 45,
-  title: 'Notifications',
+  title: DuoDeskL10n.tr('Notifications'),
   icon: 'bell',
   desc: 'See one computer’s notifications on the other.',
   color: 'linear-gradient(#ff6961, #ff3b30)',
@@ -17,13 +17,13 @@ UI.tab({
   badge: (s) => (s.notifs && (s.notifs.send || s.notifs.receive) ? 'on' : ''),
   build(body) {
     const { el, api } = UI;
-    const sendSw = UI.switch((v) => api.setNotifs({ send: v }), { label: 'Send notifications' });
+    const sendSw = UI.switch((v) => api.setNotifs({ send: v }), { label: DuoDeskL10n.tr('Send notifications') });
     const sendRow = UI.row('Show {me}’s notifications on {name}', '', [sendSw]);
-    const hideSw = UI.switch((v) => api.setNotifs({ hideText: v }), { label: 'Hide message text' });
+    const hideSw = UI.switch((v) => api.setNotifs({ hideText: v }), { label: DuoDeskL10n.tr('Hide message text') });
     const hideRow = UI.row('Hide message text', 'Only the app and the title', [hideSw]);
     const fdaBtn = UI.button('Allow', () => api.allowFullDisk(), 'small primary');
     const fdaRow = UI.row('Allow Full Disk Access', 'Click +, or drag DuoDesk into the list', [fdaBtn]);
-    const recvSw = UI.switch((v) => api.setNotifs({ receive: v }), { label: 'Show notifications here' });
+    const recvSw = UI.switch((v) => api.setNotifs({ receive: v }), { label: DuoDeskL10n.tr('Show notifications here') });
     const recvRow = UI.row('Show {name}’s notifications on {me}', '', [recvSw]);
     const apps = el('div');
 

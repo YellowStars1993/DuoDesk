@@ -7,22 +7,22 @@ UI.tab({
   hidden: (s) => UI.isPhone(s), // the Phone page has the phone's screen, sound and apps
   group: 'More',
   order: 80,
-  title: 'Apps',
+  title: DuoDeskL10n.tr('Apps'),
   desc: 'Open apps from the other computer in their own windows.',
   color: 'linear-gradient(#bf5af2, #5e5ce6)',
   master: { get: (s) => !!((s.apps && s.apps.offer) || (s.papps && s.papps.on)), set: (v) => { UI.api.setApps({ offer: v }); UI.api.setPcApps({ on: v }); } },
   badge: (s) => ((s.apps && s.apps.offer) || (s.papps && s.papps.on) ? 'on' : ''),
   build(body) {
     const { api, el } = UI;
-    const offerSw = UI.switch((v) => api.setApps({ offer: v }), { label: 'Share apps' });
+    const offerSw = UI.switch((v) => api.setApps({ offer: v }), { label: DuoDeskL10n.tr('Share apps') });
     const offerRow = UI.row('Open {me}’s apps on {name}', '', [offerSw]);
     const usage = UI.row('Open there now', '');
-    const pcSw = UI.switch((v) => api.setPcApps({ on: v }), { label: 'Show apps here' });
+    const pcSw = UI.switch((v) => api.setPcApps({ on: v }), { label: DuoDeskL10n.tr('Show apps here') });
     const pcRow = UI.row('Open {name}’s apps on {me}', '', [pcSw]);
     const pcUsage = UI.row('Open here now', '');
     const grid = el('div', { class: 'app-grid' });
     const refresh = UI.button('Refresh', () => api.listPcApps(), 'small');
-    const filter = el('input', { class: 'app-filter', type: 'search', placeholder: 'Search apps' });
+    const filter = el('input', { class: 'app-filter', type: 'search', placeholder: DuoDeskL10n.tr('Search apps') });
     const gridCard = UI.card('{Name}’s apps', [el('div', { class: 'app-tools' }, [filter, refresh]), grid], { cls: 'keep-on' });
     let lastKey = '';
     let last = null;

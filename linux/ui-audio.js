@@ -8,7 +8,7 @@ UI.tab({
   id: 'audio',
   wifiOnly: true, // over Bluetooth it can't work and doesn't move the session onto Wi-Fi: says so, with Connect with Wi-Fi Direct
   order: 70,
-  title: 'Audio',
+  title: DuoDeskL10n.tr('Audio'),
   color: 'linear-gradient(#ff6482, #ff2d55)',
   desc: 'Hear one computer on the other.',
   master: { get: (s) => s.audio.send || s.audio.receive, set: (v) => UI.api.setAudio({ send: v, receive: v }) },

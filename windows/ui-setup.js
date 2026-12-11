@@ -7,12 +7,12 @@
 
 UI.setup = (() => {
   const { el, api } = UI;
-  const done = () => el('span', { class: 'pill good', text: 'Done' });
+  const done = () => el('span', { class: 'pill good', text: DuoDeskL10n.tr('Done') });
 
   const fwFix = UI.button('Fix', () => api.fixFirewall(), 'small primary');
   const fwDone = done();
   const fwRow = UI.row('Firewall and network', '', [fwFix, fwDone]);
-  const helperPill = el('span', { class: 'pill bad', text: 'Not running' });
+  const helperPill = el('span', { class: 'pill bad', text: DuoDeskL10n.tr('Not running') });
   const helperDone = done();
   const helperRow = UI.row('Mouse and keyboard helper', '', [helperPill, helperDone]);
   const drvBtn = UI.button('Install', () => api.installVdd(), 'small');
@@ -21,7 +21,7 @@ UI.setup = (() => {
 
   const page = el('section', { class: 'setup-page', hidden: true }, [
     el('div', { class: 'app-mark', attrs: { 'aria-hidden': 'true' } }),
-    el('h1', { text: 'Set up DuoDesk' }),
+    el('h1', { text: DuoDeskL10n.tr('Set up DuoDesk') }),
     el('p', { text: 'A few things before {me} can share with the other computer.' }),
     UI.card('', [fwRow, helperRow, drvRow]),
     el('div', { class: 'setup-foot' }, [

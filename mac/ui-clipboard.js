@@ -6,7 +6,7 @@ UI.tab({
   id: 'clipboard',
   group: 'Share',
   order: 40,
-  title: 'Clipboard',
+  title: DuoDeskL10n.tr('Clipboard'),
   desc: 'Copy on one computer, paste on the other.',
   color: 'linear-gradient(#64d2ff, #30b0c7)',
   master: { get: (s) => s.clipboard && s.clipboard.enabled, set: (v) => UI.api.setClipboard({ enabled: v }) },
@@ -17,24 +17,24 @@ UI.tab({
 
     const peerNote = UI.note('warn', '');
     const skipNote = UI.note('info', '');
-    const send = UI.switch((v) => set({ send: v }), { label: 'Send' });
+    const send = UI.switch((v) => set({ send: v }), { label: DuoDeskL10n.tr('Send') });
     const receive = UI.switch((v) => set({ receive: v }), { label: 'Receive' });
     const mode = UI.segmented([
       { value: 'switch', label: 'When you switch' },
       { value: 'instant', label: 'Instantly' },
     ], (v) => set({ mode: v }));
     const modeRow = UI.row('Sync', '', [mode]);
-    const concealed = UI.switch((v) => set({ skipConcealed: v }), { label: 'Skip passwords' });
+    const concealed = UI.switch((v) => set({ skipConcealed: v }), { label: DuoDeskL10n.tr('Skip passwords') });
     const maxKB = UI.select([
       { value: 16, label: '16 KB' }, { value: 64, label: '64 KB' }, { value: 256, label: '256 KB' },
     ], (v) => set({ maxKB: Number(v) }));
     // Pictures (clipimage.js): screenshots put on the clipboard among them. Not in Multi-device yet.
-    const pictures = UI.switch((v) => set({ images: v }), { label: 'Pictures' });
+    const pictures = UI.switch((v) => set({ images: v }), { label: DuoDeskL10n.tr('Pictures') });
     const picturesRow = UI.row('Pictures', '', [pictures]);
     // Text only: pictures have their own limit (10 MB).
     const maxKBRow = UI.row('Largest text', '', [maxKB]);
     const historySize = UI.select([
-      { value: 0, label: 'Off' }, { value: 10, label: '10 items' }, { value: 20, label: '20 items' },
+      { value: 0, label: DuoDeskL10n.tr('Off') }, { value: 10, label: '10 items' }, { value: 20, label: '20 items' },
       { value: 50, label: '50 items' }, { value: 100, label: '100 items' },
     ], (v) => set({ historySize: Number(v) }));
 

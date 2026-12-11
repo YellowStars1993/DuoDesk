@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="../shared/pagefx/support.css">
 </head>
 <body>
-  <nav id="sidebar" aria-label="Sections">
+  <nav id="sidebar" aria-label="Sections" data-l10n="aria-label">
     <div class="identity">
       <div class="app-mark" aria-hidden="true"></div>
       <div class="who">
@@ -39,17 +39,20 @@
     <section id="banner" class="banner" hidden>
       <div class="banner-text">
         <div><strong id="pair-title">Pairing</strong></div>
-        <div id="pair-code-wrap"><span class="code-label">Code</span> <span id="pair-code" class="code"></span></div>
+        <div id="pair-code-wrap"><span class="code-label" data-l10n-text>Code</span> <span id="pair-code" class="code"></span></div>
         <div id="pair-hint" class="hint"></div>
       </div>
       <div class="banner-actions">
-        <button id="pair-match" class="btn primary">Codes match</button>
-        <button id="pair-cancel" class="btn">Cancel</button>
+        <button id="pair-match" class="btn primary" data-l10n-text>Codes match</button>
+        <button id="pair-cancel" class="btn" data-l10n-text>Cancel</button>
       </div>
     </section>
     <div id="pages"></div>
   </main>
 
+  <script src="../shared/i18n-zh.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/i18n-page.js"></script>
   <script src="../shared/protocol.js"></script>
   <script src="ui-kit.js"></script>
   <script src="../shared/otp.js"></script>

@@ -9,7 +9,7 @@ UI.tab({
   hidden: (s) => !UI.isPhone(s), // only while a phone is connected
   wifiOnly: true, // over Bluetooth it can't work and doesn't move the session onto Wi-Fi: says so, with Connect with Wi-Fi Direct
   order: 55,
-  title: 'Mount',
+  title: DuoDeskL10n.tr('Mount'),
   icon: 'drive',
   color: 'linear-gradient(#ffd60a, #ff9f0a)',
   desc: 'The phone’s storage as a drive in Explorer, through ADB: the cable (USB debugging) or wireless debugging.',

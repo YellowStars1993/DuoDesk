@@ -9,13 +9,13 @@ UI.tab({
   wifiOnly: true, // over Bluetooth it can't work and doesn't move the session onto Wi-Fi: says so, with Connect with Wi-Fi Direct
   group: 'Share',
   order: 55,
-  title: 'Mount',
+  title: DuoDeskL10n.tr('Mount'),
   desc: 'The phone’s storage as a drive in Finder, through ADB: the cable (USB debugging) or wireless debugging.',
   color: 'linear-gradient(#ffd60a, #ff9f0a)',
   badge: (s) => (s.mount && s.mount.mounted ? 'on' : ''),
   build(body) {
     const { api } = UI;
-    const onSw = UI.switch((v) => api.setMount({ on: v }), { label: 'Phone in Finder' });
+    const onSw = UI.switch((v) => api.setMount({ on: v }), { label: DuoDeskL10n.tr('Phone in Finder') });
     const onRow = UI.row('Phone in Finder', '', [onSw]);
     const mountBtn = UI.button('Mount', () => api.phoneMount(), 'small primary');
     const showBtn = UI.button('Show', () => api.phoneMount(), 'small');

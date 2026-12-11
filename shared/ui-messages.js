@@ -8,7 +8,7 @@ UI.tab({
   id: 'messages',
   group: 'Phone',
   order: 6,
-  title: 'Messages',
+  title: DuoDeskL10n.tr('Messages'),
   icon: 'message',
   color: 'linear-gradient(#64d2ff, #0a84ff)',
   desc: 'Read and send your phone’s texts here.',
@@ -25,13 +25,13 @@ UI.tab({
     const more = UI.button('Earlier messages', () => loadThread(openId, true), 'small');
     const bubbles = el('div', { class: 'hub-bubbles' });
     scroll.append(more, bubbles);
-    const to = el('input', { type: 'text', class: 'hub-input hub-to', placeholder: 'To: a number', spellcheck: false, attrs: { 'aria-label': 'To' } });
-    const box = el('textarea', { class: 'hub-compose', rows: 1, placeholder: 'Text message', attrs: { 'aria-label': 'Message' } });
+    const to = el('input', { type: 'text', class: 'hub-input hub-to', placeholder: DuoDeskL10n.tr('To: a number'), spellcheck: false, attrs: { 'aria-label': 'To' } });
+    const box = el('textarea', { class: 'hub-compose', rows: 1, placeholder: DuoDeskL10n.tr('Text message'), attrs: { 'aria-label': 'Message' } });
     const send = UI.button('Send', () => sendNow(), 'primary');
     const groupNote = el('div', { class: 'hint hub-group-note', text: 'Answer group conversations on the phone.' });
     const compose = el('div', { class: 'hub-compose-row' }, [box, send]);
     const conv = el('div', { class: 'hub-conv' }, [head, scroll, groupNote, compose]);
-    const empty = el('div', { class: 'hub-empty hub-conv-empty', text: 'Choose a conversation' });
+    const empty = el('div', { class: 'hub-empty hub-conv-empty', text: DuoDeskL10n.tr('Choose a conversation') });
     const layout = el('div', { class: 'card hub-msgs' }, [el('div', { class: 'hub-side' }, [el('div', { class: 'hub-side-head' }, [newBtn]), list]), conv, empty]);
     // ---- chat apps in one inbox (the switch here, settings.ui.chats): pills on top ----
     // Texts are the phone's SMS and MMS (above); the chat apps are their conversations as the phone
@@ -51,7 +51,7 @@ UI.tab({
       pills.append(b);
       return [id, b];
     });
-    const chatsSw = UI.switch((v) => api.setChats && api.setChats(v), { label: 'Chat apps in Messages' });
+    const chatsSw = UI.switch((v) => api.setChats && api.setChats(v), { label: DuoDeskL10n.tr('Chat apps in Messages') });
     const chatsRow = UI.row('Chat apps in Messages', 'WhatsApp, Instagram, Telegram and Messenger next to your texts. Reply from here.', [chatsSw]);
     const chatsCard = UI.card('', [chatsRow]);
     chatsCard.hidden = !api.setChats;
@@ -60,13 +60,13 @@ UI.tab({
     const chatScroll = el('div', { class: 'hub-conv-scroll' });
     const chatBubbles = el('div', { class: 'hub-bubbles' });
     chatScroll.append(chatBubbles);
-    const chatBox = el('textarea', { class: 'hub-compose', rows: 1, placeholder: 'Reply', attrs: { 'aria-label': 'Reply' } });
+    const chatBox = el('textarea', { class: 'hub-compose', rows: 1, placeholder: DuoDeskL10n.tr('Reply'), attrs: { 'aria-label': 'Reply' } });
     const chatSend = UI.button('Send', () => chatReply(), 'primary');
     chatBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatReply(); } });
     const chatNote = el('div', { class: 'hint hub-group-note' });
     const chatCompose = el('div', { class: 'hub-compose-row' }, [chatBox, chatSend]);
     const chatConv = el('div', { class: 'hub-conv' }, [chatHead, chatScroll, chatNote, chatCompose]);
-    const chatEmpty = el('div', { class: 'hub-empty hub-conv-empty', text: 'Choose a conversation' });
+    const chatEmpty = el('div', { class: 'hub-empty hub-conv-empty', text: DuoDeskL10n.tr('Choose a conversation') });
     const chatLayout = el('div', { class: 'card hub-msgs' }, [el('div', { class: 'hub-side' }, [chatList]), chatConv, chatEmpty]);
     let chatOpen = ''; // app|title
     let chatKey = '';
@@ -196,7 +196,7 @@ UI.tab({
         b.onclick = () => openThread(t.id);
         return b;
       }));
-      if (!threads.length) list.append(el('div', { class: 'hub-empty', text: 'No conversations' }));
+      if (!threads.length) list.append(el('div', { class: 'hub-empty', text: DuoDeskL10n.tr('No conversations') }));
     }
 
     function renderConv() {

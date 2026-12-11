@@ -8,7 +8,7 @@ UI.tab({
   hidden: (s) => UI.isPhone(s), // the Phone page has the phone's screen, sound and apps
   group: 'More',
   order: 60,
-  title: 'Terminal',
+  title: DuoDeskL10n.tr('Terminal'),
   desc: 'Open a shell on the other computer. No passwords needed.',
   color: 'linear-gradient(#3a3a3c, #1c1c1e)',
   badge: (s) => (s.terminal && (s.terminal.allowPc || s.terminal.connectPc) ? 'on' : ''),
@@ -18,7 +18,7 @@ UI.tab({
     const shellBtn = UI.button('Open', () => api.openPcShell(), 'small');
     const outRow = UI.row('Open shells on {name} from {me}', '', [outSw]);
     const cmdRow = UI.row('In Terminal', '', [el('code', { class: 'mono', text: 'ssh duodesk' }), shellBtn]);
-    const inSw = UI.switch((v) => api.setTerminal({ allowPc: v }), { label: 'Allow shells here' });
+    const inSw = UI.switch((v) => api.setTerminal({ allowPc: v }), { label: DuoDeskL10n.tr('Allow shells here') });
     const inRow = UI.row('Let {name} open shells on {me}', '', [inSw]);
     const rl = UI.row('Remote Login', '', [UI.button('Settings', () => api.openSharingSettings(), 'small')]);
     const how = UI.row('On {name}', '', [el('code', { class: 'mono', text: 'ssh duodesk' })]);

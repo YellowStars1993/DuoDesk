@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_adb_short">无线调试</string>
+    <string name="sc_adb_long">启用无线调试</string>
+    <string name="sc_screen_short">Mac 屏幕</string>
+    <string name="sc_screen_long">显示 Mac 的屏幕</string>
+    <string name="input_service">DuoDesk：使用电脑的鼠标和键盘</string>
+    <string name="input_service_desc">无需无线调试时（例如通过蓝牙），已配对的电脑可用鼠标和键盘在这部手机上点击、滑动和输入。DuoDesk 仅在你共享光标期间执行这台电脑发送的操作，不会读取你的屏幕。</string>
+</resources>

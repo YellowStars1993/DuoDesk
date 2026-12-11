@@ -22,7 +22,7 @@
   UI.tab({
     id: 'mirror',
     order: 9,
-    title: 'Mirroring',
+    title: DuoDeskL10n.tr('Mirroring'),
     icon: 'phone',
     color: 'linear-gradient(#64d2ff, #0a84ff)',
     desc: 'The phone’s screen in a window, with touch, mouse and keyboard.',
@@ -35,7 +35,7 @@
       const winList = el('div');
       const winCard = UI.card('Open on ' + here, [winList]);
 
-      const sound = UI.switch((v) => api.setPhone({ sound: v }), { label: 'Phone sound' });
+      const sound = UI.switch((v) => api.setPhone({ sound: v }), { label: DuoDeskL10n.tr('Phone sound') });
       const quality = UI.select([
         { value: '4', label: 'Data saver · 4 Mb/s' }, { value: '8', label: 'Balanced · 8 Mb/s' },
         { value: '16', label: 'Sharp · 16 Mb/s' }, { value: '24', label: 'Sharpest · 24 Mb/s' },
@@ -49,7 +49,7 @@
       let controls = null;
       if (!mac && !linux) {
         controls = UI.select([
-          { value: 'top', label: 'Title bar' }, { value: 'side', label: 'Side panel' }, { value: 'bottom', label: 'Bottom bar' },
+          { value: 'top', label: DuoDeskL10n.tr('Title bar') }, { value: 'side', label: DuoDeskL10n.tr('Side panel') }, { value: 'bottom', label: DuoDeskL10n.tr('Bottom bar') },
         ], (v) => api.setPhone({ controls: v }));
         rows.push(UI.row('Phone controls', 'Where Back, Home, Recents and the other buttons sit. The panel button in each window’s title bar shows or hides them.', [controls]));
       }
@@ -57,7 +57,7 @@
       if (!linux) {
         enterSends = UI.switch((v) => api.setPhone({ enterSends: v }), { label: (mac ? 'Return' : 'Enter') + ' sends messages' });
         rows.push(UI.row((mac ? 'Return' : 'Enter') + ' sends messages', 'In WhatsApp, Instagram and Telegram. ' + (mac ? '⇧Return' : 'Shift+Enter') + ' adds a new line.', [enterSends]));
-        arrowSwipe = UI.switch((v) => api.setPhone({ arrowSwipe: v }), { label: 'Arrow keys swipe' });
+        arrowSwipe = UI.switch((v) => api.setPhone({ arrowSwipe: v }), { label: DuoDeskL10n.tr('Arrow keys swipe') });
         rows.push(UI.row('Arrow keys swipe', 'Up and down through feeds and Shorts, left and right through pages. Off: arrows move the text cursor.', [arrowSwipe]));
       }
       const optsCard = UI.card('Phone windows', rows);
@@ -91,8 +91,8 @@
   UI.tab({
     id: 'papps',
     order: 7.5,
-    title: 'Apps',
-    heading: 'Phone apps',
+    title: DuoDeskL10n.tr('Apps'),
+    heading: DuoDeskL10n.tr('Phone apps'),
     icon: 'apps',
     color: 'linear-gradient(#5ac8fa, #007aff)',
     desc: 'Open any phone app in its own window.',
@@ -100,7 +100,7 @@
     build(body) {
       const { el, api } = UI;
       const adb = needAdb();
-      const search = el('input', { type: 'search', placeholder: 'Search apps', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
+      const search = el('input', { type: 'search', placeholder: DuoDeskL10n.tr('Search apps'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
       const count = el('span', { class: 'hint' });
       const grid = el('div', { class: 'app-grid' });
       const note = UI.note('info', '');

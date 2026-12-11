@@ -8,8 +8,8 @@ UI.tab({
   id: 'phone',
   order: -1,
   navHidden: true, // the phone tile in the sidebar opens it
-  title: 'Phone',
-  heading: 'Phone',
+  title: DuoDeskL10n.tr('Phone'),
+  heading: DuoDeskL10n.tr('Phone'),
   desc: '',
   color: 'linear-gradient(#34c759, #248a3d)',
   build(body, page) {
@@ -29,8 +29,8 @@ UI.tab({
     const hotspotBtn = UI.button('Connect with hotspot', () => { api.netWifi('hotspot'); UI.go('overview'); }); // its name and password there
     // How the mouse and keyboard reach the phone (settings.phone.input; the phone's own toggle too).
     const via = UI.segmented([
-      { value: 'adb', label: 'ADB', title: 'Wireless debugging: full control' },
-      { value: 'phone', label: 'Accessibility', title: 'DuoDesk on the phone taps and types itself, over Wi-Fi, Wi-Fi Direct or Bluetooth. No developer options' },
+      { value: 'adb', label: 'ADB', title: DuoDeskL10n.tr('Wireless debugging: full control') },
+      { value: 'phone', label: DuoDeskL10n.tr('Accessibility'), title: 'DuoDesk on the phone taps and types itself, over Wi-Fi, Wi-Fi Direct or Bluetooth. No developer options' },
     ], (v) => api.setPhone({ input: v, inputPicked: true })); // picked: no longer automatic
     // What plays on the phone, on the card's right, while it plays (shared/ui-nowplaying.js).
     const media = UI.nowPlaying();
@@ -48,7 +48,7 @@ UI.tab({
     const adbPill = el('span', { class: 'pill muted' });
     adbRow.querySelector('.controls').append(adbPill, UI.button('Try Again', () => api.phoneRetry(), 'small'));
     const code = el('input', { type: 'text', placeholder: '123456', maxLength: 6, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing code' } });
-    const where = el('input', { type: 'text', placeholder: 'Address:port (optional)', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
+    const where = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Address:port (optional)'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
     const pairBtn = UI.button('Pair', () => api.phonePair({ code: code.value, where: where.value }), 'small primary');
     code.onkeydown = where.onkeydown = (e) => { if (e.key === 'Enter') pairBtn.click(); };
     const pairRow = UI.row('Pairing code', 'Or type it on the phone, in DuoDesk’s notification', [code, where, pairBtn]);
@@ -70,7 +70,7 @@ UI.tab({
     const adbCard = UI.card('Screen, mouse and keyboard', [adbRow, how, pairRow, steps, fullRow]);
 
     // ---- apps ----
-    const search = el('input', { type: 'search', placeholder: 'Search apps', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
+    const search = el('input', { type: 'search', placeholder: DuoDeskL10n.tr('Search apps'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
     const grid = el('div', { class: 'app-grid' });
     const appsNote = UI.note('info', '');
     search.oninput = () => { appsKey = ''; render(UI.state); };
@@ -81,16 +81,16 @@ UI.tab({
     const winCard = UI.card('Open on this PC', [winList]);
 
     // ---- settings ----
-    const sound = UI.switch((v) => api.setPhone({ sound: v }), { label: 'Phone sound' });
+    const sound = UI.switch((v) => api.setPhone({ sound: v }), { label: DuoDeskL10n.tr('Phone sound') });
     const quality = UI.select([
       { value: '4', label: 'Data saver (4 Mb/s)' }, { value: '8', label: 'Balanced (8 Mb/s)' },
       { value: '16', label: 'Sharp (16 Mb/s)' }, { value: '24', label: 'Sharpest (24 Mb/s)' },
     ], (v) => api.setPhone({ bitrateMbps: Number(v) }));
-    const wall = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: 'Wallpaper' });
-    const enterSends = UI.switch((v) => api.setPhone({ enterSends: v }), { label: 'Enter sends messages' });
-    const arrowSwipe = UI.switch((v) => api.setPhone({ arrowSwipe: v }), { label: 'Arrow keys swipe' });
+    const wall = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: DuoDeskL10n.tr('Wallpaper') });
+    const enterSends = UI.switch((v) => api.setPhone({ enterSends: v }), { label: DuoDeskL10n.tr('Enter sends messages') });
+    const arrowSwipe = UI.switch((v) => api.setPhone({ arrowSwipe: v }), { label: DuoDeskL10n.tr('Arrow keys swipe') });
     const controls = UI.select([
-      { value: 'top', label: 'Title bar' }, { value: 'side', label: 'Side panel' }, { value: 'bottom', label: 'Bottom bar' },
+      { value: 'top', label: DuoDeskL10n.tr('Title bar') }, { value: 'side', label: DuoDeskL10n.tr('Side panel') }, { value: 'bottom', label: DuoDeskL10n.tr('Bottom bar') },
     ], (v) => api.setPhone({ controls: v }));
     const optsCard = UI.card('Settings', [
       UI.row('Phone sound in the screen window', 'Android 11 or later', [sound]),

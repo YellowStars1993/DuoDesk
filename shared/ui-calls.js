@@ -7,7 +7,7 @@ UI.tab({
   id: 'calls',
   group: 'Phone',
   order: 5,
-  title: 'Calls',
+  title: DuoDeskL10n.tr('Calls'),
   icon: 'call',
   color: 'linear-gradient(#5ee07a, #30b94d)',
   desc: 'Answer and make your phone’s calls here.',
@@ -32,7 +32,7 @@ UI.tab({
     const nowCard = UI.card('Now', [nowRow]);
 
     // Call a number: typed, or on the keypad; the contacts it matches show under it.
-    const number = el('input', { type: 'tel', class: 'hub-input hub-number', placeholder: 'Enter a number', spellcheck: false, autocomplete: 'off', attrs: { 'aria-label': 'Number' } });
+    const number = el('input', { type: 'tel', class: 'hub-input hub-number', placeholder: DuoDeskL10n.tr('Enter a number'), spellcheck: false, autocomplete: 'off', attrs: { 'aria-label': 'Number' } });
     const callBtn = UI.button('Call', () => dial(number.value), 'primary');
     const padBtn = UI.button('Keypad', () => { pad.hidden = !pad.hidden; padBtn.classList.toggle('on', !pad.hidden); number.focus(); });
     const KEYS = [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['*', ''], ['0', '+'], ['#', '']];
@@ -43,8 +43,8 @@ UI.tab({
         return b;
       }),
       el('span'),
-      Object.assign(el('button', { class: 'hub-key hub-key-call', title: 'Call', attrs: { 'aria-label': 'Call' } }, [UI.icon('call')]), { onclick: () => dial(number.value) }),
-      Object.assign(el('button', { class: 'hub-key hub-key-del', text: '⌫', title: 'Delete', attrs: { 'aria-label': 'Delete' } }), {
+      Object.assign(el('button', { class: 'hub-key hub-key-call', title: DuoDeskL10n.tr('Call'), attrs: { 'aria-label': 'Call' } }, [UI.icon('call')]), { onclick: () => dial(number.value) }),
+      Object.assign(el('button', { class: 'hub-key hub-key-del', text: '⌫', title: DuoDeskL10n.tr('Delete'), attrs: { 'aria-label': 'Delete' } }), {
         onclick: () => { number.value = number.value.slice(0, -1); typed(); number.focus(); },
       }),
     ]);
@@ -81,7 +81,7 @@ UI.tab({
     let contacts = []; // [{name, starred, numbers: [{n, label}]}]
     let contactsLoaded = false;
     let shownContacts = 60;
-    const search = el('input', { type: 'search', class: 'hub-input hub-grow', placeholder: 'Search contacts', spellcheck: false, attrs: { 'aria-label': 'Search contacts' } });
+    const search = el('input', { type: 'search', class: 'hub-input hub-grow', placeholder: DuoDeskL10n.tr('Search contacts'), spellcheck: false, attrs: { 'aria-label': 'Search contacts' } });
     const contactList = el('div', { class: 'hub-list hub-scroll' });
     const moreContacts = UI.button('Show more', () => { shownContacts += 100; showContacts(); }, 'small');
     const loadContacts = () => { contactsLoaded = true; UI.hubAsk({ t: 'contacts', q: '' }); };
@@ -148,7 +148,7 @@ UI.tab({
       unsure();
       api.hub({ do: 'audio', a: 'forget' });
     }, 'small');
-    const unsure = () => { forgetBtn.dataset.sure = ''; forgetBtn.textContent = 'Forget'; forgetBtn.classList.remove('danger'); };
+    const unsure = () => { forgetBtn.dataset.sure = ''; forgetBtn.textContent = DuoDeskL10n.tr('Forget'); forgetBtn.classList.remove('danger'); };
     const forgetRow = UI.row('Forget', '', [forgetBtn]);
     const setupCard = UI.card('Bluetooth setup', [step1, step2, step3, pairedRow, forgetRow]);
     // Back in this window from pairing (Settings, or the phone): connected at once when they are.

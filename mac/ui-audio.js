@@ -7,16 +7,16 @@ UI.tab({
   wifiOnly: true, // over Bluetooth it can't work and doesn't move the session onto Wi-Fi: says so, with Connect with Wi-Fi Direct
   group: 'More',
   order: 70,
-  title: 'Audio',
+  title: DuoDeskL10n.tr('Audio'),
   desc: 'Hear one computer on the other.',
   color: 'linear-gradient(#ff6482, #ff2d55)',
   master: { get: (s) => !!(s.audio && (s.audio.send || s.audio.receive)), set: (v) => UI.api.setAudio({ send: v, receive: v }) },
   badge: (s) => (s.audio && (s.audio.send || s.audio.receive) ? 'on' : ''),
   build(body) {
     const { api } = UI;
-    const sendSw = UI.switch((v) => api.setAudio({ send: v }), { label: 'Send sound' });
-    const mute = UI.switch((v) => api.setAudio({ muteLocal: v }), { label: 'Mute while sending' });
-    const recvSw = UI.switch((v) => api.setAudio({ receive: v }), { label: 'Play sound here' });
+    const sendSw = UI.switch((v) => api.setAudio({ send: v }), { label: DuoDeskL10n.tr('Send sound') });
+    const mute = UI.switch((v) => api.setAudio({ muteLocal: v }), { label: DuoDeskL10n.tr('Mute while sending') });
+    const recvSw = UI.switch((v) => api.setAudio({ receive: v }), { label: DuoDeskL10n.tr('Play sound here') });
     const vol = UI.slider({ min: 0, max: 1, step: 0.05, format: (v) => `${Math.round(v * 100)}%` }, (v) => api.setAudio({ volume: v }));
     const sendRow = UI.row('Play {me}’s sound on {name}', '', [sendSw]);
     const recvRow = UI.row('Play {name}’s sound on {me}', '', [recvSw]);

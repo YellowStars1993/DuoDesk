@@ -10,7 +10,7 @@ UI.tab({
   hidden: (s) => UI.isPhone(s), // the Phone page has the phone's screen, sound and apps
   group: 'Display',
   order: 10,
-  title: 'Receive screen',
+  title: DuoDeskL10n.tr('Receive screen'),
   heading: '{Name}’s screen on {me}',
   icon: 'receive',
   color: 'linear-gradient(#5ac8fa, #0a84ff)',
@@ -28,15 +28,15 @@ UI.tab({
     // (as the Mac): one control, the same three choices as on the other computer itself,
     // kept in step by its screen.state; choosing sends screen.ctl.
     const mode = UI.segmented([
-      { value: 'off', label: 'Off' },
-      { value: 'mirror', label: 'Mirror' },
-      { value: 'extend', label: 'Extend' },
+      { value: 'off', label: DuoDeskL10n.tr('Off') },
+      { value: 'mirror', label: DuoDeskL10n.tr('Mirror') },
+      { value: 'extend', label: DuoDeskL10n.tr('Extend') },
     ], (v) => api.remoteScreen(v === 'off' ? { share: false } : { share: true, mode: v }));
     const modeRow = UI.row('{Name} shares', '', [mode]);
     const volume = UI.slider({ min: 0, max: 1, step: 0.05, format: (v) => Math.round(v * 100) + '%' }, (v) => api.setMonitor({ volume: v }));
-    const mute = UI.switch((v) => api.setMonitor({ mute: !v }), { label: 'Play sound' });
+    const mute = UI.switch((v) => api.setMonitor({ mute: !v }), { label: DuoDeskL10n.tr('Play sound') });
     const paceRow = UI.paceRow(); // One Playback setting, synced with the other computer
-    const framegen = UI.switch((v) => api.setMonitor({ framegen: v }), { label: 'Frame generation' });
+    const framegen = UI.switch((v) => api.setMonitor({ framegen: v }), { label: DuoDeskL10n.tr('Frame generation') });
 
     const details = UI.details(['Status', 'Display', 'Picture', 'Speed', 'Round trip', 'Codec', 'Decoder', 'Delay', 'Frames dropped', 'Freezes']);
 

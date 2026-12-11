@@ -6,7 +6,7 @@
 UI.tab({
   id: 'clipboard',
   order: 40,
-  title: 'Clipboard',
+  title: DuoDeskL10n.tr('Clipboard'),
   color: 'linear-gradient(#64d2ff, #30b0c7)',
   desc: 'Copy on one computer, paste on the other.',
   master: { get: (s) => s.clipboard.enabled, set: (v) => UI.api.setClipboard({ enabled: v }) },
@@ -22,22 +22,22 @@ UI.tab({
       { value: 'switch', label: 'When you switch' },
     ], (v) => set({ mode: v }));
     const modeRow = UI.row('Sync', '', [mode]);
-    const concealed = UI.switch((v) => set({ skipConcealed: v }), { label: 'Skip passwords' });
+    const concealed = UI.switch((v) => set({ skipConcealed: v }), { label: DuoDeskL10n.tr('Skip passwords') });
     const maxKB = UI.select([
       { value: 16, label: '16 KB' }, { value: 64, label: '64 KB' }, { value: 256, label: '256 KB' },
     ], (v) => set({ maxKB: Number(v) }));
     // Pictures (clipimage.js): screenshots put on the clipboard among them. Not in Multi-device yet.
-    const pictures = UI.switch((v) => set({ images: v }), { label: 'Pictures' });
+    const pictures = UI.switch((v) => set({ images: v }), { label: DuoDeskL10n.tr('Pictures') });
     const picturesRow = UI.row('Pictures', '', [pictures]);
     // Text only: pictures have their own limit (10 MB).
     const maxKBRow = UI.row('Largest text', '', [maxKB]);
     const historySize = UI.select([
-      { value: 0, label: 'Off' }, { value: 10, label: '10 items' }, { value: 20, label: '20 items' },
+      { value: 0, label: DuoDeskL10n.tr('Off') }, { value: 10, label: '10 items' }, { value: 20, label: '20 items' },
       { value: 50, label: '50 items' }, { value: 100, label: '100 items' },
     ], (v) => set({ historySize: Number(v) }));
     const pair = UI.dirCards(
-      { on: { get: (s) => s.clipboard.receive, set: (v) => set({ receive: v }) }, label: 'Copy on {name}, paste on {me}', rows: [] },
-      { on: { get: (s) => s.clipboard.send, set: (v) => set({ send: v }) }, label: 'Copy on {me}, paste on {name}', rows: [peerRow] },
+      { on: { get: (s) => s.clipboard.receive, set: (v) => set({ receive: v }) }, label: DuoDeskL10n.tr('Copy on {name}, paste on {me}'), rows: [] },
+      { on: { get: (s) => s.clipboard.send, set: (v) => set({ send: v }) }, label: DuoDeskL10n.tr('Copy on {me}, paste on {name}'), rows: [peerRow] },
     );
 
     const list = el('div', { class: 'history' });

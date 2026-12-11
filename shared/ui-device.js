@@ -25,7 +25,7 @@
     ['rotate', 'Auto-rotate', 'M3.5 10a6.5 6.5 0 0 1 11.3-4.4L16.5 7 M16.5 3v4h-4 M16.5 10a6.5 6.5 0 0 1-11.3 4.4L3.5 13 M3.5 17v-4h4'],
     ['saver', 'Battery saver', 'M3.5 6.5h11v7h-11z M14.5 8.5h2v3h-2 M9 8v4 M7 10h4'],
   ];
-  const RINGER = [{ value: 'ring', label: 'Ring' }, { value: 'vibrate', label: 'Vibrate' }, { value: 'silent', label: 'Silent' }];
+  const RINGER = [{ value: 'ring', label: DuoDeskL10n.tr('Ring') }, { value: 'vibrate', label: DuoDeskL10n.tr('Vibrate') }, { value: 'silent', label: DuoDeskL10n.tr('Silent') }];
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const glyph = (d) => {
     const svg = document.createElementNS(SVG_NS, 'svg');
@@ -44,8 +44,8 @@
   UI.tab({
     id: 'overview',
     order: 0,
-    title: 'Overview',
-    heading: 'Overview',
+    title: DuoDeskL10n.tr('Overview'),
+    heading: DuoDeskL10n.tr('Overview'),
     icon: 'overview',
     color: 'linear-gradient(#8e8e93, #636366)',
     desc: '',
@@ -129,8 +129,8 @@
       const qsCard = UI.card('Quick actions', [grid, soundRow], { actions: [UI.button('Customize', () => UI.go('general'), 'small link')] });
 
       // ---- computer controls ----
-      const pcBt = UI.switch((v) => doIt({ do: 'bluetooth', on: v }), { label: 'Bluetooth' });
-      const pcDnd = UI.switch((v) => doIt({ do: 'dnd', on: v }), { label: 'Do not disturb' });
+      const pcBt = UI.switch((v) => doIt({ do: 'bluetooth', on: v }), { label: DuoDeskL10n.tr('Bluetooth') });
+      const pcDnd = UI.switch((v) => doIt({ do: 'dnd', on: v }), { label: DuoDeskL10n.tr('Do not disturb') });
       const pcBtRow = UI.row('Bluetooth', '', [pcBt]);
       const pcDndRow = UI.row('Do not disturb', '', [pcDnd]);
       const pcVol = UI.slider({ min: 0, max: 100, step: 1, format: (v) => v + '%' }, (v) => doIt({ do: 'volume', level: v / 100 }));
@@ -145,7 +145,7 @@
       const appsGrid = el('div', { class: 'app-grid dv-apps' });
       const appsCard = UI.card('Most used', [appsGrid], { actions: [UI.button('All apps', () => UI.go('papps'), 'small link')] });
       const dropHint = el('div', { class: 'hint' });
-      const zone = el('div', { class: 'dropzone dv-drop' }, [el('div', {}, [el('div', { class: 'big', text: 'Drop files here' }), dropHint])]);
+      const zone = el('div', { class: 'dropzone dv-drop' }, [el('div', {}, [el('div', { class: 'big', text: DuoDeskL10n.tr('Drop files here') }), dropHint])]);
       const dropCard = UI.card('Send files', [zone], { actions: [UI.button('Choose…', () => api.chooseSendFiles(), 'small link')] });
       let canSend = false;
       zone.ondragover = (e) => { e.preventDefault(); if (canSend) zone.classList.add('over'); };

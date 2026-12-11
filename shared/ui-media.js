@@ -9,7 +9,7 @@ UI.tab({
   id: 'media',
   group: 'Phone',
   order: 7,
-  title: 'Photos',
+  title: DuoDeskL10n.tr('Photos'),
   icon: 'photo',
   color: 'linear-gradient(#ffd60a, #ff9f0a)',
   desc: 'See your phone’s photos and videos and copy them here.',
@@ -22,7 +22,7 @@ UI.tab({
     const top = UI.hubTop('media');
     let kind = 'all';
     const filter = UI.segmented([
-      { value: 'all', label: 'All' }, { value: 'photos', label: 'Photos' }, { value: 'videos', label: 'Videos' }, { value: 'screenshots', label: 'Screenshots' },
+      { value: 'all', label: 'All' }, { value: 'photos', label: DuoDeskL10n.tr('Photos') }, { value: 'videos', label: DuoDeskL10n.tr('Videos') }, { value: 'screenshots', label: DuoDeskL10n.tr('Screenshots') },
     ], (v) => { kind = v; filter.set(v); reset(); });
     filter.set(kind);
     const selectBtn = UI.button('Select', () => { selecting = !selecting; if (!selecting) chosen.clear(); paint(); }, 'small');

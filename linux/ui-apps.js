@@ -9,7 +9,7 @@ UI.tab({
   id: 'apps',
   hidden: (s) => UI.isPhone(s), // the Phone page has the phone's screen, sound and apps
   order: 80,
-  title: 'Apps',
+  title: DuoDeskL10n.tr('Apps'),
   color: 'linear-gradient(#bf5af2, #5e5ce6)',
   desc: 'Use apps from the other computer in their own windows.',
   master: { get: (s) => s.macApps.on || s.pcApps.allow, set: (v) => { UI.api.setMacApps({ on: v }); UI.api.setPcApps({ allow: v }); } },
@@ -18,7 +18,7 @@ UI.tab({
     const { el, api } = UI;
     const note = UI.note('warn', '');
     const refresh = UI.button('Refresh', () => api.listApps(), 'small');
-    const filter = el('input', { type: 'text', placeholder: 'Search apps', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
+    const filter = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Search apps'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Search apps' } });
     const grid = el('div', { class: 'app-grid' });
     const status = UI.row('', '');
     const openCount = UI.row('', '');
@@ -66,7 +66,7 @@ UI.tab({
         b.onclick = () => api.launchApp(x.id);
         if (a.peerPc) return b; // apps of a PC or Linux computer: no launcher yet
         // Add to the app menu (a launcher you can pin to the dock), on hover or right-click.
-        const pin = el('span', { class: 'app-pin', title: 'Add to the app menu', attrs: { role: 'button', tabindex: '0', 'aria-label': 'Add ' + x.name + ' to the app menu' } }, [UI.icon('pin')]);
+        const pin = el('span', { class: 'app-pin', title: DuoDeskL10n.tr('Add to the app menu'), attrs: { role: 'button', tabindex: '0', 'aria-label': 'Add ' + x.name + ' to the app menu' } }, [UI.icon('pin')]);
         pin.onclick = (e) => { e.stopPropagation(); api.pinApp(x.id); };
         pin.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); api.pinApp(x.id); } };
         b.oncontextmenu = (e) => { e.preventDefault(); api.pinApp(x.id); };

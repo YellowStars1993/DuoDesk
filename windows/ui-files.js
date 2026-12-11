@@ -8,9 +8,9 @@
 UI.tab({
   id: 'files',
   order: 50,
-  title: 'File Sharing',
+  title: DuoDeskL10n.tr('File Sharing'),
   icon: 'globe',
-  heading: 'File Sharing',
+  heading: DuoDeskL10n.tr('File Sharing'),
   color: 'linear-gradient(#64d2ff, #0a84ff)',
   desc: 'Send files and folders between your devices, or share a folder.',
   badge: (s) => (s.files.dropToMac || s.files.acceptFromMac ? 'on' : ''),
@@ -28,12 +28,12 @@ UI.tab({
       { on: { get: (s) => s.files.acceptFromMac, set: (v) => api.setFiles({ acceptFromMac: v }) }, label: 'Take files from {name} on {me}', rows: [
         macDrive,
       ] },
-      { on: { get: (s) => s.files.dropToMac, set: (v) => api.setFiles({ dropToMac: v }) }, label: 'Send files from {me} to {name}', rows: [
+      { on: { get: (s) => s.files.dropToMac, set: (v) => api.setFiles({ dropToMac: v }) }, label: DuoDeskL10n.tr('Send files from {me} to {name}'), rows: [
         pcShare,
       ] },
     );
     // Send files: drop zone + Choose…
-    const zoneText = el('div', { class: 'big', text: 'Drop files or folders here' });
+    const zoneText = el('div', { class: 'big', text: DuoDeskL10n.tr('Drop files or folders here') });
     const zoneHint = el('div', { class: 'hint', text: '' });
     const zone = el('div', { class: 'dropzone' }, [el('div', {}, [zoneText, zoneHint])]);
     const sendBtn = UI.button('Choose…', () => api.chooseSendFiles(), 'small');

@@ -8,25 +8,26 @@
 UI.tab({
   id: 'general',
   order: 100,
-  title: 'General',
+  title: DuoDeskL10n.tr('General'),
   color: 'linear-gradient(#aeaeb2, #636366)',
   desc: '',
   bottom: true,
   badge: (s) => ((s.firewall && s.firewall.ok === false && !s.firewall.checking) || s.setup.missing.includes('input') ? 'warn' : ''),
   build(body) {
+    DuoDeskL10n.addCard(body, UI);
     const { el, api } = UI;
-    const startup = UI.switch((v) => api.setStartup(v), { label: 'Open at login' });
+    const startup = UI.switch((v) => api.setStartup(v), { label: DuoDeskL10n.tr('Open at login') });
     // Received files (shared/received.js): where files sent here and saved from a phone go.
     const recvChange = UI.button('Change…', () => api.chooseReceivedFolder(), 'small');
     const recvReset = UI.button('Downloads', () => api.resetReceivedFolder(), 'small');
     const recvOpen = UI.button('Open', () => api.openReceivedFolder(), 'small');
     const recvRow = UI.row('Received files', '', [recvOpen, recvReset, recvChange]);
-    const hudSw = UI.switch((v) => api.setApp({ hud: v }), { label: 'Show a popup when switching' });
+    const hudSw = UI.switch((v) => api.setApp({ hud: v }), { label: DuoDeskL10n.tr('Show a popup when switching') });
     const fwPill = el('span', { class: 'pill' });
     const fwCheck = UI.button('Check again', () => api.checkFirewall(), 'small');
     const fwFix = UI.button('Fix', () => api.fixFirewall(), 'small primary');
     const fwRow = UI.row('Firewall', '', [fwPill, fwCheck, fwFix]);
-    const wakeSw = UI.switch((v) => api.setWake(v), { label: 'Wake from the network' });
+    const wakeSw = UI.switch((v) => api.setWake(v), { label: DuoDeskL10n.tr('Wake from the network') });
     const wakeRow = UI.row('Let the other computer wake {me}', '', [wakeSw]);
     const sessPill = el('span', { class: 'pill' });
     const sessRow = UI.row('Desktop session', '', [sessPill]);
@@ -38,15 +39,15 @@ UI.tab({
     const deviceName = el('span', { class: 'value' });
     const deviceRow = UI.row('Computer name', 'How other computers see this one', [deviceName]);
     // Bluetooth when not on the same network: with phones (on unless switched off), with computers (off unless switched on).
-    const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: 'Bluetooth with phones' });
+    const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: DuoDeskL10n.tr('Bluetooth with phones') });
     const bleRow = UI.row('Bluetooth with phones', '', [bleSw]);
-    const blePcSw = UI.switch((v) => api.setNet({ blePc: v }), { label: 'Bluetooth with computers' });
+    const blePcSw = UI.switch((v) => api.setNet({ blePc: v }), { label: DuoDeskL10n.tr('Bluetooth with computers') });
     const blePcRow = UI.row('Bluetooth with computers', '', [blePcSw]);
     // Bluetooth off altogether while the session is on the same Wi-Fi (blepolicy.js wifiQuiet).
-    const bleWifiSw = UI.switch((v) => api.setNet({ bleWifiOff: v }), { label: 'Turn off Bluetooth on Wi-Fi connections' });
+    const bleWifiSw = UI.switch((v) => api.setNet({ bleWifiOff: v }), { label: DuoDeskL10n.tr('Turn off Bluetooth on Wi-Fi connections') });
     const bleWifiRow = UI.row('Turn off Bluetooth on Wi-Fi connections', '', [bleWifiSw]);
     // Hosting Wi-Fi Direct beside this computer's own Wi-Fi network (wifi.js: a second interface, set up as root once).
-    const keepSw = UI.switch((v) => api.setNet({ keepWifi: v }), { label: 'Keep Wi-Fi while hosting Wi-Fi Direct' });
+    const keepSw = UI.switch((v) => api.setNet({ keepWifi: v }), { label: DuoDeskL10n.tr('Keep Wi-Fi while hosting Wi-Fi Direct') });
     const keepSetup = UI.button('Set up', () => api.wifiSetup(), 'small');
     const keepRow = UI.row('Keep Wi-Fi while hosting Wi-Fi Direct', '', [keepSetup, keepSw]);
     // The same setup also keeps Bluetooth links this computer opens up through a second of silence (wifi.js bleTimeout).
@@ -57,7 +58,7 @@ UI.tab({
 
     const media = UI.mediaControlsRow(); // a phone's media controls on the Phone page (shared/ui-nowplaying.js)
     // Appearance: the phone's wallpaper (settings.phone.wallpaper, was on the Phone page).
-    const wallSw = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: 'Show the phone’s wallpaper' });
+    const wallSw = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: DuoDeskL10n.tr('Show the phone’s wallpaper') });
     const wallRow = UI.row('Show the phone’s wallpaper', 'On its tile and Overview. DuoDesk on the phone reads it once wireless debugging is set up', [wallSw]);
     // Overview: what it shows (settings.ui.overview).
     const parts = [['media', 'Now playing', 'What plays on the phone, with its controls'], ['qs', 'Quick actions', 'Wi-Fi, Bluetooth, torch, Do not disturb and more, with volume and ringer'],

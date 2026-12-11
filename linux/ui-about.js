@@ -7,7 +7,7 @@
 UI.tab({
   id: 'about',
   order: 110,
-  title: 'About',
+  title: DuoDeskL10n.tr('About'),
   color: 'linear-gradient(#64d2ff, #0a84ff)',
   desc: '',
   bottom: true,
@@ -36,7 +36,7 @@ UI.tab({
       el('div', { class: 'about-icon', attrs: { role: 'img', 'aria-label': 'DuoDesk icon' } }),
       nameEl,
       verEl,
-      el('div', { class: 'about-tag', text: 'Use two computers as one desk' }),
+      el('div', { class: 'about-tag', text: DuoDeskL10n.tr('Use two computers as one desk') }),
     ]);
 
     // Updates: new releases of DuoDesk on GitHub.
@@ -46,7 +46,7 @@ UI.tab({
     const updUnskip = UI.button('Don’t skip', () => api.unskipUpdate && api.unskipUpdate(), 'small');
     const updGet = UI.button('Download', () => api.openUpdate(), 'small primary');
     const updRow = UI.row('DuoDesk', '', [updStatus, updNotes, updUnskip, updGet, updCheck]);
-    const updAuto = UI.switch((v) => api.setUpdates({ auto: v }), { label: 'Check for updates automatically' });
+    const updAuto = UI.switch((v) => api.setUpdates({ auto: v }), { label: DuoDeskL10n.tr('Check for updates automatically') });
 
     const pc = facts('This computer', ['Computer name', 'System', 'Kernel', 'Processor', 'Memory', 'Architecture']);
     const build = facts('This app', ['Version', 'Built for', 'Electron', 'Chromium', 'Node.js']);

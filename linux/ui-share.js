@@ -9,7 +9,7 @@ UI.tab({
   id: 'pc-mac',
   group: 'Display',
   order: 11,
-  title: 'Share screen',
+  title: DuoDeskL10n.tr('Share screen'),
   heading: '{me}’s screen on {name}',
   icon: 'display',
   color: 'linear-gradient(#5ac8fa, #0a84ff)',
@@ -20,13 +20,13 @@ UI.tab({
     const { el, api } = UI;
     const set = (partial) => api.setPcScreen(partial);
     const mode = UI.segmented([
-      { value: 'off', label: 'Off' },
-      { value: 'extend', label: 'Extend' },
-      { value: 'mirror', label: 'Mirror' },
+      { value: 'off', label: DuoDeskL10n.tr('Off') },
+      { value: 'extend', label: DuoDeskL10n.tr('Extend') },
+      { value: 'mirror', label: DuoDeskL10n.tr('Mirror') },
     ], (v) => api.setPcScreenMode(v));
     const monitor = UI.select([], (v) => set({ monitor: v }));
     const extendSize = UI.select([
-      { value: 'mac', label: 'Same as the other screen' },
+      { value: 'mac', label: DuoDeskL10n.tr('Same as the other screen') },
       { value: '1920x1080', label: '1920 × 1080' },
       { value: '2560x1440', label: '2560 × 1440' },
       { value: '3840x2160', label: '3840 × 2160' },
@@ -34,7 +34,7 @@ UI.tab({
     const streamSize = UI.select([
       { value: 1080, label: '1080p (1920 × 1080), fastest' },
       { value: 1440, label: '1440p (2560 × 1440), sharper' },
-      { value: 0, label: 'Full size' },
+      { value: 0, label: DuoDeskL10n.tr('Full size') },
     ], (v) => set({ maxHeight: Number(v) }));
     const quality = UI.select([
       { value: 10, label: 'Low, 10 Mbps' },
@@ -43,10 +43,10 @@ UI.tab({
       { value: 50, label: 'Best, 50 Mbps (wired)' },
     ], (v) => set({ mbps: Number(v) }));
     const paceRow = UI.paceRow(); // One Playback setting, synced with the other computer
-    const sound = UI.switch((v) => set({ sound: v }), { label: 'Include sound' });
-    const input = UI.switch((v) => set({ input: v }), { label: 'Receive input' });
+    const sound = UI.switch((v) => set({ sound: v }), { label: DuoDeskL10n.tr('Include sound') });
+    const input = UI.switch((v) => set({ input: v }), { label: DuoDeskL10n.tr('Receive input') });
     const inputRow = UI.row('Receive input', '', [input]); // "Receive input from Mac" / "from PC2"
-    const remote = UI.switch((v) => set({ remote: v }), { label: 'Remote start' });
+    const remote = UI.switch((v) => set({ remote: v }), { label: DuoDeskL10n.tr('Remote start') });
     const remoteRow = UI.row('Let the other computer start and switch this screen', '', [remote]); // screen.ctl
 
     const monitorRow = UI.row('Display', '', [monitor]);

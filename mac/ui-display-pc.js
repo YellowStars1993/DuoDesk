@@ -8,7 +8,7 @@ UI.tab({
   hidden: (s) => UI.isPhone(s), // the Phone page has the phone's screen, sound and apps
   group: 'Display',
   order: 11,
-  title: 'Receive screen',
+  title: DuoDeskL10n.tr('Receive screen'),
   heading: '{name} on {me}',
   icon: 'receive',
   desc: 'See its screen in a window here.',
@@ -20,22 +20,22 @@ UI.tab({
     const { el, api } = UI;
     const STATUS = { off: 'Off', connecting: 'Connecting…', new: 'Connecting…', live: 'Live', disconnected: 'Reconnecting…', failed: 'Waiting for {name}…', stopped: 'Stopped on the other computer', closed: 'Closed' };
 
-    const fullSw = UI.switch((v) => api.setReceive({ fullScreen: v }), { label: 'Open full screen' });
-    const inputSw = UI.switch((v) => api.setReceive({ input: v }), { label: 'Control it' });
+    const fullSw = UI.switch((v) => api.setReceive({ fullScreen: v }), { label: DuoDeskL10n.tr('Open full screen') });
+    const inputSw = UI.switch((v) => api.setReceive({ input: v }), { label: DuoDeskL10n.tr('Control it') });
     const ctlRow = UI.row('Control {name} from its window', '', [inputSw]);
     const showBtn = UI.button('Open', () => api.showPcView(), 'primary');
     const winRow = UI.row('Screen window', '', [showBtn]);
     // Run the other computer's sharing from here (screen.ctl), when it allows that.
     // One control, the same three choices as on the PC itself, kept in step (screen.state).
     const rMode = UI.segmented([
-      { value: 'off', label: 'Off' },
-      { value: 'mirror', label: 'Mirror' },
-      { value: 'extend', label: 'Extend' },
+      { value: 'off', label: DuoDeskL10n.tr('Off') },
+      { value: 'mirror', label: DuoDeskL10n.tr('Mirror') },
+      { value: 'extend', label: DuoDeskL10n.tr('Extend') },
     ], (v) => api.remoteScreen(v === 'off' ? { share: false } : { share: true, mode: v }));
     const rRow = UI.row('{name} shares', '', [rMode]);
     rRow.label.dataset.peer = '{name} shares';
     const paceRow = UI.paceRow();
-    const fgSw = UI.switch((v) => api.setReceive({ framegen: v }), { label: 'Frame generation' });
+    const fgSw = UI.switch((v) => api.setReceive({ framegen: v }), { label: DuoDeskL10n.tr('Frame generation') });
     const fgRow = UI.row('Frame generation', 'Fills in late or dropped frames, and adds in-between frames when this screen is faster than the stream', [fgSw]);
 
     const live = {

@@ -6,7 +6,7 @@ UI.tab({
   id: 'files',
   group: 'Share',
   order: 50,
-  title: 'File Sharing',
+  title: DuoDeskL10n.tr('File Sharing'),
   icon: 'globe',
   desc: 'Drag files between your computers, or share a folder.',
   color: 'linear-gradient(#64d2ff, #0a84ff)',
@@ -16,25 +16,25 @@ UI.tab({
     const tilde = (p) => String(p || '').replace(/^\/Users\/[^/]+/, '~');
 
     // Mac -> PC
-        const shareSw = UI.switch((v) => api.setShareMac(v), { label: 'Share a folder' });
+        const shareSw = UI.switch((v) => api.setShareMac(v), { label: DuoDeskL10n.tr('Share a folder') });
     const chooseBtn = UI.button('Choose…', () => api.chooseShareFolder(), 'small');
     const shareRow = UI.row('Share a folder with {name}', '', [chooseBtn, shareSw]);
     // PC -> Mac
-    const acceptSw = UI.switch((v) => api.setFiles({ acceptDrops: v }), { label: 'Accept files' });
+    const acceptSw = UI.switch((v) => api.setFiles({ acceptDrops: v }), { label: DuoDeskL10n.tr('Accept files') });
     const acceptRow = UI.row('Accept files from {name}', '', [acceptSw]);
-    const pcSw = UI.switch((v) => api.setSmb({ connectPc: v }), { label: 'Connect the shared folder' });
+    const pcSw = UI.switch((v) => api.setSmb({ connectPc: v }), { label: DuoDeskL10n.tr('Connect the shared folder') });
     const openBtn = UI.button('Open', () => api.openPcShare(), 'small');
     const pcRow = UI.row('Open {name}’s shared folder', '', [openBtn, pcSw]);
     // shared
-    const dragSw = UI.switch((v) => api.setFiles({ dragEdge: v }), { label: 'Drag files across the screen edge' });
+    const dragSw = UI.switch((v) => api.setFiles({ dragEdge: v }), { label: DuoDeskL10n.tr('Drag files across the screen edge') });
     const dragRow = UI.row('Drag files between computers', 'Drag through the screen edge and drop anywhere', [dragSw]);
-    const reveal = UI.switch((v) => api.setFiles({ reveal: v }), { label: 'Show in Finder' });
+    const reveal = UI.switch((v) => api.setFiles({ reveal: v }), { label: DuoDeskL10n.tr('Show in Finder') });
     const folderRow = UI.row('Save to', '', [UI.button('Choose…', () => api.pickDropFolder(), 'small'), UI.button('Downloads', () => api.resetDropFolder(), 'small')]);
     const progress = el('div');
     const list = el('div', { class: 'history' });
 
     // Send files: drop zone + Choose…
-    const zoneText = el('div', { class: 'big', text: 'Drop files or folders here' });
+    const zoneText = el('div', { class: 'big', text: DuoDeskL10n.tr('Drop files or folders here') });
     const zone = el('div', { class: 'dropzone' }, [el('div', {}, [zoneText, el('div', { class: 'hint', text: 'They go to the other computer’s Downloads' })])]);
     const sendBtn = UI.button('Choose…', () => api.chooseSendFiles(), 'small');
     const sendRow = UI.row('Send files', '', [sendBtn]);
@@ -55,7 +55,7 @@ UI.tab({
     window.addEventListener('drop', (e) => e.preventDefault());
 
     // Copy and paste files with shortcuts
-    const keysSw = UI.switch((v) => api.setFiles({ shortcuts: v }), { label: 'Copy and paste files with shortcuts' });
+    const keysSw = UI.switch((v) => api.setFiles({ shortcuts: v }), { label: DuoDeskL10n.tr('Copy and paste files with shortcuts') });
     const copyRec = UI.keyRecorder((v) => api.setFiles({ copyKeys: v }));
     const pasteRec = UI.keyRecorder((v) => api.setFiles({ pasteKeys: v }));
     const keysRow = UI.row('Copy and paste files', '', [keysSw]);

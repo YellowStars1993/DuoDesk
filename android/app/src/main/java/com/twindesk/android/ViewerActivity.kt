@@ -60,7 +60,7 @@ class ViewerActivity : ComponentActivity() {
             if (ev == "playing" && data != null) core.screen.playing(data.optInt("w"), data.optInt("h"))
         }
         host = h
-        setContent { Theme { Viewer(core, h) { finish() } } }
+        setContent { LocaleProvider { Theme { Viewer(core, h) { finish() } } } }
     }
 
     override fun onStart() {
@@ -131,10 +131,10 @@ private fun Viewer(core: Core, host: WebHost, close: () -> Unit) {
                         if (on) FilledTonalButton(onClick = { bar = true }) { Text(label) }
                         else TextButton(onClick = { s.pick(mode); bar = true }) { Text(label, color = ink) }
                     }
-                    if (s.sharing) TextButton(onClick = { s.control(share = false) }) { Text("Stop", color = ink) }
+                    if (s.sharing) TextButton(onClick = { s.control(share = false) }) { Text(l10n("Stop"), color = ink) }
                 }
                 TextButton(onClick = { keyboard = !keyboard; s.keyboard(keyboard); bar = true }) { Text(if (keyboard) "Hide keyboard" else "Keyboard", color = ink) }
-                TextButton(onClick = { s.end(); close() }) { Text("Close", color = ink) }
+                TextButton(onClick = { s.end(); close() }) { Text(l10n("Close"), color = ink) }
             }
         }
     }

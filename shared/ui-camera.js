@@ -58,7 +58,7 @@
     id: 'camera',
     group: 'More',
     order: 75,
-    title: 'Camera',
+    title: DuoDeskL10n.tr('Camera'),
     icon: 'camera',
     color: 'linear-gradient(#bf5af2, #8944ab)',
     desc: 'The other device’s camera here, and as a camera other apps can pick.',
@@ -77,7 +77,7 @@
       Object.assign(img.style, { width: '100%', height: '100%', objectFit: 'contain', display: 'block' });
       const said = el('div');
       Object.assign(said.style, { position: 'absolute', inset: '0', display: 'grid', placeItems: 'center', textAlign: 'center', padding: '0 24px', color: '#a1a1a6' });
-      const box = el('div', { title: 'Open it in a window' }, [img, said]);
+      const box = el('div', { title: DuoDeskL10n.tr('Open it in a window') }, [img, said]);
       Object.assign(box.style, { position: 'relative', aspectRatio: '16 / 9', background: '#000', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer', margin: '12px' });
       box.onclick = () => cur && running(cur) && start(true, true);
       let url = '';
@@ -90,7 +90,7 @@
         });
       }
 
-      const facingSeg = UI.segmented([{ value: 'back', label: 'Back' }, { value: 'front', label: 'Front' }], (v) => {
+      const facingSeg = UI.segmented([{ value: 'back', label: DuoDeskL10n.tr('Back') }, { value: 'front', label: 'Front' }], (v) => {
         facing = v;
         facingSeg.set(v);
         if (cur && running(cur)) api.phoneCamera(true, { facing: v }); // switches in the same window
@@ -99,13 +99,13 @@
       const rotate = UI.button('Rotate', () => cam({ do: 'rotate' }));
       rotate.title = 'A quarter turn clockwise: here, in its window and in the virtual camera';
       const windowBtn = UI.button('Window', () => start(true, true));
-      windowBtn.title = 'Open it in a window';
+      windowBtn.title = DuoDeskL10n.tr('Open it in a window');
       const startBtn = UI.button('Start', () => cur && start(!running(cur)));
       const controls = UI.row('{name}’s camera', '', [startBtn, facingSeg, rotate, windowBtn]);
       const picCard = UI.card('', [box, controls]);
 
       // Virtual camera: the picture also goes to a camera other apps can pick.
-      const virtual = UI.switch((v) => cam({ do: 'virtual', on: v }), { label: 'Virtual camera' });
+      const virtual = UI.switch((v) => cam({ do: 'virtual', on: v }), { label: DuoDeskL10n.tr('Virtual camera') });
       const vRemove = UI.button('Remove', () => cam({ do: 'vcamRemove' }));
       const vRow = UI.row('Virtual camera', '', [vRemove, virtual]);
       // Which camera it feeds, where there's a choice (the Mac: DuoDesk Camera or OBS Virtual Camera).
@@ -114,9 +114,9 @@
       const vCard = UI.card('Virtual camera', [vTargetRow, vRow]);
 
       // This computer's camera there.
-      const share = UI.switch((v) => cam({ do: 'share', on: v }), { label: 'Share this camera' });
+      const share = UI.switch((v) => cam({ do: 'share', on: v }), { label: DuoDeskL10n.tr('Share this camera') });
       const shareRow = UI.row('Let {name} see this camera', '', [share]);
-      const device = UI.select([{ value: '', label: 'The default camera' }], (v) => cam({ do: 'device', id: v }));
+      const device = UI.select([{ value: '', label: DuoDeskL10n.tr('The default camera') }], (v) => cam({ do: 'device', id: v }));
       const deviceRow = UI.row('Camera', 'Which of {me}’s cameras it shows', [device]);
       const stop = UI.button('Stop', () => cam({ do: 'stop' }), 'danger');
       const liveRow = UI.row('{name} is viewing it now', 'The camera is on while it’s running there', [stop]);
@@ -193,7 +193,7 @@
           share.set(!!c.share);
           shareRow.label.textContent = mesh ? 'Let your other devices see this camera' : UI.fill('Let {name} see this camera');
           shareRow.setHint(c.shareError || (c.share ? (mesh ? 'Your other computers can run it there. A popup says so here when one does' : '{name} can run it there. A popup says so here when it does') : 'Off: nobody sees it'));
-          device.options([{ value: '', label: 'The default camera' }, ...(c.devices || []).map((d) => ({ value: d.id, label: d.label }))]);
+          device.options([{ value: '', label: DuoDeskL10n.tr('The default camera') }, ...(c.devices || []).map((d) => ({ value: d.id, label: d.label }))]);
           device.set(c.device || '');
           deviceRow.hidden = !c.share;
           liveRow.hidden = !c.sending;

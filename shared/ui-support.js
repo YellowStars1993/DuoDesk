@@ -49,8 +49,8 @@
   UI.tab({
     id: 'tip',
     order: 112,
-    title: 'Tip',
-    heading: 'Leave a tip',
+    title: DuoDeskL10n.tr('Tip'),
+    heading: DuoDeskL10n.tr('Leave a tip'),
     desc: 'DuoDesk is free and open source. A tip keeps it that way.',
     icon: 'tip',
     color: 'linear-gradient(#ff9ec0, #c77dff)',
@@ -76,7 +76,7 @@
       const freq = UI.segmented([{ value: false, label: 'One time' }, { value: true, label: 'Monthly' }], (v) => { monthly = v; freq.set(v); sync(); });
       freq.el.classList.add('sp-freq');
       freq.set(false);
-      const nameIn = el('input', { type: 'text', class: 'sp-input', maxLength: 60, placeholder: 'Anonymous', attrs: { autocomplete: 'off' } });
+      const nameIn = el('input', { type: 'text', class: 'sp-input', maxLength: 60, placeholder: DuoDeskL10n.tr('Anonymous'), attrs: { autocomplete: 'off' } });
       const noteIn = el('textarea', { class: 'sp-input sp-note', maxLength: 280, rows: 2, placeholder: 'Say something nice (optional)' });
       const noteCount = el('span', { class: 'sp-count', text: '0 / 280' });
       const cta = UI.button('Leave a tip', () => go(), 'primary sp-cta');
@@ -217,15 +217,15 @@
   // Feedback
   // ===================================================================================================
   const KINDS = [
-    { value: 'bug', label: 'Bug', hint: 'What happened, and what did you expect? Steps to make it happen again help a lot.' },
-    { value: 'idea', label: 'Idea', hint: 'What would make DuoDesk better for you?' },
+    { value: 'bug', label: DuoDeskL10n.tr('Bug'), hint: 'What happened, and what did you expect? Steps to make it happen again help a lot.' },
+    { value: 'idea', label: DuoDeskL10n.tr('Idea'), hint: 'What would make DuoDesk better for you?' },
     { value: 'love', label: 'Love it', hint: 'What do you like? (You can leave it empty.)' },
   ];
   UI.tab({
     id: 'feedback',
     order: 114,
-    title: 'Feedback',
-    heading: 'Send feedback',
+    title: DuoDeskL10n.tr('Feedback'),
+    heading: DuoDeskL10n.tr('Send feedback'),
     desc: 'A bug, an idea, or just a hello. It goes straight to the people who make DuoDesk.',
     icon: 'feedback',
     color: 'linear-gradient(#8fd3ff, #6f8cff)',
@@ -242,7 +242,7 @@
       const msg = el('textarea', { class: 'sp-input sp-msg', maxLength: 5000, rows: 7, attrs: { 'aria-label': 'Your message' } });
       const msgCount = el('span', { class: 'sp-count', text: '0 / 5000' });
       const email = el('input', { type: 'email', class: 'sp-input sp-email', maxLength: 200, placeholder: 'you@example.com', attrs: { autocomplete: 'email', 'aria-label': 'Reply email (optional)' } });
-      const infoSw = UI.switch((v) => { sync(); preview(); }, { label: 'Include version and system info' });
+      const infoSw = UI.switch((v) => { sync(); preview(); }, { label: DuoDeskL10n.tr('Include version and system info') });
       infoSw.set(true);
       const shown = el('pre', { class: 'sp-preview selectable', attrs: { 'aria-label': 'What will be sent' } });
       const send = UI.button('Send email', () => submit('mail'), 'primary');

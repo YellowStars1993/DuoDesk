@@ -5,7 +5,7 @@
 UI.tab({
   id: 'general',
   order: 100,
-  title: 'General',
+  title: DuoDeskL10n.tr('General'),
   desc: '',
   color: 'linear-gradient(#aeaeb2, #636366)',
   bottom: true,
@@ -15,16 +15,17 @@ UI.tab({
     return '';
   },
   build(body) {
+    DuoDeskL10n.addCard(body, UI);
     const { el, api } = UI;
     const PERMS = [
-      { kind: 'screen', label: 'Screen Recording', note: 'To share your screen' },
-      { kind: 'accessibility', label: 'Accessibility', note: 'So the other computer can control this one' },
-      { kind: 'inputMonitoring', label: 'Input Monitoring', note: 'To use this keyboard on the other computer' },
+      { kind: 'screen', label: DuoDeskL10n.tr('Screen Recording'), note: 'To share your screen' },
+      { kind: 'accessibility', label: DuoDeskL10n.tr('Accessibility'), note: 'So the other computer can control this one' },
+      { kind: 'inputMonitoring', label: DuoDeskL10n.tr('Input Monitoring'), note: 'To use this keyboard on the other computer' },
       // Every other permission a feature uses, in one place (each is asked for when the feature is used).
-      { kind: 'localNetwork', label: 'Local Network', note: 'To find your other computers and phones', state: (s) => (s.discovery ? s.discovery.localNetwork !== false : null) },
-      { kind: 'bluetooth', label: 'Bluetooth', note: 'For a phone or computer that isn’t on this network', state: (s) => (s.net && s.net.radio ? s.net.radio !== 'denied' && s.net.radio !== 'unauthorized' : null) },
-      { kind: 'location', label: 'Location', note: 'To join a phone’s or PC’s Wi-Fi Direct (macOS shows Wi-Fi networks only with it)', state: () => null },
-      { kind: 'fullDisk', label: 'Full Disk Access', note: 'Optional: to share any folder with the other computer', state: () => null },
+      { kind: 'localNetwork', label: DuoDeskL10n.tr('Local Network'), note: 'To find your other computers and phones', state: (s) => (s.discovery ? s.discovery.localNetwork !== false : null) },
+      { kind: 'bluetooth', label: DuoDeskL10n.tr('Bluetooth'), note: 'For a phone or computer that isn’t on this network', state: (s) => (s.net && s.net.radio ? s.net.radio !== 'denied' && s.net.radio !== 'unauthorized' : null) },
+      { kind: 'location', label: DuoDeskL10n.tr('Location'), note: 'To join a phone’s or PC’s Wi-Fi Direct (macOS shows Wi-Fi networks only with it)', state: () => null },
+      { kind: 'fullDisk', label: DuoDeskL10n.tr('Full Disk Access'), note: 'Optional: to share any folder with the other computer', state: () => null },
     ];
     const perms = PERMS.map((p) => {
       const pill = el('span', { class: 'pill' });
@@ -36,26 +37,26 @@ UI.tab({
     helperRow.querySelector('.controls').append(helperVal);
     const deviceName = el('span', { class: 'value' });
     const deviceRow = UI.row('Computer name', 'How other computers see this one', [deviceName]);
-    const loginSw = UI.switch((v) => api.setApp({ openAtLogin: v }), { label: 'Open at login' });
-    const awakeSw = UI.switch((v) => api.setApp({ keepAwake: v }), { label: 'Keep the display awake' });
-    const hudSw = UI.switch((v) => api.setApp({ hud: v }), { label: 'Show a popup when switching' });
+    const loginSw = UI.switch((v) => api.setApp({ openAtLogin: v }), { label: DuoDeskL10n.tr('Open at login') });
+    const awakeSw = UI.switch((v) => api.setApp({ keepAwake: v }), { label: DuoDeskL10n.tr('Keep the display awake') });
+    const hudSw = UI.switch((v) => api.setApp({ hud: v }), { label: DuoDeskL10n.tr('Show a popup when switching') });
     // Wake this Mac from the other computer; the Share menu entry.
-    const wakeSw = UI.switch((v) => api.setWakeOnLan(v), { label: 'Wake from the network' });
+    const wakeSw = UI.switch((v) => api.setWakeOnLan(v), { label: DuoDeskL10n.tr('Wake from the network') });
     const wakeRow = UI.row('Let {name} wake {me}', '', [wakeSw]);
     // Bluetooth when not on the same network: with phones (on unless switched off), with computers (off unless switched on).
-    const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: 'Bluetooth with phones' });
+    const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: DuoDeskL10n.tr('Bluetooth with phones') });
     const bleRow = UI.row('Bluetooth with phones', '', [bleSw]);
-    const blePcSw = UI.switch((v) => api.setNet({ blePc: v }), { label: 'Bluetooth with computers' });
+    const blePcSw = UI.switch((v) => api.setNet({ blePc: v }), { label: DuoDeskL10n.tr('Bluetooth with computers') });
     const blePcRow = UI.row('Bluetooth with computers', '', [blePcSw]);
     // Bluetooth off altogether while the session is on the same Wi-Fi (blepolicy.js wifiQuiet).
-    const bleWifiSw = UI.switch((v) => api.setNet({ bleWifiOff: v }), { label: 'Turn off Bluetooth on Wi-Fi connections' });
+    const bleWifiSw = UI.switch((v) => api.setNet({ bleWifiOff: v }), { label: DuoDeskL10n.tr('Turn off Bluetooth on Wi-Fi connections') });
     const bleWifiRow = UI.row('Turn off Bluetooth on Wi-Fi connections', '', [bleWifiSw]);
     const shareRow = UI.row('DuoDesk in the Share menu', 'Share › DuoDesk sends files to the other computer',
       [UI.button('Extensions…', () => api.openSettings('extensions'), 'small')]);
 
     const media = UI.mediaControlsRow(); // a phone's media controls on the Phone page (shared/ui-nowplaying.js)
     // Appearance: the phone's wallpaper (settings.phone.wallpaper, was on the Phone page).
-    const wallSw = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: 'Show the phone’s wallpaper' });
+    const wallSw = UI.switch((v) => api.setPhone({ wallpaper: v }), { label: DuoDeskL10n.tr('Show the phone’s wallpaper') });
     const wallRow = UI.row('Show the phone’s wallpaper', 'On its tile and Overview. DuoDesk on the phone reads it once wireless debugging is set up', [wallSw]);
     // Overview: what it shows (settings.ui.overview).
     const parts = [['media', 'Now playing', 'What plays on the phone, with its controls'], ['qs', 'Quick actions', 'Wi-Fi, Bluetooth, torch, Do not disturb and more, with volume and ringer'],

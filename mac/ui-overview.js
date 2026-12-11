@@ -8,8 +8,8 @@
 UI.tab({
   id: 'connection',
   order: 1,
-  title: 'Connection',
-  heading: 'Connection',
+  title: DuoDeskL10n.tr('Connection'),
+  heading: DuoDeskL10n.tr('Connection'),
   icon: 'link',
   group: 'Device',
   desc: '',
@@ -33,14 +33,14 @@ UI.tab({
     discRow.querySelector('.controls').append(discFix);
     const foundList = el('div');
     // General's two Bluetooth switches, here too: who can turn up through Bluetooth.
-    const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: 'Bluetooth with phones' });
-    const blePcSw = UI.switch((v) => api.setNet({ blePc: v }), { label: 'Bluetooth with computers' });
+    const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: DuoDeskL10n.tr('Bluetooth with phones') });
+    const blePcSw = UI.switch((v) => api.setNet({ blePc: v }), { label: DuoDeskL10n.tr('Bluetooth with computers') });
     const bleRows = [UI.row('Bluetooth with phones', '', [bleSw]), UI.row('Bluetooth with computers', '', [blePcSw])];
     const refresh = UI.button('Refresh', () => { // the list empties and fills again with whoever answers
       api.refreshDiscovery();
       refresh.disabled = true;
       refresh.textContent = 'Looking…';
-      setTimeout(() => { refresh.disabled = false; refresh.textContent = 'Refresh'; }, 1500);
+      setTimeout(() => { refresh.disabled = false; refresh.textContent = DuoDeskL10n.tr('Refresh'); }, 1500);
     }, 'small');
 
     // ---- hero ----
@@ -129,7 +129,7 @@ UI.tab({
       }
       if (h) { // it pairs with this Mac
         if (mine) mine.seen = true;
-        if (!h.code) return { busy: true, text: 'Connecting…' };
+        if (!h.code) return { busy: true, text: DuoDeskL10n.tr('Connecting…') };
         if (!h.allowed) return { code: h.code, allow: true };
         return { wait: true, text: `Waiting for “Codes match” on ${dev.name}…` };
       }
@@ -138,7 +138,7 @@ UI.tab({
         if (g.phase === 'failed') return { fail: true, text: g.error };
         if (g.phase === 'code') return { code: g.code };
         if (g.phase === 'waiting') return { wait: true, text: `Waiting for ${dev.name} to allow…` };
-        return { busy: true, text: 'Connecting…' };
+        return { busy: true, text: DuoDeskL10n.tr('Connecting…') };
       }
       if (!mine) return null;
       if (mine.seen) { // its pairing ended without connecting (Cancel, Deny)
@@ -199,7 +199,7 @@ UI.tab({
             : st.code ? `Check the code: ${st.code.slice(0, 3)} ${st.code.slice(3)} (the same on ${dev.name}?)` : st.text;
           const r = UI.row(dev.name, hint, [
             going || (st && (st.busy || st.wait)) ? el('span', { class: 'spin', attrs: { 'aria-hidden': 'true' } }) : null,
-            st && st.ok ? el('span', { class: 'pill good', text: st.text }) : online ? el('span', { class: 'pill good', text: 'Connected' }) : known && !st ? el('span', { class: 'pill muted', text: 'Paired' }) : null,
+            st && st.ok ? el('span', { class: 'pill good', text: st.text }) : online ? el('span', { class: 'pill good', text: DuoDeskL10n.tr('Connected') }) : known && !st ? el('span', { class: 'pill muted', text: DuoDeskL10n.tr('Paired') }) : null,
             match, btn]);
           if (st && st.fail) r.hint.classList.add('bad');
           if (st && st.code) r.hint.classList.add('code-hint');
@@ -257,7 +257,7 @@ UI.tab({
         ? all.map((x) => {
           const online = c && c.id === x.id;
           const r = UI.row(x.name, online ? 'Connected' : `Last seen ${UI.ago(x.lastSeen)}`,
-            [online ? el('span', { class: 'pill good', text: 'Online' }) : null,
+            [online ? el('span', { class: 'pill good', text: DuoDeskL10n.tr('Online') }) : null,
               // Wake it over the network (it told us how while connected).
               !online && wk[x.id] ? UI.button(s.wake.last && s.wake.last.id === x.id && Date.now() - s.wake.last.at < 20000 ? 'Waking…' : 'Wake', () => api.wakePeer(x.id), 'small') : null,
               // Switch to it (nearby): whatever the session is now, it ends.

@@ -12,7 +12,7 @@ UI.tab({
   id: 'remote',
   group: 'Input',
   order: 28,
-  title: 'Remote',
+  title: DuoDeskL10n.tr('Remote'),
   icon: 'remote',
   color: 'linear-gradient(#bf5af2, #8944ab)',
   desc: 'Use the phone as this computer’s touchpad, keyboard or gamepad.',
@@ -28,7 +28,7 @@ UI.tab({
     const how = UI.row('On {name}', 'Open DuoDesk › Remote there, then Touchpad and keyboard or Gamepad. Its speed, tap to click and the gamepad’s keys are set there');
     const card = UI.card('{name} as a remote', [status, how]);
     const note = UI.note('warn', '');
-    const padSwitch = UI.switch((v) => UI.api.setRemote({ pad: v }), { label: 'Real gamepad' });
+    const padSwitch = UI.switch((v) => UI.api.setRemote({ pad: v }), { label: DuoDeskL10n.tr('Real gamepad') });
     const padRow = UI.row('Real gamepad', '', [padSwitch]);
     const padNote = UI.note('info', '');
     const padCard = UI.card('Gamepad', [padRow, padNote]);

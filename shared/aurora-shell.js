@@ -444,15 +444,15 @@
     if (cards.length < 2) { // nothing paired yet: the way to add one
       const acts = [];
       if (canQr()) {
-        const qr = h('button', 'btn small primary', null, { text: 'Pair a phone', type: 'button' });
+        const qr = h('button', 'btn small primary', null, { text: DuoDeskL10n.tr('Pair a phone'), type: 'button' });
         qr.onclick = () => run('Pair a phone with a QR code');
         acts.push(qr);
       }
-      const find = h('button', 'btn small' + (acts.length ? '' : ' primary'), null, { text: 'Find nearby', type: 'button' });
+      const find = h('button', 'btn small' + (acts.length ? '' : ' primary'), null, { text: DuoDeskL10n.tr('Find nearby'), type: 'button' });
       find.onclick = () => run('Refresh nearby devices');
       acts.push(find);
       els.push(h('div', 'au-dev au-add', [
-        h('div', 'au-h', [h('span', 'au-ic', [icon('plus')]), h('div', 'au-n', [h('b', null, null, { text: 'Add a device' }), h('small', null, null, { text: 'Another computer or a phone' })])]),
+        h('div', 'au-h', [h('span', 'au-ic', [icon('plus')]), h('div', 'au-n', [h('b', null, null, { text: DuoDeskL10n.tr('Add a device') }), h('small', null, null, { text: DuoDeskL10n.tr('Another computer or a phone') })])]),
         h('div', 'au-acts', acts),
       ]));
     }
@@ -584,17 +584,17 @@
   // Command bar
   // ======================================================================
   const inp = h('input', 'au-inp', null, { type: 'text', placeholder: 'Ask DuoDesk anything…', spellcheck: false, autocomplete: 'off', attrs: { 'aria-label': 'Ask DuoDesk', enterkeyhint: 'send' } });
-  const attach = h('button', 'au-cb', [icon('plus')], { type: 'button', title: 'Send files…', attrs: { 'aria-label': 'Send files' } });
-  const agentName = h('span', null, null, { text: 'All devices' });
-  const agent = h('button', 'au-agent', [agentName, icon('chev')], { type: 'button', title: 'Which device', attrs: { 'aria-haspopup': 'menu' } });
-  const send = h('button', 'au-cb send', [icon('up')], { type: 'button', title: 'Send (Enter)', attrs: { 'aria-label': 'Send' } });
+  const attach = h('button', 'au-cb', [icon('plus')], { type: 'button', title: DuoDeskL10n.tr('Send files…'), attrs: { 'aria-label': 'Send files' } });
+  const agentName = h('span', null, null, { text: DuoDeskL10n.tr('All devices') });
+  const agent = h('button', 'au-agent', [agentName, icon('chev')], { type: 'button', title: DuoDeskL10n.tr('Which device'), attrs: { 'aria-haspopup': 'menu' } });
+  const send = h('button', 'au-cb send', [icon('up')], { type: 'button', title: DuoDeskL10n.tr('Send (Enter)'), attrs: { 'aria-label': 'Send' } });
   const idle = h('div', 'au-layer au-idle', [inp, h('div', 'au-row', [attach, h('span', 'au-sp'), agent, send])]);
   const tx = h('div', 'au-tx', null, { attrs: { 'aria-live': 'polite' } });
   const res = h('div', 'au-res', null, { attrs: { role: 'list', 'aria-live': 'polite' } });
-  const agent2Name = h('span', null, null, { text: 'All devices' });
-  const agent2 = h('button', 'au-agent', [agent2Name, icon('chev')], { type: 'button', title: 'Which device', attrs: { 'aria-haspopup': 'menu' } });
+  const agent2Name = h('span', null, null, { text: DuoDeskL10n.tr('All devices') });
+  const agent2 = h('button', 'au-agent', [agent2Name, icon('chev')], { type: 'button', title: DuoDeskL10n.tr('Which device'), attrs: { 'aria-haspopup': 'menu' } });
   const again = h('button', 'au-cb', [icon('plus')], { type: 'button', title: 'Ask something else (' + MOD + '+K)', attrs: { 'aria-label': 'Ask something else' } });
-  const close = h('button', 'au-cb', [icon('x')], { type: 'button', title: 'Close (Esc)', attrs: { 'aria-label': 'Close' } });
+  const close = h('button', 'au-cb', [icon('x')], { type: 'button', title: DuoDeskL10n.tr('Close (Esc)'), attrs: { 'aria-label': 'Close' } });
   const exp = h('div', 'au-layer au-exp off', [tx, res, h('div', 'au-row', [agent2, h('span', 'au-sp'), again, close])]);
   const cmd = h('div', 'au-cmd', [h('div', 'au-aur', [h('i'), h('i')], { attrs: { 'aria-hidden': 'true' } }), idle, exp]);
   const sugs = h('div', 'au-sugs');
@@ -974,7 +974,7 @@
   }
   function stepRefresh() {
     return {
-      label: 'Looking for devices nearby',
+      label: DuoDeskL10n.tr('Looking for devices nearby'),
       run: async () => {
         UI.go('connection');
         const f = api.refreshFound || api.refreshDiscovery;
@@ -986,7 +986,7 @@
   }
   function stepPairPhone() {
     return {
-      label: 'Showing the pairing QR code',
+      label: DuoDeskL10n.tr('Showing the pairing QR code'),
       run: async () => {
         if (!canQr()) { UI.go('connection'); return { info: 'Pair phones from Connection › Nearby' }; }
         UI.go('connection');
@@ -1002,7 +1002,7 @@
   }
   function stepDisconnect(s) {
     return {
-      label: 'Disconnecting',
+      label: DuoDeskL10n.tr('Disconnecting'),
       run: () => {
         if (!linkedOf(UI.state || s)) return { info: 'Nothing is connected' };
         if (isPhoneSession(s) || (s.phone && s.phone.connected && !(s.link && s.link.state === 'connected'))) call(s.phone && s.phone.connected ? 'disconnectPhone' : 'disconnect');
@@ -1023,7 +1023,7 @@
     };
   }
   function stepConnectDevice(d, s) {
-    if (!d) return { label: 'Reconnecting', run: () => { if (typeof api.connectAgain === 'function') { api.connectAgain(); return { ok: 'Reconnecting to the paired computer' }; } UI.go('connection'); return { info: 'Pick a device on Connection' }; } };
+    if (!d) return { label: DuoDeskL10n.tr('Reconnecting'), run: () => { if (typeof api.connectAgain === 'function') { api.connectAgain(); return { ok: 'Reconnecting to the paired computer' }; } UI.go('connection'); return { info: 'Pick a device on Connection' }; } };
     return {
       label: 'Connecting to ' + d.name,
       run: () => {

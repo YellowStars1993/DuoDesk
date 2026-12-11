@@ -7,7 +7,7 @@
 UI.tab({
   id: 'cursor',
   order: 20,
-  title: 'Mouse',
+  title: DuoDeskL10n.tr('Mouse'),
   color: 'linear-gradient(#ffb340, #ff9500)',
   desc: 'Move the pointer off the edge of the screen to go to the other computer.',
   // One switch: cursor sharing, the same one the hotkey's double-tap and the other
@@ -22,14 +22,14 @@ UI.tab({
     const MAC_SIDE = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
 
     const speed = UI.slider({ min: 0.25, max: 3, step: 0.05, format: (v) => v.toFixed(2) + '×' }, (v) => set({ speed: v }));
-    const reverse = UI.switch((v) => set({ reverseScroll: v }), { label: 'Reverse scrolling' });
-    const gestures = UI.switch((v) => set({ gestures: v }), { label: 'Trackpad gestures' });
+    const reverse = UI.switch((v) => set({ reverseScroll: v }), { label: DuoDeskL10n.tr('Reverse scrolling') });
+    const gestures = UI.switch((v) => set({ gestures: v }), { label: DuoDeskL10n.tr('Trackpad gestures') });
     const gestureRow = UI.row('Trackpad gestures', 'Pinch to zoom, swipe between desktops, Task View / Mission Control, back and forward — done the native way on {name}. The same on both', [gestures]);
-    const ble = UI.switch((v) => set({ ble: v }), { label: 'Over Bluetooth' });
+    const ble = UI.switch((v) => set({ ble: v }), { label: DuoDeskL10n.tr('Over Bluetooth') });
     const bleRow = UI.row('Over Bluetooth', 'When {name} isn’t on this network and you’re connected through Bluetooth (slower). Off: nothing crosses until you’re on Wi-Fi again. The same on both', [ble]);
     const resistance = UI.slider({ min: 0, max: 400, step: 10, format: (v) => (v ? v + ' px' : 'None') }, (v) => set({ resistancePx: v }));
     // A phone as the peer: how the pointer and keys reach it (settings.phone.input, the phone's own toggle too).
-    const via = UI.segmented([{ value: 'adb', label: 'ADB' }, { value: 'phone', label: 'Accessibility' }], (v) => api.setPhone({ input: v, inputPicked: true }));
+    const via = UI.segmented([{ value: 'adb', label: 'ADB' }, { value: 'phone', label: DuoDeskL10n.tr('Accessibility') }], (v) => api.setPhone({ input: v, inputPicked: true }));
     // With a phone: its own card on top, with the way to its wireless debugging (Connection).
     const adbBtn = UI.button('Wireless Debugging', () => UI.go('connection'), 'small');
     const viaRow = UI.row('Control the phone with', '', [via.el, adbBtn]);

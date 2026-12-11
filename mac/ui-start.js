@@ -218,7 +218,7 @@
       $('pair-title').replaceChildren('Press Pair on ', el('strong', { text: inv.name }));
       $('pair-code').hidden = $('pair-code-label').hidden = true;
       $('pair-allow').hidden = true;
-      $('pair-deny').textContent = 'Cancel';
+      $('pair-deny').textContent = DuoDeskL10n.tr('Cancel');
       $('pair-hint').textContent = `DuoDesk on ${inv.name} asks to pair with this Mac. Press Pair there, then compare the codes.`;
       return;
     }
@@ -227,8 +227,8 @@
     $('pair-code').hidden = $('pair-code-label').hidden = !!(p && p.wired); // on the USB cable: nothing to compare
     if (p) {
       $('pair-title').replaceChildren(el('strong', { text: p.name }), ' wants to pair');
-      $('pair-allow').textContent = 'Allow';
-      $('pair-deny').textContent = 'Deny';
+      $('pair-allow').textContent = DuoDeskL10n.tr('Allow');
+      $('pair-deny').textContent = DuoDeskL10n.tr('Deny');
       $('pair-allow').hidden = false;
       $('pair-allow').disabled = !p.code || p.allowed;
       const other = p.name;
@@ -241,7 +241,7 @@
       return;
     }
     $('pair-title').replaceChildren('Pairing with ', el('strong', { text: g.name }));
-    $('pair-allow').textContent = 'Codes match';
+    $('pair-allow').textContent = DuoDeskL10n.tr('Codes match');
     $('pair-deny').textContent = g.phase === 'failed' ? 'OK' : 'Cancel';
     $('pair-allow').hidden = g.phase === 'failed';
     $('pair-allow').disabled = g.phase !== 'code';

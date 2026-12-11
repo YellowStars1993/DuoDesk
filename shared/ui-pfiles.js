@@ -12,7 +12,7 @@ UI.tab({
   id: 'pfiles',
   group: 'Phone',
   order: 8,
-  title: 'Phone Files',
+  title: DuoDeskL10n.tr('Phone Files'),
   icon: 'folder',
   color: 'linear-gradient(#64d2ff, #0a84ff)',
   desc: 'Browse the phone’s storage and copy files both ways. No wireless debugging needed.',
@@ -75,7 +75,7 @@ UI.tab({
     const phoneRow = UI.row('The phone’s shared folder', '', [openBtn, ejectBtn, autoSw]);
     const chooseBtn = UI.button('Choose…', () => api.hub({ do: 'share', a: 'choose' }), 'small');
     const defaultBtn = UI.button('Default', () => api.hub({ do: 'share', a: 'default' }), 'small');
-    const serveSw = UI.switch((v) => api.hub({ do: 'share', a: 'serve', on: v }), { label: 'Share a folder with the phone' });
+    const serveSw = UI.switch((v) => api.hub({ do: 'share', a: 'serve', on: v }), { label: DuoDeskL10n.tr('Share a folder with the phone') });
     const mineRow = UI.row('Share a folder with the phone', '', [chooseBtn, defaultBtn, serveSw]);
     const shareCard = UI.card('Shared folders', [phoneRow, mineRow]);
     // Explorer's Import from phone (Windows: right-click a folder › TwinDesk): Save goes there.

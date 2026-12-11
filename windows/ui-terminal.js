@@ -9,7 +9,7 @@ UI.tab({
   wifiOnly: true, // over Bluetooth it can't work and doesn't move the session onto Wi-Fi: says so, with Connect with Wi-Fi Direct
   hidden: (s) => UI.isPhone(s), // the Phone page has the phone's screen, sound and apps
   order: 60,
-  title: 'Terminal',
+  title: DuoDeskL10n.tr('Terminal'),
   color: 'linear-gradient(#3a3a3c, #1c1c1e)',
   desc: 'Open a terminal on the other computer.',
   badge: (s) => (s.terminal.status === 'unavailable' || s.terminal.status === 'error' ? 'warn' : s.terminal.status === 'ready' || (s.terminal.server.info && s.terminal.server.info.enabled) ? 'on' : ''),

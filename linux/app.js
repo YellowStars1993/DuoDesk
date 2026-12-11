@@ -229,7 +229,7 @@
       $('pair-title').textContent = 'Press Pair on ' + inv.name;
       $('pair-code-wrap').hidden = true;
       $('pair-match').hidden = true;
-      $('pair-cancel').textContent = 'Cancel';
+      $('pair-cancel').textContent = DuoDeskL10n.tr('Cancel');
       $('pair-hint').textContent = 'DuoDesk on ' + inv.name + ' asks to pair with this computer. Press Pair there, then compare the codes.';
       return;
     }

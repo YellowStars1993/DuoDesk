@@ -6,7 +6,7 @@
 UI.tab({
   id: 'multi',
   order: 95,
-  title: 'Multi-device',
+  title: DuoDeskL10n.tr('Multi-device'),
   desc: 'Several computers and phones connected at once',
   color: 'linear-gradient(#5e5ce6, #3634a3)',
   bottom: true,

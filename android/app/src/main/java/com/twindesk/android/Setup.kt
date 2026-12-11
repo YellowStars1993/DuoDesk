@@ -96,7 +96,7 @@ fun SetupScreen(core: Core, ctx: Context, v: Int, done: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Logo(84)
-            Text("Set up DuoDesk", fontSize = 28.sp, fontWeight = FontWeight.Light, letterSpacing = (-0.8).sp, color = pal.text, modifier = Modifier.padding(top = 12.dp))
+            Text(l10n("Set up DuoDesk"), fontSize = 28.sp, fontWeight = FontWeight.Light, letterSpacing = (-0.8).sp, color = pal.text, modifier = Modifier.padding(top = 12.dp))
             Text(
                 "Allow these so this device and your computer work as one. You can change them any time in General › Setup.",
                 color = pal.muted, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp, bottom = 22.dp),
@@ -122,7 +122,7 @@ fun SetupScreen(core: Core, ctx: Context, v: Int, done: () -> Unit) {
             Spacer(Modifier.height(8.dp))
             if (ready) PrimaryButton("Continue", Modifier.fillMaxWidth()) { done() }
             else SecondaryButton("Skip for now", Modifier.fillMaxWidth()) { SetupCheck.skip(ctx, core) }
-            if (!ready) Text("DuoDesk works without these, but some features won’t.", color = pal.muted, fontSize = 12.5.sp, modifier = Modifier.padding(top = 8.dp))
+            if (!ready) Text(l10n("DuoDesk works without these, but some features won’t."), color = pal.muted, fontSize = 12.5.sp, modifier = Modifier.padding(top = 8.dp))
         }
     }
 }

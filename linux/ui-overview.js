@@ -8,8 +8,8 @@
 UI.tab({
   id: 'connection',
   order: 90,
-  title: 'Connection',
-  heading: 'Connection',
+  title: DuoDeskL10n.tr('Connection'),
+  heading: DuoDeskL10n.tr('Connection'),
   icon: 'link',
   desc: '',
   color: 'linear-gradient(#5ac8fa, #007aff)',
@@ -37,8 +37,8 @@ UI.tab({
     // A phone: its hotspot instead. It switches it on; its name and password here once (saved for it).
     const hotspotBtn = UI.button('Connect with hotspot', () => api.netWifi('hotspot'), 'small');
     hotspotBtn.hidden = true;
-    const hsSsid = el('input', { type: 'text', placeholder: 'Hotspot name', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Hotspot name' } });
-    const hsPass = el('input', { type: 'password', placeholder: 'Password', autocomplete: 'off', attrs: { 'aria-label': 'Hotspot password' } });
+    const hsSsid = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Hotspot name'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Hotspot name' } });
+    const hsPass = el('input', { type: 'password', placeholder: DuoDeskL10n.tr('Password'), autocomplete: 'off', attrs: { 'aria-label': 'Hotspot password' } });
     const hsJoin = UI.button('Join', () => api.netJoinHotspot({ ssid: hsSsid.value, pass: hsPass.value }), 'small primary');
     hsSsid.onkeydown = hsPass.onkeydown = (e) => { if (e.key === 'Enter') hsJoin.click(); };
     const hsForm = el('div', { class: 'hero-actions' }, [hsSsid, hsPass, hsJoin]);
@@ -77,14 +77,14 @@ UI.tab({
     const discRow = UI.row('Can’t look for computers on this network.', '', [UI.button('Fix firewall', () => api.fixFirewall(), 'small')]);
     const foundList = el('div');
     // General's two Bluetooth switches, here too: who can turn up through Bluetooth.
-    const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: 'Bluetooth with phones' });
-    const blePcSw = UI.switch((v) => api.setNet({ blePc: v }), { label: 'Bluetooth with computers' });
+    const bleSw = UI.switch((v) => api.setNet({ ble: v }), { label: DuoDeskL10n.tr('Bluetooth with phones') });
+    const blePcSw = UI.switch((v) => api.setNet({ blePc: v }), { label: DuoDeskL10n.tr('Bluetooth with computers') });
     const bleRows = [UI.row('Bluetooth with phones', '', [bleSw]), UI.row('Bluetooth with computers', '', [blePcSw])];
     const refresh = UI.button('Refresh', () => { // the list empties and fills again with whoever answers
       api.refreshFound();
       refresh.disabled = true;
       refresh.textContent = 'Looking…';
-      setTimeout(() => { refresh.disabled = false; refresh.textContent = 'Refresh'; }, 1500);
+      setTimeout(() => { refresh.disabled = false; refresh.textContent = DuoDeskL10n.tr('Refresh'); }, 1500);
     }, 'small');
 
     // ---- a connected phone's wireless debugging (shared/ui-adb.js) and pairing by QR code (shared/ui-qrpair.js) ----
@@ -142,7 +142,7 @@ UI.tab({
         }
         if (p.phase === 'code') return { code: p.code };
         if (p.phase === 'waiting') return { wait: true, text: 'Waiting for ' + dev.name + ' to allow…' };
-        return { busy: true, text: 'Connecting…' };
+        return { busy: true, text: DuoDeskL10n.tr('Connecting…') };
       }
       if (!mine) return null;
       if (mine.seen) { // its pairing ended without connecting (Cancel)
@@ -255,7 +255,7 @@ UI.tab({
               : st.text;
           const r = UI.row(dev.name, hint, [
             st && (st.busy || st.wait) ? el('span', { class: 'spin', attrs: { 'aria-hidden': 'true' } }) : null,
-            st && st.ok ? el('span', { class: 'pill good', text: st.text }) : online ? el('span', { class: 'pill good', text: 'Connected' }) : isKnown && !st ? el('span', { class: 'pill muted', text: 'Paired' }) : null,
+            st && st.ok ? el('span', { class: 'pill good', text: st.text }) : online ? el('span', { class: 'pill good', text: DuoDeskL10n.tr('Connected') }) : isKnown && !st ? el('span', { class: 'pill muted', text: DuoDeskL10n.tr('Paired') }) : null,
             match, btn, take]);
           if (st && st.fail) r.hint.classList.add('bad');
           if (st && st.code) r.hint.classList.add('code-hint');
@@ -286,7 +286,7 @@ UI.tab({
         const wakeBtn = !online && wk.peers[x.id] ? UI.button(waking ? 'Waking…' : 'Wake', () => api.wakePeer(x.id), 'small') : null;
         if (wakeBtn) wakeBtn.disabled = waking;
         const r = UI.row(x.name, online ? 'Connected' : waking ? 'Waking ' + x.name + '…' : x.hint, [
-          online ? el('span', { class: 'pill good', text: 'Online' }) : null,
+          online ? el('span', { class: 'pill good', text: DuoDeskL10n.tr('Online') }) : null,
           wakeBtn,
           // Switch to it: whatever the session is now, it ends (paired, and nearby to be reached).
           !online && x.connect ? UI.button(live ? 'Switch' : 'Connect', x.connect, 'small') : null,

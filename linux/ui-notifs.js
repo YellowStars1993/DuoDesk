@@ -7,7 +7,7 @@
 UI.tab({
   id: 'notifications',
   order: 45,
-  title: 'Notifications',
+  title: DuoDeskL10n.tr('Notifications'),
   icon: 'bell',
   color: 'linear-gradient(#ff6961, #ff3b30)',
   desc: 'See one computer’s notifications on the other.',
@@ -17,7 +17,7 @@ UI.tab({
   badge: (s) => (s.notifs.send || s.notifs.receive ? 'on' : ''),
   build(body) {
     const { el, api } = UI;
-    const hideSw = UI.switch((v) => api.setNotifs({ hideText: v }), { label: 'Hide message text' });
+    const hideSw = UI.switch((v) => api.setNotifs({ hideText: v }), { label: DuoDeskL10n.tr('Hide message text') });
     const hideRow = UI.row('Hide message text', 'Only the app and the title', [hideSw]);
     const note = UI.note('info', '');
     const pair = UI.dirCards(

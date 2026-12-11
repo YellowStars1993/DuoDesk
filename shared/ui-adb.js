@@ -26,7 +26,7 @@ UI.adbCard = () => {
   ].map((t) => el('li', { text: t })));
 
   const code = el('input', { type: 'text', placeholder: '123456', maxLength: 7, inputMode: 'numeric', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing code' } });
-  const where = el('input', { type: 'text', placeholder: 'Address:port (optional)', autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
+  const where = el('input', { type: 'text', placeholder: DuoDeskL10n.tr('Address:port (optional)'), autocomplete: 'off', spellcheck: false, attrs: { 'aria-label': 'Pairing address' } });
   const pairBtn = UI.button('Pair', () => api.phonePair({ code: code.value.replace(/\D/g, ''), where: where.value }), 'small primary'); // "123 456", "123-456" too
   code.onkeydown = where.onkeydown = (e) => { if (e.key === 'Enter') pairBtn.click(); };
   const pairRow = UI.row('Pairing code', 'From the phone’s Pair device with pairing code, or type it in DuoDesk’s notification there', [code, where, pairBtn]);

@@ -138,6 +138,7 @@ const UI = {
   },
 
   button(label, onClick, cls = '') {
+    label = DuoDeskL10n.tr(label);
     const b = UI.el('button', { class: `btn ${cls}`.trim(), text: label });
     b.onclick = onClick;
     return b;
@@ -227,6 +228,7 @@ const UI = {
 
   // A template with {me}, {name}, {Name}, … filled from the current state.
   fill(t) {
+    t = DuoDeskL10n.tr(t);
     if (!t || !String(t).includes('{')) return t || '';
     const p = UI.peer(UI.state);
     return String(t).replace(/\{(\w+)\}/g, (m, k) => (k in p ? p[k] : m));
@@ -395,6 +397,10 @@ const UI = {
   //   master?: {get(s), set(v)},
   //   badge?(s) -> 'on' | text | '', build(body, page) -> render(state) }
   tab(def) {
+    // Metadata in definitions is display-only. Leave id, route, mode, and all handlers intact.
+    for (const key of ['title', 'heading', 'desc', 'tag']) {
+      if (typeof def[key] === 'string') def[key] = DuoDeskL10n.tr(def[key]);
+    }
     UI.tabs.push(def);
   },
 

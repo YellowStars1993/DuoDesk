@@ -294,7 +294,7 @@
 
     const getBtn = document.createElement('button');
     getBtn.className = 'btn small primary';
-    getBtn.textContent = 'Download';
+    getBtn.textContent = DuoDeskL10n.tr('Download');
     getBtn.onclick = () => {
       if (window.macshare && window.macshare.openUpdate) {
         window.macshare.openUpdate();

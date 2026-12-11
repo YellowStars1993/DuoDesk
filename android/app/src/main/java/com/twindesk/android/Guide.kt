@@ -71,7 +71,7 @@ fun WirelessGuide(core: Core, ctx: Context, v: Int) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Tile(Ico.display, listOf(Hue.pink, Hue.pink), 44)
                 Column(Modifier.padding(start = 14.dp)) {
-                    Text("Wireless debugging", fontSize = 26.sp, fontWeight = FontWeight.Light, letterSpacing = (-0.6).sp, color = pal.text)
+                    Text(l10n("Wireless debugging"), fontSize = 26.sp, fontWeight = FontWeight.Light, letterSpacing = (-0.6).sp, color = pal.text)
                     Text("Once, so $name can show this screen and use its mouse and keyboard here", color = pal.muted, fontSize = 13.5.sp)
                 }
             }
@@ -138,7 +138,7 @@ private fun WirelessSteps(core: Core, ctx: Context, title: String, foot: @Compos
             Box(Modifier.fillMaxWidth().height(1.dp).background(pal.line))
             Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
-                    code, { code = it.filter { c -> c.isDigit() }.take(6) }, placeholder = { Text("Or type the code here", color = pal.faint, fontSize = 14.sp) }, singleLine = true,
+                    code, { code = it.filter { c -> c.isDigit() }.take(6) }, placeholder = { Text(l10n("Or type the code here"), color = pal.faint, fontSize = 14.sp) }, singleLine = true,
                     modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp),
                     textStyle = LocalTextStyle.current.copy(fontFamily = GeistMono, fontSize = 16.sp, color = pal.text, letterSpacing = 3.sp),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),

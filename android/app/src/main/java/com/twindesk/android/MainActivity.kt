@@ -91,7 +91,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(SystemBarStyle.dark(android.graphics.Color.TRANSPARENT), SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)) // always dark: light icons
         TwinService.start(this)
-        setContent { Theme { App(Core.get(this), resumed.value) } }
+        setContent { LocaleProvider { Theme { App(Core.get(this), resumed.value) } } }
     }
 
     override fun onResume() {
@@ -195,7 +195,7 @@ fun App(core: Core, resumed: Int) {
         AlertDialog(
             onDismissRequest = { adbAsked = true },
             containerColor = pal.surface,
-            title = { Text("Turn on wireless debugging", color = pal.text) },
+            title = { Text(l10n("Turn on wireless debugging"), color = pal.text) },
             text = {
                 Text(
                     "$name uses it for this device’s screen, its mouse and keyboard here, and sound. " +
@@ -204,8 +204,8 @@ fun App(core: Core, resumed: Int) {
                     color = pal.muted,
                 )
             },
-            confirmButton = { TextButton(onClick = { adbAsked = true; core.adb.openSettings() }) { Text("Open Settings", color = pal.accent) } },
-            dismissButton = { TextButton(onClick = { adbAsked = true }) { Text("Not now", color = pal.muted) } },
+            confirmButton = { TextButton(onClick = { adbAsked = true; core.adb.openSettings() }) { Text(l10n("Open Settings"), color = pal.accent) } },
+            dismissButton = { TextButton(onClick = { adbAsked = true }) { Text(l10n("Not now"), color = pal.muted) } },
         )
     }
 
@@ -217,8 +217,8 @@ fun App(core: Core, resumed: Int) {
             containerColor = pal.surface,
             title = { Text("${inv.name} wants to pair", color = pal.text) },
             text = { Text("Press Pair to pair this device with ${inv.name}. You’ll check that both show the same code.", color = pal.muted) },
-            confirmButton = { TextButton(onClick = { core.pair(inv) }) { Text("Pair", color = pal.accent) } },
-            dismissButton = { TextButton(onClick = { core.dismissInvite() }) { Text("Not now", color = pal.muted) } },
+            confirmButton = { TextButton(onClick = { core.pair(inv) }) { Text(l10n("Pair"), color = pal.accent) } },
+            dismissButton = { TextButton(onClick = { core.dismissInvite() }) { Text(l10n("Not now"), color = pal.muted) } },
         )
     }
     core.link.pair?.takeIf { it.phase == "code" && !it.wired }?.let { p ->
@@ -232,8 +232,8 @@ fun App(core: Core, resumed: Int) {
                     Text("${p.code.take(3)} ${p.code.drop(3)}", fontSize = 40.sp, fontFamily = GeistMono, fontWeight = FontWeight.Light, letterSpacing = 4.sp, color = pal.text)
                 }
             },
-            confirmButton = { TextButton(onClick = { core.link.confirmCode() }) { Text("Codes match", color = pal.accent) } },
-            dismissButton = { TextButton(onClick = { core.link.cancelPairing() }) { Text("Cancel", color = pal.muted) } },
+            confirmButton = { TextButton(onClick = { core.link.confirmCode() }) { Text(l10n("Codes match"), color = pal.accent) } },
+            dismissButton = { TextButton(onClick = { core.link.cancelPairing() }) { Text(l10n("Cancel"), color = pal.muted) } },
         )
     }
 
@@ -395,7 +395,7 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
     val host = core.host
     val me = core.store.deviceName
     val ip = remember(v) { core.adb.address() } // this phone's Wi-Fi address, for pairing by address on the computer
-    if (!connection && host != null) PageHead(host.name, listOfNotNull("Connected", core.net.via, link.rttMs?.let { "$it ms" }).joinToString(" · "))
+    if (!connection && host != null) PageHead(host.name, listOfNotNull(l10n("Connected"), core.net.via, link.rttMs?.let { "$it ms" }).joinToString(" · "), localizeTitle = false)
     else if (LocalConfiguration.current.screenWidthDp >= 600) PageHead("Connection", listOf(me, ip).filter { it.isNotEmpty() }.joinToString(" · "))
     else PageHead("Connection", listOf(me, ip).filter { it.isNotEmpty() }.joinToString(" · "))
 
@@ -508,7 +508,7 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
         if (others.isNotEmpty()) MacCard("Switch to") {
             others.forEachIndexed { i, h ->
                 val near = core.isNear(h.id)
-                MacRow(h.name, if (near && !core.discovery.found.containsKey(h.id)) "Nearby over Bluetooth · paired" else if (near) "Nearby · paired" else "Paired · not nearby", i == 0) {
+                MacRow(h.name, if (near && !core.discovery.found.containsKey(h.id)) "Nearby over Bluetooth · paired" else if (near) "Nearby · paired" else "Paired · not nearby", i == 0, localizeLabel = false) {
                     Secondary(if (near) "Take over" else "Switch") { core.switchTo(h) }
                 }
             }
@@ -573,15 +573,15 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
         var first = false
         for (h in hosts) {
             val near = core.isNear(h.id)
-            MacRow(h.name, if (link.state == "connecting" && link.host?.id == h.id) "Connecting…" else if (near && !core.discovery.found.containsKey(h.id)) "Nearby over Bluetooth · paired" else if (near) "Nearby · paired" else "Paired · not nearby", first) {
-                TextButton(onClick = { core.forget(h.id) }) { Text("Forget", color = pal.bad) }
+            MacRow(h.name, if (link.state == "connecting" && link.host?.id == h.id) "Connecting…" else if (near && !core.discovery.found.containsKey(h.id)) "Nearby over Bluetooth · paired" else if (near) "Nearby · paired" else "Paired · not nearby", first, localizeLabel = false) {
+                TextButton(onClick = { core.forget(h.id) }) { Text(l10n("Forget"), color = pal.bad) }
                 // Nearby: Take over (a phone's hello takes the computer from whoever has it).
                 Primary(if (near) "Take over" else "Connect") { core.connect(h) }
             }
             first = false
         }
         for (f in core.nearby().filter { f -> hosts.none { it.id == f.id } }) {
-            MacRow(f.name, "${if (f.os == "mac") "Mac" else if (f.os == "linux") "Linux" else "PC"} · ${if (f.address.startsWith("ble:") || f.address.startsWith("blp:")) "Bluetooth" else f.address}", first) { Secondary("Pair") { core.pair(f) } }
+            MacRow(f.name, "${if (f.os == "mac") "Mac" else if (f.os == "linux") "Linux" else "PC"} · ${if (f.address.startsWith("ble:") || f.address.startsWith("blp:")) "Bluetooth" else f.address}", first, localizeLabel = false) { Secondary("Pair") { core.pair(f) } }
             first = false
         }
         if (first) MacRow("Looking for computers…", if (core.bleOn && core.ble.allowed()) "Open DuoDesk on your computer (same Wi-Fi, or Bluetooth on)" else "Open DuoDesk on your computer (same Wi-Fi)", true)
@@ -589,7 +589,7 @@ private fun OverviewPage(core: Core, v: Int, connection: Boolean) {
         var addr by remember { mutableStateOf("") }
         Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(pal.line))
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Pair by address", color = pal.text, fontSize = 15.sp)
+            Text(l10n("Pair by address"), color = pal.text, fontSize = 15.sp)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(addr, { addr = it }, placeholder = { Text("192.168.1.20", color = pal.faint) }, singleLine = true, modifier = Modifier.weight(1f),
                     textStyle = LocalTextStyle.current.copy(fontSize = 15.sp, color = pal.text), shape = RoundedCornerShape(14.dp),
@@ -606,7 +606,7 @@ private fun ComputerCard(core: Core, name: String) {
     val c = core.dev.computer ?: return
     val can = c.optJSONObject("can") ?: return
     if (can.length() == 0) return
-    MacCard(name) {
+    MacCard(name, localizeTitle = false) {
         val ringing = c.optBoolean("ringing")
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (can.optBoolean("ring")) SecondaryButton(if (ringing) "Stop" else "Ring", Modifier.weight(1f), color = if (ringing) pal.bad else Color.Unspecified) {
@@ -621,7 +621,7 @@ private fun ComputerCard(core: Core, name: String) {
         if (can.optBoolean("volume") && c.has("volume")) {
             if (!first) Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(pal.line))
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-                Text("Volume", color = pal.text, fontSize = 15.sp)
+                Text(l10n("Volume"), color = pal.text, fontSize = 15.sp)
                 MacSlider(c.optDouble("volume").toFloat(), 0f..1f, 0, { "${(it * 100).toInt()}%" }) { core.dev.ask("volume", "level" to it.toDouble()) }
             }
         }
@@ -1123,7 +1123,7 @@ private fun RezumePage(core: Core, v: Int) {
     if (core.host == null) return NotConnected(core, v)
     val o = r.incoming
     if (o != null) MacCard("Continue from $name") {
-        MacRow(o.title, if (o.kind == "web") (android.net.Uri.parse(o.url).host ?: o.url) else o.name, first = true) {
+        MacRow(o.title, if (o.kind == "web") (android.net.Uri.parse(o.url).host ?: o.url) else o.name, first = true, localizeLabel = false) {
             Primary("Open") { r.take(o, ctx) }
             Spacer(Modifier.width(8.dp))
             Secondary("Dismiss") { r.dismiss() }
@@ -1279,7 +1279,7 @@ private fun ClipboardPage(core: Core, v: Int) {
         clip.history.toList().take(12).forEachIndexed { i, item ->
             // A picture of ours isn't kept here: only the computer's copy again.
             val again = item.dir == "in" || item.picture == null
-            MacRow(item.text.replace('\n', ' ').take(120), (if (item.dir == "in") "From $name" else "To $name") + if (again) " · tap to copy" else "", first = i == 0, onClick = if (again) ({ clip.copyAgain(item) }) else null)
+            MacRow(item.text.replace('\n', ' ').take(120), (if (item.dir == "in") "From $name" else "To $name") + if (again) " · tap to copy" else "", first = i == 0, onClick = if (again) ({ clip.copyAgain(item) }) else null, localizeLabel = false)
         }
     }
 }
@@ -1329,7 +1329,7 @@ private fun FilesPage(core: Core, v: Int) {
 
     core.fclip.incoming?.let { o ->
         MacCard("Copied on $name") {
-            MacRow(if (o.names.size == 1) o.names[0] else "${o.names.size} items", FileClip.size(o.bytes), first = true) {
+            MacRow(if (o.names.size == 1) o.names[0] else "${o.names.size} items", FileClip.size(o.bytes), first = true, localizeLabel = false) {
                 Primary("Copy") { core.fclip.fetch(o.id, save = false) }
                 Secondary("Save") { core.fclip.fetch(o.id, save = true) }
             }
@@ -1384,7 +1384,7 @@ private fun FilesPage(core: Core, v: Int) {
         }
     }
     if (core.files.recent.isNotEmpty()) MacCard("Recent") {
-        core.files.recent.take(10).forEachIndexed { i, r -> MacRow(r, "", first = i == 0) }
+        core.files.recent.take(10).forEachIndexed { i, r -> MacRow(r, "", first = i == 0, localizeLabel = false) }
         MacRow("Downloads", "") { Secondary("Show") { ctx.startActivity(Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     }
 }
@@ -1435,10 +1435,11 @@ private fun GeneralPage(core: Core, v: Int) {
     val name = them(core)
     var dev by remember { mutableStateOf(core.store.deviceName) }
     PageHead("General", "")
+    LanguageCard()
     MacCard("This device") {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Name", color = pal.text, fontSize = 15.sp)
-            Text("What your computers call it", color = pal.muted, fontSize = 12.5.sp)
+            Text(l10n("Name"), color = pal.text, fontSize = 15.sp)
+            Text(l10n("What your computers call it"), color = pal.muted, fontSize = 12.5.sp)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(dev, { dev = it }, singleLine = true, modifier = Modifier.weight(1f),
                     textStyle = LocalTextStyle.current.copy(fontSize = 15.sp, color = pal.text), shape = RoundedCornerShape(14.dp))
@@ -1538,9 +1539,9 @@ private fun GeneralPage(core: Core, v: Int) {
     }
     if (core.hosts().isNotEmpty()) MacCard("Paired") {
         core.hosts().forEachIndexed { i, h ->
-            MacRow(h.name, if (core.host?.id == h.id) (if (core.link.wired) "Connected over USB" else if (core.link.ble) "Connected over Bluetooth" else "Connected") else "Last address ${h.address}", first = i == 0) {
+            MacRow(h.name, if (core.host?.id == h.id) (if (core.link.wired) "Connected over USB" else if (core.link.ble) "Connected over Bluetooth" else "Connected") else "Last address ${h.address}", first = i == 0, localizeLabel = false) {
                 if (core.host?.id == h.id) Pill("Online", "good")
-                TextButton(onClick = { core.forget(h.id) }) { Text("Forget", color = pal.bad) }
+                TextButton(onClick = { core.forget(h.id) }) { Text(l10n("Forget"), color = pal.bad) }
             }
         }
     }
@@ -1555,7 +1556,7 @@ private fun AboutPage(core: Core, v: Int) {
         Logo(110)
         Text("DuoDesk", fontSize = 32.sp, fontWeight = FontWeight.Light, letterSpacing = (-0.8).sp, color = pal.text, modifier = Modifier.padding(top = 10.dp))
         Text("Version ${BuildConfig.VERSION_NAME}", color = pal.muted)
-        Text("Use your computer and this device as one desk.", color = pal.muted, modifier = Modifier.padding(top = 6.dp, bottom = 20.dp))
+        Text(l10n("Use your computer and this device as one desk."), color = pal.muted, modifier = Modifier.padding(top = 6.dp, bottom = 20.dp))
     }
     val ctx = LocalContext.current
     val open = { url: String -> ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

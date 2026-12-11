@@ -17,7 +17,7 @@ UI.qrPairCard = () => {
   const img = el('div', { class: 'qr-img', attrs: { role: 'img', 'aria-label': 'Pairing QR code' } });
   const note = el('div', { class: 'hint' });
   const box = el('div', { class: 'qr-box' }, [img, el('div', { class: 'qr-text' }, [
-    el('strong', { text: 'Scan with your phone' }),
+    el('strong', { text: DuoDeskL10n.tr('Scan with your phone') }),
     el('ol', {}, ['Open the camera, or DuoDesk › Scan QR code.', 'Point it at this code and open the link.', 'Click Allow here when it asks.'].map((t) => el('li', { text: t }))),
     note,
   ])]);

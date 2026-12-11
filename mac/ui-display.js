@@ -7,7 +7,7 @@ UI.tab({
   id: 'share',
   group: 'Display',
   order: 10,
-  title: 'Share screen',
+  title: DuoDeskL10n.tr('Share screen'),
   heading: '{me} on {name}',
   icon: 'display',
   desc: 'Use {me} as a second screen for {name}.',
@@ -31,14 +31,14 @@ UI.tab({
     const helperNote = UI.note('bad', 'Something went wrong in the background. Restart DuoDesk.');
 
     const mode = UI.segmented([
-      { value: 'extend', label: 'Extend' },
-      { value: 'mirror', label: 'Mirror' },
+      { value: 'extend', label: DuoDeskL10n.tr('Extend') },
+      { value: 'mirror', label: DuoDeskL10n.tr('Mirror') },
     ], (v) => api.setDisplayMode(v));
     const modeRow = UI.row('Mode', '', [mode]);
     const display = UI.select([], (v) => api.selectDisplay(v === 'virtual' ? null : Number(v)));
     const displayRow = UI.row('Display', '', [display]);
 
-    const virtOn = UI.switch((v) => api.setVirtual({ enabled: v }), { label: 'Virtual display' });
+    const virtOn = UI.switch((v) => api.setVirtual({ enabled: v }), { label: DuoDeskL10n.tr('Virtual display') });
     const preset = UI.select(PRESETS.map((p, i) => ({ value: i, label: p.label })), () => { presetDirty = true; applyBtn.disabled = false; });
     let presetDirty = false;
     const applyBtn = UI.button('Apply', () => {
@@ -52,7 +52,7 @@ UI.tab({
     const streamSize = UI.select([
       { value: 1080, label: '1080p, fastest' },
       { value: 1440, label: '1440p, sharper' },
-      { value: 0, label: 'Full size' },
+      { value: 0, label: DuoDeskL10n.tr('Full size') },
     ], (v) => api.setStreamMaxHeight(Number(v)));
     const quality = UI.select([
       { value: 10, label: 'Low, 10 Mbps' },
@@ -63,12 +63,12 @@ UI.tab({
     ], (v) => api.setBitrate(Number(v)));
 
     const paceRow = UI.paceRow();
-    const remoteSw = UI.switch((v) => api.setSharingOpts({ remote: v }), { label: 'Remote start' });
+    const remoteSw = UI.switch((v) => api.setSharingOpts({ remote: v }), { label: DuoDeskL10n.tr('Remote start') });
     const remoteRow = UI.row('Let {name} start and switch this screen', 'Open it on {name} — no need to touch {me}', [remoteSw]);
 
-    const soundSw = UI.switch((v) => api.setScreenSound(v), { label: 'Share sound with the screen' });
+    const soundSw = UI.switch((v) => api.setScreenSound(v), { label: DuoDeskL10n.tr('Share sound with the screen') });
     const soundRow = UI.row('Include sound', '', [soundSw]);
-    const inputSw = UI.switch((v) => api.setStreamInput(v), { label: 'Receive input' });
+    const inputSw = UI.switch((v) => api.setStreamInput(v), { label: DuoDeskL10n.tr('Receive input') });
     const inputRow = UI.row('Let {name} use {me} in its window', '', [inputSw]);
 
     const stats = {
@@ -108,7 +108,7 @@ UI.tab({
       modeRow.setHint({ extend: 'Shows the DuoDesk virtual display', mirror: 'Shows {me}’s main screen', custom: '' }[s.displayMode]);
 
       display.options([
-        { value: 'virtual', label: 'DuoDesk virtual display' },
+        { value: 'virtual', label: DuoDeskL10n.tr('DuoDesk virtual display') },
         ...sh.displays.filter((d) => !d.virtual).map((d) => ({ value: d.id, label: `${d.label}${d.primary ? ' (main)' : ''}` })),
       ]);
       const picked = sh.displays.find((d) => d.id === sh.displayId && !d.virtual);

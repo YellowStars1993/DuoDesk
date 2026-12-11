@@ -7,20 +7,20 @@
 UI.setup = (() => {
   const { el, api } = UI;
   const ITEMS = [
-    { kind: 'screen', label: 'Screen Recording', note: 'To share this Mac’s screen', missing: (s) => s.permissions.screen !== 'granted' },
-    { kind: 'accessibility', label: 'Accessibility', note: 'So the other computer can control this Mac', missing: (s) => !s.permissions.accessibility },
-    { kind: 'inputMonitoring', label: 'Input Monitoring', note: 'To use this keyboard on the other computer', missing: (s) => s.permissions.inputMonitoring === false },
-    { kind: 'localNetwork', label: 'Local Network', note: 'To find your other computers', missing: (s) => !!s.discovery && s.discovery.localNetwork === false },
+    { kind: 'screen', label: DuoDeskL10n.tr('Screen Recording'), note: 'To share this Mac’s screen', missing: (s) => s.permissions.screen !== 'granted' },
+    { kind: 'accessibility', label: DuoDeskL10n.tr('Accessibility'), note: 'So the other computer can control this Mac', missing: (s) => !s.permissions.accessibility },
+    { kind: 'inputMonitoring', label: DuoDeskL10n.tr('Input Monitoring'), note: 'To use this keyboard on the other computer', missing: (s) => s.permissions.inputMonitoring === false },
+    { kind: 'localNetwork', label: DuoDeskL10n.tr('Local Network'), note: 'To find your other computers', missing: (s) => !!s.discovery && s.discovery.localNetwork === false },
   ];
   const rows = ITEMS.map((it) => {
-    const pill = el('span', { class: 'pill good', text: 'Allowed' });
+    const pill = el('span', { class: 'pill good', text: DuoDeskL10n.tr('Allowed') });
     const btn = UI.button('Allow', () => api.allowPermission(it.kind), 'small primary');
     return { it, pill, btn, row: UI.row(it.label, it.note, [pill, btn]) };
   });
   let missingKey = '';
   const page = el('section', { class: 'setup-page', hidden: true }, [
     el('div', { class: 'app-mark', attrs: { 'aria-hidden': 'true' } }),
-    el('h1', { text: 'Set up DuoDesk' }),
+    el('h1', { text: DuoDeskL10n.tr('Set up DuoDesk') }),
     el('p', { text: 'macOS needs your OK for a few things.' }),
     UI.card('', rows.map((r) => r.row)),
     el('div', { class: 'setup-foot' }, [

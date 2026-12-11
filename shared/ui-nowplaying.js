@@ -27,7 +27,7 @@ UI.mediaControlsRow = () => {
 
 UI.phoneAudioCard = () => {
   const { el, api } = UI;
-  const bt = UI.switch((v) => api.setAudio({ phoneBt: v }), { label: 'Play phone sound here (Bluetooth)' });
+  const bt = UI.switch((v) => api.setAudio({ phoneBt: v }), { label: DuoDeskL10n.tr('Play phone sound here (Bluetooth)') });
   const btRow = UI.row('Play phone sound here (Bluetooth)', '', [bt]);
   const pick = UI.select([], (id) => api.phoneBtPick(id));
   const pickRow = UI.row('The phone', 'Paired with this computer over Bluetooth', [pick]);
@@ -49,7 +49,7 @@ UI.phoneAudioCard = () => {
       const choose = !!(b && b.on && b.devices && b.devices.length && (b.state === 'choose' || b.state === 'playing'));
       pickRow.hidden = !choose;
       if (choose) {
-        pick.options([{ value: '', label: 'Choose…' }, ...b.devices.map((d) => ({ value: d.id, label: d.name }))]);
+        pick.options([{ value: '', label: DuoDeskL10n.tr('Choose…') }, ...b.devices.map((d) => ({ value: d.id, label: d.name }))]);
         pick.set(b.state === 'choose' ? '' : b.device);
       }
       media.set(a.phoneMedia !== false);

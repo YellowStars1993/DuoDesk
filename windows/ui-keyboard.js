@@ -7,7 +7,7 @@
 UI.tab({
   id: 'keyboard',
   order: 30,
-  title: 'Keyboard',
+  title: DuoDeskL10n.tr('Keyboard'),
   color: 'linear-gradient(#d1d1d6, #8e8e93)',
   desc: 'Type on whichever computer the pointer is on.',
   master: { get: (s) => s.kvm.keyboard, set: (v) => UI.api.setKvm({ keyboard: v }) },
@@ -18,7 +18,7 @@ UI.tab({
     const hotkeyRow = UI.row('Hotkey', 'Double-tap to turn cursor sharing on or off', [hotkey]);
     const switchSw = UI.switch((v) => api.setKvm({ hotkeySwitch: v }), { label: 'Switch the keyboard with the hotkey' });
     const switchRow = UI.row('Switch the keyboard with the hotkey', '', [switchSw]);
-    const swap = UI.switch((v) => api.setKeys({ swapCtrlCmd: v }), { label: 'Swap Ctrl and Command' });
+    const swap = UI.switch((v) => api.setKeys({ swapCtrlCmd: v }), { label: DuoDeskL10n.tr('Swap Ctrl and Command') });
     const otherHotkey = UI.row('Hotkey on {name}', '');
     const swapRow = UI.row('⌘ works as Ctrl', 'So ⌘C copies here', [swap]);
     const shortcutsRow = UI.row('Shortcuts on {name}', 'Ctrl works as ⌘, so Ctrl+C copies there');

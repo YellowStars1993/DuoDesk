@@ -15,7 +15,7 @@ UI.adbQr = () => {
   const img = el('div', { class: 'qr-img', attrs: { role: 'img', 'aria-label': 'Wireless debugging QR code' } });
   const note = el('div', { class: 'hint' });
   const box = el('div', { class: 'qr-box' }, [img, el('div', { class: 'qr-text' }, [
-    el('strong', { text: 'Scan with the phone' }),
+    el('strong', { text: DuoDeskL10n.tr('Scan with the phone') }),
     el('ol', {}, ['Settings › Developer options › Wireless debugging.', 'Tap Pair device with QR code.', 'Scan this code. DuoDesk connects by itself.'].map((t) => el('li', { text: t }))),
     note,
   ])]);
@@ -35,7 +35,7 @@ UI.adbQr = () => {
       open = false;
       drawn = '';
       box.hidden = true;
-      btn.textContent = 'Show QR Code';
+      btn.textContent = DuoDeskL10n.tr('Show QR Code');
       row.setHint(q.done === 'paired' ? 'Paired. Connecting…' : q.done === 'timeout' ? 'The QR code timed out. Show it again to retry.' : q.done.replace(/^failed: /, 'Didn’t pair: '));
       return;
     }
